@@ -4,63 +4,62 @@ ORBITER CONFIG: NIFTY 50 F&O STOCKS ONLY (All have active F&O contracts)
 
 from datetime import time as dt_time
 
-# 🔥 STANDARD NIFTY 50 F&O TOKENS (Confirmed Shoonya NSE tokens)
+# 🔥 NIFTY 50 F&O TOKENS (from ind_nifty50list.csv + nse_token_map.json)
 SYMBOLS_UNIVERSE = [
-    # BANKING & FINANCE (F&O Active)
-    'NSE|1333',    # HDFCBANK-EQ
-    'NSE|3045',    # SBIN-EQ
-    'NSE|317',     # BAJFINANCE-EQ
-    'NSE|526',     # AXISBANK-EQ
-    'NSE|500696',  # INDUSINDBK-EQ
-    'NSE|500285',  # KOTAKBANK-EQ
-    
-    # ENERGY & OIL (F&O Active)
-    'NSE|2885',    # RELIANCE-EQ  
-    'NSE|11630',   # NTPC-EQ
-    'NSE|2475',    # ONGC-EQ
-    'NSE|500312',  # BPCL-EQ
-    
-    # METALS & STEEL (F&O Active)
-    'NSE|500472',  # TATASTEEL-EQ
-    'NSE|500820',  # JSWSTEEL-EQ
-    
-    # IT & TECH (F&O Active)
-    'NSE|500875',  # INFY-EQ
-    'NSE|500790',  # WIPRO-EQ
-    'NSE|500180',  # HCLTECH-EQ
-    'NSE|19681',   # TECHM-EQ
-    
-    # AUTO (F&O Active)
-    'NSE|570',     # MARUTI-EQ
-    'NSE|500770',  # TATAMOTORS-EQ
-    'NSE|500209',  # HEROMOTOCO-EQ
-    
-    # FMCG (F&O Active)
-    'NSE|1394',    # HINDUNILVR-EQ
-    'NSE|1660',    # ITC-EQ
-    'NSE|500112',  # NESTLEIND-EQ
-    
-    # CONSTRUCTION & INFRA (F&O Active)
-    'NSE|500295',  # LT-EQ
-    'NSE|5425',    # POWERGRID-EQ
-    
-    # PHARMA (F&O Active)
-    'NSE|53231',   # CIPLA-EQ
-    'NSE|500124',  # DRREDDY-EQ
-    
-    # OTHERS (All F&O Active)
-    'NSE|500',     # BHARTIARTL-EQ
-    'NSE|90',      # ASIANPAINT-EQ
-    'NSE|500510',  # HINDALCO-EQ
-    'NSE|500660',  # GRASIM-EQ
-    'NSE|500300',  # TITAN-EQ
-    'NSE|500020',  # EICHERMOT-EQ
-    'NSE|532540',  # COALINDIA-EQ
-    'NSE|500247',  # DIVISLAB-EQ
+    'NSE|25',  # ADANIENT
+    'NSE|15083',  # ADANIPORTS
+    'NSE|157',  # APOLLOHOSP
+    'NSE|236',  # ASIANPAINT
+    'NSE|5900',  # AXISBANK
+    'NSE|16669',  # BAJAJ-AUTO
+    'NSE|317',  # BAJFINANCE
+    'NSE|16675',  # BAJAJFINSV
+    'NSE|383',  # BEL
+    'NSE|10604',  # BHARTIARTL
+    'NSE|694',  # CIPLA
+    'NSE|20374',  # COALINDIA
+    'NSE|881',  # DRREDDY
+    'NSE|910',  # EICHERMOT
+    'NSE|5097',  # ETERNAL
+    'NSE|1232',  # GRASIM
+    'NSE|7229',  # HCLTECH
+    'NSE|1333',  # HDFCBANK
+    'NSE|467',  # HDFCLIFE
+    'NSE|1363',  # HINDALCO
+    'NSE|1394',  # HINDUNILVR
+    'NSE|4963',  # ICICIBANK
+    'NSE|1660',  # ITC
+    'NSE|1594',  # INFY
+    'NSE|11195',  # INDIGO
+    'NSE|11723',  # JSWSTEEL
+    'NSE|18143',  # JIOFIN
+    'NSE|1922',  # KOTAKBANK
+    'NSE|11483',  # LT
+    'NSE|2031',  # M&M
+    'NSE|10999',  # MARUTI
+    'NSE|22377',  # MAXHEALTH
+    'NSE|11630',  # NTPC
+    'NSE|17963',  # NESTLEIND
+    'NSE|2475',  # ONGC
+    'NSE|14977',  # POWERGRID
+    'NSE|2885',  # RELIANCE
+    'NSE|21808',  # SBILIFE
+    'NSE|4306',  # SHRIRAMFIN
+    'NSE|3045',  # SBIN
+    'NSE|3351',  # SUNPHARMA
+    'NSE|11536',  # TCS
+    'NSE|3432',  # TATACONSUM
+    'NSE|3456',  # TATA MOTORS PASSENGER VEHICLES
+    'NSE|3499',  # TATASTEEL
+    'NSE|13538',  # TECHM
+    'NSE|3506',  # TITAN
+    'NSE|1964',  # TRENT
+    'NSE|11532',  # ULTRACEMCO
+    'NSE|3787',  # WIPRO
 ]
 
 # 🔥 CONFIGURATION
-TOP_N = 7                    # Execute TOP 7 highest scoring
+TOP_N = 1                    # Execute TOP 1 highest scoring
 #TRADE_SCORE = 45             # Minimum score (out of 63pts)
 TRADE_SCORE = 20             # Minimum score (out of 63pts)
 ENTRY_WEIGHTS = [1.0, 1.0, 0.0]
@@ -73,4 +72,5 @@ OPTION_EXPIRY = 'monthly'
 OPTION_INSTRUMENT = 'OPTSTK'
 HEDGE_STEPS = 4
 UPDATE_INTERVAL = 5          # Seconds between scans
+VERBOSE_LOGS = False
 
