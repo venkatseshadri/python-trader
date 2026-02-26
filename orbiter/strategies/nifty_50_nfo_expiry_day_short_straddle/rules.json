@@ -6,7 +6,8 @@
       "market_signals": {
         "allOf": [
           { "fact": "session.is_trade_window", "value": true },
-          { "fact": "portfolio.active_positions", "value": 0 }
+          { "fact": "portfolio.active_positions", "value": 0 },
+          { "fact": "market.adx", "operator": "less_than", "value": 25 }
         ]
       },
       "order_operations": [
