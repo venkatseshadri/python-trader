@@ -10,7 +10,7 @@ from orbiter.core.broker.future_executor import FutureOrderExecutor
 class BrokerFutureOrderExecutor(FutureOrderExecutor):
     """Real broker trading executor for futures."""
     
-    def __init__(self, api, master, resolver, execution_policy: Dict = None, 
+    def __init__(self, api, master=None, resolver=None, execution_policy: Dict = None, 
                  project_root: str = None, segment_name: str = None):
         super().__init__(api, master, resolver, execution_policy, project_root, segment_name, paper_trade=False)
         self.logger.info("[BROKER_FUTURE] BrokerFutureOrderExecutor initialized")
@@ -53,5 +53,20 @@ class BrokerFutureOrderExecutor(FutureOrderExecutor):
             return {'ok': False, 'reason': 'future_order_failed', 'resp': res}
 
         result = {**details, 'ok': True, 'resp': res, 'side': side}
-        self.record_order(result)
         return result
+    
+    def _get_execution_params(self, tsym: str, requested_price_type: str) -> tuple:
+        """Resolves price_type and initial order_price based on policy."""
+        price_type = requested_price_type
+        
+        overrides = self.policy.get('price_type_overrides', {})
+        for sym_key, p_type in overrides.items():
+            if sym_key.upper() in tsym.upper():
+                price_type = p_type
+                break
+        
+        if not price_type:
+            price_type = self.policy.get('default_price_type', 'LMT')
+            
+        order_price = 0
+        return price_type, order_price
