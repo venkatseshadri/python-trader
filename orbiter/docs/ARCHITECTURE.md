@@ -415,7 +415,7 @@ Manages strategy selection and session context.
 |------|---------|
 | `orbiter/config/manifest.json` | Master registry of all config files |
 | `orbiter/config/constants.json` | Hardcoded strings, event types |
-| `orbiter/config/config.json` | Strategy codes, defaults |
+| `orbiter/config/strategies.json` | Strategy codes, default strategy |
 | `orbiter/config/global_config.json` | Global trading params (optional) |
 | `orbiter/config/session.json` | Broker credentials path |
 | `orbiter/data/mcx_futures_map.json` | MCX token mappings with expiry |

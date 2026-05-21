@@ -63,7 +63,7 @@ class TestMCXLiveDataAllInstruments(unittest.TestCase):
         logging.getLogger().setLevel(logging.INFO)
         setup_logging('INFO', project_root)
         
-        cls.logger = logging.getLogger("ORBITER")
+        cls.logger = logging.getLogger("TestMCXLiveDataAllInstruments")
         
         # Load all 29 MCX instruments
         futures_map_path = os.path.join(project_root, 'orbiter', 'data', 'mcx_futures_map.json')

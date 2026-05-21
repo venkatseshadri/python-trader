@@ -41,7 +41,7 @@ class TestMCXBrokerData(unittest.TestCase):
     def setUpClass(cls):
         logging.getLogger().setLevel(logging.INFO)
         setup_logging('INFO', project_root)
-        cls.logger = logging.getLogger("ORBITER")
+        cls.logger = logging.getLogger("TestMCXBrokerData")
         
         # Load active MCX instruments
         futures_map_path = os.path.join(project_root, 'orbiter', 'data', 'mcx_futures_map.json')

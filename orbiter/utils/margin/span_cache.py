@@ -15,7 +15,7 @@ class SpanCache:
     def __init__(self, cache_path: str = None):
         self.cache_path = cache_path
         self._cache: Dict = {}
-        self.logger = logging.getLogger("span_cache")
+        self.logger = logging.getLogger("SpanCache")
     
     @property
     def cache(self) -> Dict:

@@ -37,7 +37,7 @@ class OptionActionExecutor(BaseActionExecutor):
         res = self.state.client.resolver.resolve_option_symbol(symbol, ltp, option_type, strike_logic, expiry_type=expiry_type, exchange=exch)
         
         if not res.get('ok'):
-            logging.getLogger("ORBITER").error(f"❌ Resolution Failed: {res.get('reason')}")
+            logging.getLogger(__name__).error(f"❌ Resolution Failed: {res.get('reason')}")
             return None
             
         tsym = res['tradingsymbol']
@@ -47,7 +47,7 @@ class OptionActionExecutor(BaseActionExecutor):
         # Check paper trade mode
         paper_trade = self.state.config.get('paper_trade', True)
         if paper_trade:
-            logging.getLogger("ORBITER").info(f"🔬 SIM-OPTION: {side} {tsym} | QTY: {qty}")
+            logging.getLogger(__name__).info(f"🔬 SIM-OPTION: {side} {tsym} | QTY: {qty}")
             # Add to active_positions for paper trading
             token_key = f"{exch}|{token}"
             self.state.active_positions[token_key] = {
@@ -66,7 +66,7 @@ class OptionActionExecutor(BaseActionExecutor):
         return self._fire(side, tsym, exch, qty, params)
 
     def _fire(self, side: str, tsym: str, exch: str, qty: int, params: Dict) -> Any:
-        logging.getLogger("ORBITER").info(f"⚡ ORDER: {side} {tsym} | QTY: {qty}")
+        logging.getLogger(__name__).info(f"⚡ ORDER: {side} {tsym} | QTY: {qty}")
         return self.state.client.api.place_order(
             buy_or_sell=side, 
             product_type=params.get('product', 'MIS'),
@@ -83,5 +83,5 @@ class OptionActionExecutor(BaseActionExecutor):
 class OptionSimulationExecutor(OptionActionExecutor):
     """Overrides ONLY the fire mechanism to log instead of trade."""
     def _fire(self, side: str, tsym: str, exch: str, qty: int, params: Dict) -> Any:
-        logging.getLogger("ORBITER").info(f"🔬 SIM-OPTION: {side} {tsym} | QTY: {qty}")
+        logging.getLogger(__name__).info(f"🔬 SIM-OPTION: {side} {tsym} | QTY: {qty}")
         return {"stat": "Ok", "simulated": True, "tsym": tsym}

@@ -56,11 +56,16 @@ class BrokerOptionsOrderExecutor(OptionsOrderExecutor):
         self.record_order(result)
         return result
     
-    def place_spread(self, spread: Dict, execute: bool, product_type: str, price_type: str) -> Dict:
+    def place_spread(self, spread_details: Dict = None, execute: bool = False, product_type: str = 'C', price_type: str = 'L', *args, **kwargs):
         """Execute a two-leg Option Credit Spread."""
-        atm_sym = spread['atm_symbol']
-        hedge_sym = spread['hedge_symbol']
-        lot = spread['lot_size']
+        if spread_details is None:
+            spread_details = {}
+        for k, v in kwargs.items():
+            spread_details[k] = v
+        
+        atm_sym = spread_details.get('atm_symbol')
+        hedge_sym = spread_details.get('hedge_symbol')
+        lot = spread_details.get('lot_size', 1)
         
         lot_overrides = self.policy.get('lot_size_overrides', {})
         for sym_key, forced_lot in lot_overrides.items():
@@ -69,24 +74,24 @@ class BrokerOptionsOrderExecutor(OptionsOrderExecutor):
                 self.logger.info(f"Safety Override: Forcing {sym_key} lot to {lot}")
                 break
 
-        exch = spread.get('exchange', 'NFO')
-        side = spread['side']
+        exch = spread_details.get('exchange', 'NFO')
+        side = spread_details.get('side', 'SELL')
 
         if not execute:
             self.logger.info(f"sim_spread side={side} atm={atm_sym} hedge={hedge_sym} qty={lot} product={product_type}")
-            return {**spread, 'dry_run': True}
+            return {**spread_details, 'dry_run': True}
 
         price_type, atm_price = self._get_execution_params(atm_sym, price_type)
         _, hedge_price = self._get_execution_params(hedge_sym, price_type)
 
         if price_type == 'LMT':
             try:
-                h_q = self.api.get_quotes(exchange=exch, token=spread.get('hedge_token'))
+                h_q = self.api.get_quotes(exchange=exch, token=spread_details.get('hedge_token'))
                 if not h_q or not h_q.get('lp'):
                     h_q = self.api.get_quotes(exchange=exch, token=hedge_sym)
                 hedge_price = float(h_q.get('lp', 0))
 
-                a_q = self.api.get_quotes(exchange=exch, token=spread.get('atm_token'))
+                a_q = self.api.get_quotes(exchange=exch, token=spread_details.get('atm_token'))
                 if not a_q or not a_q.get('lp'):
                     a_q = self.api.get_quotes(exchange=exch, token=atm_sym)
                 atm_price = float(a_q.get('lp', 0))
@@ -116,7 +121,7 @@ class BrokerOptionsOrderExecutor(OptionsOrderExecutor):
         if not a_res or a_res.get('stat') != 'Ok':
              return {'ok': False, 'reason': f"atm_leg_failed: {a_res.get('emsg') if a_res else 'No response'}", 'resp': a_res, 'hedge_order_id': h_res.get('norenordno')}
 
-        result = {**spread, 'ok': True, 'atm_resp': a_res, 'hedge_resp': h_res}
+        result = {**spread_details, 'ok': True, 'atm_resp': a_res, 'hedge_resp': h_res}
         self.record_order(result)
         return result
     

@@ -6,13 +6,15 @@ import time
 from collections import defaultdict
 from typing import Callable, Dict, List, Any, Optional
 
-logger = logging.getLogger("ORBITER")
+logger = logging.getLogger(__name__)
 
 
 class TickBuffer:
     """Stores ticks per symbol for batch processing."""
     
     def __init__(self):
+        from orbiter.utils.logger import setup_logging
+        self.logger = setup_logging(logger_name=self.__class__.__name__)
         self._buffer: Dict[str, List[Dict]] = defaultdict(list)
         self._lock = threading.Lock()
     
@@ -60,6 +62,7 @@ class TickProcessor:
         interval_seconds: int = 60,
         enabled: bool = True
     ):
+        self.logger = logging.getLogger(self.__class__.__name__)
         self.engine = engine
         self.tick_callback = tick_callback
         self.interval_seconds = interval_seconds
@@ -92,7 +95,7 @@ class TickProcessor:
             return
         
         if self._running.is_set():
-            logger.warning("TickProcessor already running")
+            self.logger.warning("TickProcessor already running")
             return
         
         logger.info(f"🚀 Starting TickProcessor (interval: {self.interval_seconds}s)")
@@ -127,9 +130,9 @@ class TickProcessor:
                 self._process_buffer()
                 
             except Exception as e:
-                logger.error(f"TickProcessor error: {e}")
+                self.logger.error(f"TickProcessor error: {e}")
         
-        logger.debug("TickProcessor loop ended")
+        self.logger.debug("TickProcessor loop ended")
     
     def _process_buffer(self):
         """Process all buffered ticks."""

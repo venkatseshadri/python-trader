@@ -3,7 +3,7 @@
 import logging
 import os
 
-logger = logging.getLogger("ORBITER")
+logger = logging.getLogger(__name__)
 
 
 class AuthService:

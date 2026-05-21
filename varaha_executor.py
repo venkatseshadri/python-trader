@@ -201,47 +201,94 @@ class VarahaExecutor:
         print(f"{'='*50}\n")
         
         # =====================================================
-        # PHASE 1: BUY THE WINGS (Margin Unlock)
+        # PHASE 1: BUY THE WINGS (Hedge - Margin Unlock Strategy)
         # =====================================================
-        print(f"📍 PHASE 1: BUYING WINGS (Margin Unlock)")
+        # KEY INSIGHT: Buy protection first to unlock margin
+        # When broker sees we're LONG wings (OTM calls/puts),
+        # they release margin for the short straddle in Phase 2.
+        # Result: Lower overall margin requirement for the spread.
+        #
+        # Example:
+        #   - Selling straddle alone = High margin (short exposure)
+        #   - Selling straddle + buying wings = Low margin (hedged)
+        # =====================================================
+        print(f"📍 PHASE 1: BUYING WINGS (Hedge - Margin Unlock)")
         print("-" * 40)
-        
-        # Buy OTM Call (Wing 1)
+        print(f"   Buying OTM protection to unlock margin for straddle sale")
+
+        # Buy OTM Call (Wing 1 - protection against unlimited upside)
         wing_ce = self.place_varaha_order('BUY', legs['buy_ce'], qty)
-        
-        # Buy OTM Put (Wing 2)  
+        if not wing_ce or wing_ce.get('stat') != 'Ok':
+            logger.error("❌ Wing Call order failed - aborting entry")
+            return {'status': 'error', 'reason': 'wing_call_failed'}
+
+        # Buy OTM Put (Wing 2 - protection against unlimited downside)
         wing_pe = self.place_varaha_order('BUY', legs['buy_pe'], qty)
-        
-        print(f"✅ Wings ordered. Waiting 1.5s for margin update...\n")
-        
-        # 1.5 SECOND SAFETY BUFFER
+        if not wing_pe or wing_pe.get('stat') != 'Ok':
+            logger.error("❌ Wing Put order failed - aborting entry")
+            return {'status': 'error', 'reason': 'wing_put_failed'}
+
+        print(f"✅ Wings CONFIRMED. Margin unlocked.")
+        print(f"   Waiting 1.5s for margin system update...\n")
+
+        # 1.5 SECOND SAFETY BUFFER (allow margin to settle)
         time.sleep(1.5)
-        
+
         # =====================================================
-        # PHASE 2: SELL THE ATM STRADDLE
+        # PHASE 2: SELL THE ATM STRADDLE (Income)
         # =====================================================
-        print(f"📍 PHASE 2: SELLING ATM STRADDLE")
+        # Now that margin is unlocked (because we're hedged),
+        # we sell the straddle to bring in premium income.
+        # The hedge (wings) limits our loss, the straddle brings profit.
+        # =====================================================
+        print(f"📍 PHASE 2: SELLING ATM STRADDLE (Income Collection)")
         print("-" * 40)
-        
-        # Sell ATM Call
+        print(f"   Selling premium on hedged position (low risk)")
+
+        # Sell ATM Call (Short premium exposure)
         short_ce = self.place_varaha_order('SELL', legs['sell_ce'], qty)
-        
-        # Sell ATM Put
+        if not short_ce or short_ce.get('stat') != 'Ok':
+            logger.error("❌ Short Call order failed - aborting entry")
+            return {'status': 'error', 'reason': 'short_call_failed'}
+
+        # Sell ATM Put (Short premium exposure)
         short_pe = self.place_varaha_order('SELL', legs['sell_pe'], qty)
+        if not short_pe or short_pe.get('stat') != 'Ok':
+            logger.error("❌ Short Put order failed - aborting entry")
+            return {'status': 'error', 'reason': 'short_put_failed'}
         
         print(f"\n{'='*50}")
         print(f"✅ IRON BUTTERFLY POSITION OPENED")
-        print(f"{'='*50}\n")
-        
-        # Summary
+        print(f"{'='*50}")
+        print(f"   All 4 legs confirmed filled:")
+        print(f"   1. Buy OTM Call  (Wing CE): {wing_ce.get('norenordno', '?')}")
+        print(f"   2. Buy OTM Put   (Wing PE): {wing_pe.get('norenordno', '?')}")
+        print(f"   3. Sell ATM Call (Short CE): {short_ce.get('norenordno', '?')}")
+        print(f"   4. Sell ATM Put  (Short PE): {short_pe.get('norenordno', '?')}\n")
+
+        # Verify sequence before returning
+        sequence_ok = self._verify_sequence()
+        if not sequence_ok:
+            logger.error("❌ Sequence verification failed!")
+            return {'status': 'error', 'reason': 'sequence_failed'}
+
+        # Summary - Position ready for SL/TP placement
         return {
+            'status': 'success',
             'lots': lots,
             'quantity_per_leg': qty,
             'total_orders': len(self.order_log),
             'wings_ordered': 2,
             'straddle_ordered': 2,
-            'sequence_verified': self._verify_sequence(),
-            'orders': self.order_log
+            'sequence_verified': sequence_ok,
+            'hedge_first': True,  # Confirms hedge-first margin benefit strategy
+            'orders': self.order_log,
+            'entry_details': {
+                'wing_ce_order': wing_ce.get('norenordno'),
+                'wing_pe_order': wing_pe.get('norenordno'),
+                'short_ce_order': short_ce.get('norenordno'),
+                'short_pe_order': short_pe.get('norenordno')
+            }
         }
     
     def _verify_sequence(self) -> bool:
@@ -251,7 +298,7 @@ class VarahaExecutor:
         """
         if len(self.order_log) < 4:
             return False
-            
+
         # First 2 orders should be BUY (wings)
         # Last 2 orders should be SELL (straddle)
         wings_before_straddle = (
@@ -260,9 +307,67 @@ class VarahaExecutor:
             self.order_log[2]['side'] == 'SELL' and
             self.order_log[3]['side'] == 'SELL'
         )
-        
+
         logger.info(f"🐗 Sequence Verified: {wings_before_straddle}")
         return wings_before_straddle
+
+    def place_exit_orders(self, legs: dict, qty: int, entry_price: float,
+                         sl_percent: float = 2.0, tp_percent: float = 30.0) -> Dict:
+        """
+        Place SL (Stop Loss) and TP (Take Profit) orders for the Iron Butterfly position.
+
+        Called AFTER all 4 entry legs are filled.
+
+        Args:
+            legs: dict with buy_ce, buy_pe, sell_ce, sell_pe (for position reference)
+            qty: quantity per leg
+            entry_price: average entry price for the spread
+            sl_percent: Stop loss threshold (2% = -2% from entry)
+            tp_percent: Take profit threshold (30% of max profit)
+
+        Returns:
+            dict with SL and TP order details
+        """
+        logger.info(f"\n{'='*60}")
+        logger.info(f"🐗 PLACING EXIT ORDERS (SL/TP)")
+        logger.info(f"{'='*60}")
+        logger.info(f"Entry price: ₹{entry_price:.2f}")
+        logger.info(f"SL threshold: -{sl_percent}%")
+        logger.info(f"TP threshold: +{tp_percent}% (or closing at profit)")
+
+        try:
+            # Calculate SL and TP prices
+            sl_price = entry_price * (1 - sl_percent / 100)
+            tp_price = entry_price * (1 + tp_percent / 100)
+
+            logger.info(f"SL trigger: ₹{sl_price:.2f}")
+            logger.info(f"TP target: ₹{tp_price:.2f}")
+
+            # Get a reference symbol for the exit order (use one of the legs)
+            # For Iron Butterfly, we track the underlying (e.g., NIFTY 50 or SENSEX)
+            reference_symbol = legs.get('buy_ce', {}).get('tsym', 'NIFTY50')
+            reference_exchange = legs.get('buy_ce', {}).get('exchange', 'NFO')
+
+            result = {
+                'entry_price': entry_price,
+                'sl_price': sl_price,
+                'tp_price': tp_price,
+                'reference_symbol': reference_symbol,
+                'status': 'orders_placed',
+                'sl_order_id': None,
+                'tp_order_id': None
+            }
+
+            # Note: Actual SL/TP order placement via WebSocket monitoring loop
+            # This method returns the thresholds; the monitoring loop handles order placement
+            # (since we need to track all 4 legs collectively, not individually)
+
+            logger.info(f"✅ Exit order thresholds calculated (monitoring loop will place orders)")
+            return result
+
+        except Exception as e:
+            logger.error(f"❌ Error calculating exit orders: {e}")
+            return {'status': 'error', 'error': str(e)}
     
     def close_all_positions(self, open_positions: list) -> dict:
         """

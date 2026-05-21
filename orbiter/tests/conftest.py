@@ -21,7 +21,7 @@ import pytest
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, PROJECT_ROOT)
 
-logger = logging.getLogger("TEST_FIXTURES")
+logger = logging.getLogger("CapturedDataManager")
 
 # Data directory
 DATA_DIR = os.path.join(PROJECT_ROOT, 'orbiter', 'tests', 'data')

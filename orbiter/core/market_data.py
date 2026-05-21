@@ -3,11 +3,11 @@
 import logging
 import threading
 
-logger = logging.getLogger("ORBITER")
-
-
 class MarketData:
     """Handles all data operations - priming, live feed, source selection."""
+
+    # Class-level logger for static methods
+    logger = logging.getLogger(__name__)
 
     @staticmethod
     def prime_and_subscribe(client, symbols: list) -> bool:

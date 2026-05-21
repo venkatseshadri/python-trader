@@ -1,39 +1,141 @@
 # orbiter/core/engine/core_engine.py
 
 import logging
+import time
 from orbiter.core.engine.rule.rule_manager import RuleManager
 from orbiter.core.engine.action.action_manager import ActionManager
 from orbiter.core.engine.action.executor import ActionExecutor
-from orbiter.core.engine.action.registration_manager import RegistrationManager
 from orbiter.utils.constants_manager import ConstantsManager
-from orbiter.core.engine.session.session_manager import SessionManager # Import SessionManager
+from orbiter.core.engine.session.session_manager import SessionManager
 from orbiter.utils.utils import safe_float
 
-logger = logging.getLogger("ORBITER")
+logger = logging.getLogger(__name__)
 
 class Engine:
     """
     The trading machine. 
     It wires Fact Providers to Rule Evaluation and then to Action Registries.
     """
-    def __init__(self, state, session_manager: SessionManager, action_manager: ActionManager):
+    def __init__(self, state, session_manager: SessionManager, action_manager: ActionManager, sim_delay: float = 1.0):
         logger.debug(f"[{self.__class__.__name__}.__init__] - Initializing Engine.")
         self.state = state
         self.session_manager = session_manager
         self.action_logic = ActionExecutor(state)
-        self.action_manager = action_manager # ActionManager passed from OrbiterApp
+        self.action_manager = action_manager
         self.constants = ConstantsManager.get_instance()
-        self.shutdown_triggered = False # Flag for rule-driven shutdown
+        self.shutdown_triggered = False
+        self.sim_delay = sim_delay  # Delay per symbol in simulation mode
         
-        # 1. Rule Hub
+        # Check if troubleshoot mode is enabled
+        self._troubleshoot_mode = getattr(session_manager, '_troubleshoot_mode', False)
+        
         rules_path = session_manager.get_active_rules_file()
         logger.debug(f"[{self.__class__.__name__}.__init__] - Active rules file: {rules_path}")
-        self.rule_manager = RuleManager(self.session_manager.project_root, rules_path, self.session_manager) # Pass session_manager
-        logger.debug(f"[{self.__class__.__name__}.__init__] - RuleManager initialized.")
-
-        # 2. Centralized Registration
-        self.registration_manager = RegistrationManager(None, self, self.session_manager, self.action_manager, self.rule_manager)
+        self.rule_manager = RuleManager(self.session_manager.project_root, rules_path, self.session_manager)
+        
+        self._register_fact_providers()
+        self._register_actions()
         logger.debug(f"[{self.__class__.__name__}.__init__] - Engine initialization complete.")
+
+    def _register_fact_providers(self):
+        self.rule_manager.register_provider(self.session_manager.get_session_facts)
+        if hasattr(self.state, 'get_portfolio_facts'):
+            self.rule_manager.register_provider(self.state.get_portfolio_facts)
+
+    def _register_actions(self):
+        """Register action handlers with ActionManager."""
+        # Register trade.place_spread action
+        # For paper/live mode, we need a wrapper that resolves contracts first
+        place_spread_fn = None
+        
+        if hasattr(self.state.client, 'place_spread'):
+            # Mock client - use directly
+            place_spread_fn = self.state.client.place_spread
+        elif hasattr(self.state.client, 'executor') and hasattr(self.state.client.executor, 'place_spread'):
+            # Real/paper client - wrap with contract resolution
+            place_spread_fn = self._create_spread_wrapper()
+        
+        if place_spread_fn:
+            self.action_manager.register_action('trade.place_spread', place_spread_fn)
+            logger.debug(f"Registered action: trade.place_spread")
+    
+    def _create_spread_wrapper(self):
+        """Create a wrapper that resolves option contracts before placing spread."""
+        def wrapped_place_spread(*args, **kwargs):
+            # args: (spread_details, execute, product_type, price_type)
+            # kwargs: raw params from rules.json (symbol, strike_logic, option_type, side, etc.)
+            
+            # Extract raw params from kwargs
+            symbol = kwargs.get('symbol')
+            option_type = kwargs.get('option') or kwargs.get('option_type')
+            strike_logic = kwargs.get('strike') or kwargs.get('strike_logic')
+            side = kwargs.get('side', 'SELL')
+            product = kwargs.get('product', 'C')
+            exchange = kwargs.get('exchange', 'NFO')
+            expiry_type = kwargs.get('expiry') or kwargs.get('expiry_type', 'weekly+0')
+            remark = kwargs.get('remark', '')
+            
+            if not symbol:
+                logger.warning("place_spread wrapper: no symbol provided")
+                return {'ok': False, 'reason': 'no symbol'}
+            
+            # Get LTP for underlying
+            token = self.state.client.master.SYMBOL_TO_TOKEN.get(symbol.upper())
+            ltp = self.state.client.conn.tick_handler.ltp_manager.get_ltp(f"{exchange}|{token}")
+            if not ltp:
+                ltp = self.state.client.conn.tick_handler.ltp_manager.get_ltp(f"NSE|{token}") or 25000.0
+            
+            # Resolve ATM option
+            atm_res = self.state.client.resolver.resolve_option_symbol(
+                symbol, ltp, option_type, strike_logic, 
+                expiry_type=expiry_type, exchange=exchange
+            )
+            
+            if not atm_res.get('ok'):
+                logger.error(f"place_spread wrapper: ATM resolution failed: {atm_res.get('reason')}")
+                return {'ok': False, 'reason': atm_res.get('reason')}
+            
+            # Determine hedge strike (opposite of ATM)
+            if strike_logic and '+' in str(strike_logic):
+                # ATM+X -> ATM-X
+                base_strike = str(strike_logic).split('+')[1]
+                hedge_strike = f"ATM-{base_strike}"
+            elif strike_logic and '-' in str(strike_logic):
+                # ATM-X -> ATM+X  
+                base_strike = str(strike_logic).split('-')[1]
+                hedge_strike = f"ATM+{base_strike}"
+            else:
+                hedge_strike = strike_logic
+            
+            # Resolve hedge option
+            hedge_res = self.state.client.resolver.resolve_option_symbol(
+                symbol, ltp, option_type, hedge_strike,
+                expiry_type=expiry_type, exchange=exchange
+            )
+            
+            if not hedge_res.get('ok'):
+                logger.error(f"place_spread wrapper: hedge resolution failed: {hedge_res.get('reason')}")
+                return {'ok': False, 'reason': hedge_res.get('reason')}
+            
+            # Build spread_details with resolved contracts
+            spread_details = {
+                'atm_symbol': atm_res.get('tradingsymbol'),
+                'atm_token': atm_res.get('token'),
+                'hedge_symbol': hedge_res.get('tradingsymbol'),
+                'hedge_token': hedge_res.get('token'),
+                'lot_size': atm_res.get('lot_size', 1),
+                'side': side,
+                'product': product,
+                'exchange': exchange,
+                'remark': remark,
+            }
+            
+            logger.info(f"place_spread wrapper: resolved {symbol} -> ATM:{spread_details['atm_symbol']}, Hedge:{spread_details['hedge_symbol']}")
+            
+            # Call actual executor
+            return self.state.client.executor.place_spread(spread_details, execute=False, product_type=product, price_type='LMT')
+        
+        return wrapped_place_spread
 
     def _get_symbol_key(self, instrument) -> str:
         """Get symbol key from instrument dict."""
@@ -89,6 +191,9 @@ class Engine:
             logger.debug(f"[{self.__class__.__name__}.tick] - No symbols to process in this tick.")
             return
 
+        # Collect pending actions for TOP_N ranking
+        pending_actions = []
+
         for instrument in symbols_to_process:
             # Extract token string if it's a dictionary (Universe is often a list of dicts)
             token = instrument.get('token') if isinstance(instrument, dict) else instrument
@@ -133,6 +238,9 @@ class Engine:
             }
             if isinstance(instrument, dict):
                 for k, v in instrument.items():
+                    # Skip raw_data_for_filter to avoid duplicate keyword argument error
+                    if k == 'raw_data_for_filter':
+                        continue
                     extra_facts[f"instrument.{k}"] = v
             
             # 📊 Collect Reporting Metrics
@@ -225,7 +333,9 @@ class Engine:
             score = 0.0
             score_details = {'sum_bi': 0.0, 'sum_uni': 0.0}
             if tech_facts:
-                result = self.rule_manager.evaluate_score(source=self, context=self.constants.get('factContexts', 'instrument_context'), **{**extra_facts, 'raw_data_for_filter': raw_data_for_filter})
+                # Remove raw_data_for_filter from extra_facts if present to avoid "multiple values" error
+                extra_facts_for_score = {k: v for k, v in extra_facts.items() if k != 'raw_data_for_filter'}
+                result = self.rule_manager.evaluate_score(source=self, context=self.constants.get('factContexts', 'instrument_context'), **{**extra_facts_for_score, 'raw_data_for_filter': raw_data_for_filter})
                 # Handle both old (float) and new (tuple) return formats
                 if isinstance(result, tuple):
                     score, score_details = result
@@ -341,8 +451,34 @@ class Engine:
                         action['params']['symbol'] = symbol_name
                     logger.trace(f"🔭 [Engine.tick] Action params for {symbol_name}: {action.get('params', {})}")
 
-                logger.debug(f"[{self.__class__.__name__}.tick] - Executing {len(actions)} instrument actions for {token} ({symbol_name}).")
-                self.action_manager.execute_batch(actions)
+                # Store actions for TOP_N ranking instead of immediate execution
+                pending_actions.append({
+                    'actions': actions,
+                    'score': score,
+                    'symbol': symbol_name
+                })
+            
+            # Simulation mode delay per symbol (skip if troubleshoot mode)
+            if self.sim_delay > 0 and hasattr(self, 'session_manager') and hasattr(self.session_manager, 'op_config'):
+                is_troubleshoot = getattr(self.session_manager, '_troubleshoot_mode', False)
+                if not is_troubleshoot:
+                    time.sleep(self.sim_delay)
+        
+        # TOP_N: Execute only top N ranked actions
+        if pending_actions:
+            top_n = self.state.config.get('top_n', 5)
+            
+            # Sort by absolute score descending
+            sorted_actions = sorted(pending_actions, key=lambda x: abs(x['score']), reverse=True)
+            top_actions = sorted_actions[:top_n]
+            
+            logger.info(f"🎯 TOP_N: Selecting {len(top_actions)} of {len(pending_actions)} signals (top_n={top_n})")
+            
+            # Execute only top N
+            for item in top_actions:
+                logger.debug(f"[{self.__class__.__name__}.tick] - Executing {len(item['actions'])} actions for {item['symbol']} (score: {item['score']:.2f})")
+                self.action_manager.execute_batch(item['actions'])
+        
         logger.debug(f"[{self.__class__.__name__}.tick] - Engine tick cycle complete.")
 
 

@@ -4,10 +4,14 @@ Validates: event_types_list.json, handlers_list.json, event_handler_mapping.json
 """
 import os
 import json
+import logging
 from pathlib import Path
 
+# Module-level logger
+logger = logging.getLogger(__name__)
 
-def validate_event_system(project_root, logger=None):
+
+def validate_event_system(project_root):
     """
     Validate the event system configuration.
     
@@ -77,8 +81,7 @@ def validate_event_system(project_root, logger=None):
     # 9. Validate: structure events that are NOT in mapping (warning only)
     unmapped_events = set(structure.keys()) - set(mapping.keys())
     if unmapped_events:
-        if logger:
-            logger.warning(f"⚠️ Events in structure but not mapped: {unmapped_events}")
+        logger.warning(f"⚠️ Events in structure but not mapped: {unmapped_events}")
     
     # 10. Validate: handlers that are NOT used in any mapping (warning only)
     used_handlers = set()
@@ -86,8 +89,7 @@ def validate_event_system(project_root, logger=None):
         used_handlers.update(mapping_data.get('handlers', []))
     unused_handlers = set(handlers) - used_handlers
     if unused_handlers:
-        if logger:
-            logger.warning(f"⚠️ Handlers defined but not used: {unused_handlers}")
+        logger.warning(f"⚠️ Handlers defined but not used: {unused_handlers}")
     
     result = {
         'valid': len(errors) == 0,
@@ -97,7 +99,7 @@ def validate_event_system(project_root, logger=None):
         'mapping_count': len(mapping)
     }
     
-    if logger and result['valid']:
+    if result['valid']:
         logger.debug(f"✅ Event system valid: {result['event_count']} events, {result['handler_count']} handlers, {result['mapping_count']} mappings")
     
     return result

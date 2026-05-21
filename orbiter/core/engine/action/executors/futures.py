@@ -48,7 +48,7 @@ class FutureActionExecutor(BaseActionExecutor):
         # Handle both 'tsym' and 'tradingsymbol' response keys
         tsym = res.get('tsym') or res.get('tradingsymbol')
         if not tsym:
-            logging.getLogger("ORBITER").error(f"❌ Future Resolution Failed for {symbol}")
+            logging.getLogger(__name__).error(f"❌ Future Resolution Failed for {symbol}")
             return None
             
         exch = res.get('exchange', exchange)
@@ -56,7 +56,7 @@ class FutureActionExecutor(BaseActionExecutor):
         
         # If simulation mode, return simulated response
         if not execute:
-            logging.getLogger("ORBITER").info(f"🔬 SIM-FUTURE: {side} {tsym} | QTY: {qty}")
+            logging.getLogger(__name__).info(f"🔬 SIM-FUTURE: {side} {tsym} | QTY: {qty}")
             # Add to active_positions for paper trading
             token = res.get('token', symbol)
             token_key = f"{exch}|{token}"
@@ -80,7 +80,7 @@ class FutureActionExecutor(BaseActionExecutor):
         remarks_template = _get_exchange_value(self.state.client, exch, 'remarks_template', 'ORBITER_FUTURE')
         remarks = params.get('remark', remarks_template)
         
-        logging.getLogger("ORBITER").info(f"⚡ ORDER: {side} {tsym} | QTY: {qty}")
+        logging.getLogger(__name__).info(f"⚡ ORDER: {side} {tsym} | QTY: {qty}")
         return self.state.client.api.place_order(
             buy_or_sell=side, 
             product_type=product_type,

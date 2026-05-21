@@ -4,13 +4,12 @@ import logging
 import time
 from typing import Dict, Any
 from orbiter.utils.constants_manager import ConstantsManager
-from orbiter.utils.schema_manager import SchemaManager
 
 from .executors.equity import EquityActionExecutor, EquitySimulationExecutor
 from .executors.options import OptionActionExecutor, OptionSimulationExecutor
 from .executors.futures import FutureActionExecutor, FutureSimulationExecutor
 
-logger = logging.getLogger("ORBITER")
+logger = logging.getLogger(__name__)
 
 def get_available_margin(client) -> float:
     """Fetch available margin from broker."""

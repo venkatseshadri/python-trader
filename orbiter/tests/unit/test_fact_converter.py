@@ -13,7 +13,7 @@ class TestFactConverter(unittest.TestCase):
         # which happens in production but not in unit tests
         # Skip if logger doesn't have trace (pre-existing codebase issue)
         import logging
-        test_logger = logging.getLogger("ORBITER")
+        test_logger = logging.getLogger("TestFactConverter")
         if not hasattr(test_logger, 'trace'):
             self.skipTest("Logger TRACE level not initialized (pre-existing issue)")
         

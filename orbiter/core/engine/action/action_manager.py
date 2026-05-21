@@ -3,9 +3,12 @@
 import logging
 from typing import List, Dict, Any, Callable
 from orbiter.utils.constants_manager import ConstantsManager
-from orbiter.utils.schema_manager import SchemaManager
 
-logger = logging.getLogger("ORBITER")
+logger = logging.getLogger(__name__)
+
+RULE_SCHEMA = {
+    'sequence_key': 'sequence'
+}
 
 class ActionManager:
     """
@@ -17,7 +20,6 @@ class ActionManager:
         logger.debug(f"[{self.__class__.__name__}.__init__] - Initializing ActionManager.")
         self.action_registry: Dict[str, Callable] = {}
         self.constants = ConstantsManager.get_instance()
-        self.schema_manager = SchemaManager.get_instance()
 
     def register_action(self, action_type: str, handler: Callable):
         self.action_registry[action_type] = handler
@@ -112,7 +114,7 @@ class ActionManager:
         
         # 📏 1. SORT BY SEQUENCE
         # If 'sequence' is missing, it defaults to 999 (execute last)
-        seq_key = self.schema_manager.get_key('rule_schema', 'sequence_key', 'sequence')
+        seq_key = RULE_SCHEMA.get('sequence_key', 'sequence')
         try:
             sorted_actions = sorted(actions, key=lambda x: x.get(seq_key, 999))
         except Exception as e:

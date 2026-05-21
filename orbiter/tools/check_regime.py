@@ -1,3 +1,7 @@
+#!/usr/bin/env python3
+"""
+Check Market Regime - Analyze current market regime (trending/ranging)
+"""
 import sys
 import os
 import talib
@@ -5,12 +9,17 @@ import numpy as np
 import pandas as pd
 from datetime import datetime
 
+# === LOGGING SETUP ===
+sys.path.insert(0, "/home/trading_ceo/python-trader")
+from orbiter.utils.logger import setup_logging
+logger = setup_logging("/home/trading_ceo/python-trader", log_level="INFO", logger_name="CheckRegime")
+
 # Path setup
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '../../')))
 from orbiter.core.broker import BrokerClient
 
 def check_market_regime():
-    print(f"🕵️ Analyzing Market Regime @ {datetime.now().strftime('%H:%M:%S')}...")
+    logger.info(f"🕵️ Analyzing Market Regime @ {datetime.now().strftime('%H:%M:%S')}...")
     
     try:
         # 1. Connect

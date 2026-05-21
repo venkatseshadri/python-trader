@@ -12,24 +12,28 @@
           "function": "app.load_config",
           "priority": 1,
           "required": true,
+          "enabled": true,
           "description": "Load configuration files and validate paths"
         },
         {
           "function": "app.initialize_logger",
           "priority": 2,
           "required": true,
+          "enabled": true,
           "description": "Initialize logging system"
         },
         {
           "function": "app.validate_credentials",
           "priority": 3,
           "required": true,
+          "enabled": true,
           "description": "Validate broker credentials exist and are valid"
         },
         {
           "function": "app.setup",
           "priority": 4,
           "required": true,
+          "enabled": true,
           "description": "Main app setup (broker client init, scrip master download)"
         }
       ]
@@ -41,25 +45,29 @@
           "function": "app.authenticate_broker",
           "priority": 1,
           "required": true,
-          "description": "Authenticate with broker API"
+          "description": "Authenticate with broker API",
+          "enabled": true
         },
         {
           "function": "app.verify_connection",
           "priority": 2,
           "required": true,
-          "description": "Verify connection is alive"
+          "description": "Verify connection is alive",
+          "enabled": true
         },
         {
           "function": "app.fetch_broker_limits",
           "priority": 3,
           "required": false,
-          "description": "Fetch margin/limits from broker"
+          "description": "Fetch margin/limits from broker",
+          "enabled": true
         },
         {
           "function": "app.login",
           "priority": 4,
           "required": true,
-          "description": "Main login handler (app.login or engine.client.login)"
+          "description": "Main login handler (app.login or engine.client.login)",
+          "enabled": true
         }
       ]
     },
@@ -70,25 +78,29 @@
           "function": "app.load_instrument_masters",
           "priority": 1,
           "required": true,
-          "description": "Load NSE/MCX scrip masters"
+          "description": "Load NSE/MCX scrip masters",
+          "enabled": true
         },
         {
           "function": "app.build_symbol_mappings",
           "priority": 2,
           "required": true,
-          "description": "Build token-to-symbol mappings"
+          "description": "Build token-to-symbol mappings",
+          "enabled": true
         },
         {
           "function": "app.initialize_margin_calculator",
           "priority": 3,
           "required": true,
-          "description": "Initialize span margin calculator"
+          "description": "Initialize span margin calculator",
+          "enabled": true
         },
         {
           "function": "app.prime_data",
           "priority": 4,
           "required": true,
-          "description": "Main prime data handler (engine.prime_data)"
+          "description": "Main prime data handler (engine.prime_data)",
+          "enabled": true
         }
       ]
     },
@@ -99,25 +111,29 @@
           "function": "app.save_session_state",
           "priority": 1,
           "required": true,
-          "description": "Save current session state to disk"
+          "description": "Save current session state to disk",
+          "enabled": true
         },
         {
           "function": "app.cleanup_resources",
           "priority": 2,
           "required": true,
-          "description": "Close file handles, clear caches"
+          "description": "Close file handles, clear caches",
+          "enabled": true
         },
         {
           "function": "app.send_shutdown_notification",
           "priority": 3,
           "required": false,
-          "description": "Send shutdown notification to user"
+          "description": "Send shutdown notification to user",
+          "enabled": true
         },
         {
           "function": "app.stop",
           "priority": 4,
           "required": true,
-          "description": "Main app stop handler"
+          "description": "Main app stop handler",
+          "enabled": true
         }
       ]
     },
@@ -128,37 +144,43 @@
           "function": "engine.update_market_data",
           "priority": 1,
           "required": true,
-          "description": "Refresh LTP, calculate indicators"
+          "description": "Refresh LTP, calculate indicators",
+          "enabled": true
         },
         {
           "function": "engine.evaluate_entry_conditions",
           "priority": 2,
           "required": true,
-          "description": "Check if entry criteria met"
+          "description": "Check if entry criteria met",
+          "enabled": true
         },
         {
           "function": "engine.evaluate_exit_conditions",
           "priority": 3,
           "required": true,
-          "description": "Check if exit criteria met"
+          "description": "Check if exit criteria met",
+          "enabled": true
         },
         {
           "function": "engine.execute_trade_actions",
           "priority": 4,
           "required": true,
-          "description": "Place orders, manage positions"
+          "description": "Place orders, manage positions",
+          "enabled": true
         },
         {
           "function": "engine.update_portfolio_state",
           "priority": 5,
           "required": true,
-          "description": "Update internal position state"
+          "description": "Update internal position state",
+          "enabled": true
         },
         {
           "function": "engine.tick",
           "priority": 6,
           "required": true,
-          "description": "Main tick handler (engine.tick)"
+          "description": "Main tick handler (engine.tick)",
+          "enabled": true
         }
       ]
     },
@@ -169,31 +191,36 @@
           "function": "engine.close_all_positions",
           "priority": 1,
           "required": true,
-          "description": "Close all open positions before shutdown"
+          "description": "Close all open positions before shutdown",
+          "enabled": true
         },
         {
           "function": "engine.save_engine_state",
           "priority": 2,
           "required": true,
-          "description": "Save engine state to session"
+          "description": "Save engine state to session",
+          "enabled": true
         },
         {
           "function": "engine.log_shutdown_reason",
           "priority": 3,
           "required": false,
-          "description": "Log why shutdown was triggered"
+          "description": "Log why shutdown was triggered",
+          "enabled": true
         },
         {
           "function": "engine.send_shutdown_alert",
           "priority": 4,
           "required": false,
-          "description": "Notify user of shutdown"
+          "description": "Notify user of shutdown",
+          "enabled": true
         },
         {
           "function": "engine.shutdown",
           "priority": 5,
           "required": true,
-          "description": "Main engine shutdown handler"
+          "description": "Main engine shutdown handler",
+          "enabled": true
         }
       ]
     },
@@ -204,19 +231,22 @@
           "function": "session.pause_strategy",
           "priority": 1,
           "required": true,
-          "description": "Pause strategy from taking new positions"
+          "description": "Pause strategy from taking new positions",
+          "enabled": true
         },
         {
           "function": "session.notify_hibernate",
           "priority": 2,
           "required": false,
-          "description": "Notify user of hibernate state"
+          "description": "Notify user of hibernate state",
+          "enabled": true
         },
         {
           "function": "session.hibernate",
           "priority": 3,
           "required": true,
-          "description": "Main hibernate handler (session_manager.hibernate)"
+          "description": "Main hibernate handler (session_manager.hibernate)",
+          "enabled": true
         }
       ]
     },
@@ -227,19 +257,22 @@
           "function": "session.refresh_market_data",
           "priority": 1,
           "required": true,
-          "description": "Refresh LTP and reconnect feeds"
+          "description": "Refresh LTP and reconnect feeds",
+          "enabled": true
         },
         {
           "function": "session.resume_strategy",
           "priority": 2,
           "required": true,
-          "description": "Resume strategy from paused state"
+          "description": "Resume strategy from paused state",
+          "enabled": true
         },
         {
           "function": "session.send_resume_notification",
           "priority": 3,
           "required": false,
-          "description": "Notify user that trading resumed"
+          "description": "Notify user that trading resumed",
+          "enabled": true
         }
       ]
     },
@@ -250,43 +283,50 @@
           "function": "trade.validate_margin",
           "priority": 1,
           "required": true,
-          "description": "Check sufficient margin available"
+          "description": "Check sufficient margin available",
+          "enabled": true
         },
         {
           "function": "trade.resolve_contracts",
           "priority": 2,
           "required": true,
-          "description": "Resolve option contracts (strike, expiry)"
+          "description": "Resolve option contracts (strike, expiry)",
+          "enabled": true
         },
         {
           "function": "trade.calculate_spread_span",
           "priority": 3,
           "required": true,
-          "description": "Calculate span margin for spread"
+          "description": "Calculate span margin for spread",
+          "enabled": true
         },
         {
           "function": "trade.execute_spread_order",
           "priority": 4,
           "required": true,
-          "description": "Place the spread order"
+          "description": "Place the spread order",
+          "enabled": true
         },
         {
           "function": "trade.log_trade",
           "priority": 5,
           "required": true,
-          "description": "Log trade details for audit"
+          "description": "Log trade details for audit",
+          "enabled": true
         },
         {
           "function": "trade.update_portfolio",
           "priority": 6,
           "required": true,
-          "description": "Update internal portfolio state"
+          "description": "Update internal portfolio state",
+          "enabled": true
         },
         {
           "function": "trade.place_spread",
           "priority": 7,
           "required": true,
-          "description": "Main place spread handler (engine.action_logic.place_order)"
+          "description": "Main place spread handler (engine.action_logic.place_order)",
+          "enabled": true
         }
       ]
     },
@@ -297,43 +337,50 @@
           "function": "trade.validate_margin",
           "priority": 1,
           "required": true,
-          "description": "Check sufficient margin available"
+          "description": "Check sufficient margin available",
+          "enabled": true
         },
         {
           "function": "trade.resolve_future_contract",
           "priority": 2,
           "required": true,
-          "description": "Resolve futures contract (expiry month)"
+          "description": "Resolve futures contract (expiry month)",
+          "enabled": true
         },
         {
           "function": "trade.calculate_future_margin",
           "priority": 3,
           "required": true,
-          "description": "Calculate margin requirement"
+          "description": "Calculate margin requirement",
+          "enabled": true
         },
         {
           "function": "trade.execute_future_order",
           "priority": 4,
           "required": true,
-          "description": "Place the futures order"
+          "description": "Place the futures order",
+          "enabled": true
         },
         {
           "function": "trade.log_trade",
           "priority": 5,
           "required": true,
-          "description": "Log trade details for audit"
+          "description": "Log trade details for audit",
+          "enabled": true
         },
         {
           "function": "trade.update_portfolio",
           "priority": 6,
           "required": true,
-          "description": "Update internal portfolio state"
+          "description": "Update internal portfolio state",
+          "enabled": true
         },
         {
           "function": "trade.place_future_order",
           "priority": 7,
           "required": true,
-          "description": "Main place future handler (engine.action_logic.place_order)"
+          "description": "Main place future handler (engine.action_logic.place_order)",
+          "enabled": true
         }
       ]
     },
@@ -344,43 +391,50 @@
           "function": "trade.get_open_positions",
           "priority": 1,
           "required": true,
-          "description": "Fetch all open positions from broker"
+          "description": "Fetch all open positions from broker",
+          "enabled": true
         },
         {
           "function": "trade.validate_square_off",
           "priority": 2,
           "required": true,
-          "description": "Validate positions can be closed"
+          "description": "Validate positions can be closed",
+          "enabled": true
         },
         {
           "function": "trade.execute_square_off_orders",
           "priority": 3,
           "required": true,
-          "description": "Place square-off orders"
+          "description": "Place square-off orders",
+          "enabled": true
         },
         {
           "function": "trade.confirm_all_closed",
           "priority": 4,
           "required": true,
-          "description": "Verify all positions are closed"
+          "description": "Verify all positions are closed",
+          "enabled": true
         },
         {
           "function": "trade.calculate_pnl",
           "priority": 5,
           "required": true,
-          "description": "Calculate realized P&L"
+          "description": "Calculate realized P&L",
+          "enabled": true
         },
         {
           "function": "trade.log_square_off",
           "priority": 6,
           "required": true,
-          "description": "Log square-off details for audit"
+          "description": "Log square-off details for audit",
+          "enabled": true
         },
         {
           "function": "trade.square_off_all",
           "priority": 7,
           "required": true,
-          "description": "Main square-off handler (engine.action_logic.square_off_all)"
+          "description": "Main square-off handler (engine.action_logic.square_off_all)",
+          "enabled": true
         }
       ]
     },
@@ -391,38 +445,45 @@
           "function": "trade.format_alert_message",
           "priority": 1,
           "required": true,
-          "description": "Format alert with proper template"
+          "description": "Format alert with proper template",
+          "enabled": true
         },
         {
           "function": "trade.send_telegram_alert",
           "priority": 2,
           "required": true,
-          "description": "Send via Telegram bot"
+          "description": "Send via Telegram bot",
+          "enabled": true
         },
         {
           "function": "trade.log_alert",
           "priority": 3,
           "required": true,
-          "description": "Log alert to file for audit"
+          "description": "Log alert to file for audit",
+          "enabled": true
         },
         {
           "function": "trade.send_alert",
           "priority": 4,
           "required": true,
-          "description": "Main alert handler (engine.action_logic.send_alert)"
+          "description": "Main alert handler (engine.action_logic.send_alert)",
+          "enabled": true
         }
       ]
     }
   },
   "constants": {
-    "app_started_msg": "🚀 Machine Started",
-    "app_stopped_msg": "🛑 Machine Stopped",
-    "app_crash_msg": "💥 App Crash: {error}\n{traceback}",
-    "setup_failed_msg": "❌ Setup failed: {error}",
-    "engine_initialized_msg": "✅ Engine initialized successfully.",
-    "engine_shutdown_triggered_msg": "🏁 Engine shutdown sequence triggered by action. Reason: {reason}",
-    "universe_loaded_msg": "📊 Universe: {count} tokens loaded for {segment}",
-    "entry_threshold_msg": "🎯 Entry Threshold: {threshold}pts",
+    "magicStrings": {
+      "log_name": "ORBITER"
+    },
+    "app_started_msg": "\ud83d\ude80 Machine Started",
+    "app_stopped_msg": "\ud83d\uded1 Machine Stopped",
+    "app_crash_msg": "\ud83d\udca5 App Crash: {error}\n{traceback}",
+    "setup_failed_msg": "\u274c Setup failed: {error}",
+    "engine_initialized_msg": "\u2705 Engine initialized successfully.",
+    "engine_shutdown_triggered_msg": "\ud83c\udfc1 Engine shutdown sequence triggered by action. Reason: {reason}",
+    "universe_loaded_msg": "\ud83d\udcca Universe: {count} tokens loaded for {segment}",
+    "entry_threshold_msg": "\ud83c\udfaf Entry Threshold: {threshold}pts",
     "token_to_symbol_key": "token_to_symbol",
     "symbol_to_token_key": "symbol_to_token",
     "token_to_company_key": "token_to_company",
@@ -434,27 +495,27 @@
     "derivatives_tradingsymbol_key": "tradingsymbol",
     "derivatives_companyname_key": "companyname",
     "derivatives_lotsize_key": "lotsize",
-    "derivs_loaded_msg": "✅ Loaded {count} derivatives for {segment}",
+    "derivs_loaded_msg": "\u2705 Loaded {count} derivatives for {segment}",
     "token_to_symbol_nifty_51714": "NIFTY",
     "token_to_symbol_nfo_51714": "NIFTY",
-    "save_session_fail_msg": "⚠️ Failed to save session: {error}",
+    "save_session_fail_msg": "\u26a0\ufe0f Failed to save session: {error}",
     "default_session_freshness_minutes": 30,
-    "session_stale_msg": "⚠️ Local session stale (> {minutes}m). Checking cloud...",
-    "local_load_fail_msg": "⚠️ Local load failed: {error}",
-    "pos_recovered_msg": "🧠 Recovered {count} positions (via {source}).",
-    "rehydrate_fail_msg": "⚠️ Failed to re-hydrate session: {error}",
-    "broker_zero_pos_msg": "✅ Broker reporting zero open positions.",
-    "broker_sync_msg": "🔄 Syncing internal state with Broker API...",
-    "ghost_pos_msg": "👻 Re-importing missing position: {symbol} ({qty} lots)",
-    "handover_complete_msg": "✅ Handover complete. Managing {count} total positions.",
-    "register_app_actions_msg": "⚙️ Registering App Actions...",
-    "app_actions_registered_msg": "✅ App Actions Registered.",
-    "engine_not_ready_msg": "⚠️ Engine not ready for action registration.",
-    "register_engine_actions_msg": "⚙️ Registering Engine Actions...",
-    "engine_actions_registered_msg": "✅ Engine Actions Registered.",
-    "register_fact_providers_msg": "⚙️ Registering Fact Providers...",
-    "fact_providers_registered_msg": "✅ Fact Providers Registered.",
-    "hibernate_msg": "💤 Hibernating for {duration} seconds.",
+    "session_stale_msg": "\u26a0\ufe0f Local session stale (> {minutes}m). Checking cloud...",
+    "local_load_fail_msg": "\u26a0\ufe0f Local load failed: {error}",
+    "pos_recovered_msg": "\ud83e\udde0 Recovered {count} positions (via {source}).",
+    "rehydrate_fail_msg": "\u26a0\ufe0f Failed to re-hydrate session: {error}",
+    "broker_zero_pos_msg": "\u2705 Broker reporting zero open positions.",
+    "broker_sync_msg": "\ud83d\udd04 Syncing internal state with Broker API...",
+    "ghost_pos_msg": "\ud83d\udc7b Re-importing missing position: {symbol} ({qty} lots)",
+    "handover_complete_msg": "\u2705 Handover complete. Managing {count} total positions.",
+    "register_app_actions_msg": "\u2699\ufe0f Registering App Actions...",
+    "app_actions_registered_msg": "\u2705 App Actions Registered.",
+    "engine_not_ready_msg": "\u26a0\ufe0f Engine not ready for action registration.",
+    "register_engine_actions_msg": "\u2699\ufe0f Registering Engine Actions...",
+    "engine_actions_registered_msg": "\u2705 Engine Actions Registered.",
+    "register_fact_providers_msg": "\u2699\ufe0f Registering Fact Providers...",
+    "fact_providers_registered_msg": "\u2705 Fact Providers Registered.",
+    "hibernate_msg": "\ud83d\udca4 Hibernating for {duration} seconds.",
     "unknown_strategy_name": "unknown_strategy"
   }
 }

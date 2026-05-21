@@ -10,7 +10,7 @@ from orbiter.utils.constants_manager import ConstantsManager
 from orbiter.utils.meta_config_manager import MetaConfigManager
 import rule_engine
 
-logger = logging.getLogger("ORBITER")
+logger = logging.getLogger(__name__)
 
 class StateManager:
     def __init__(self, client, symbols: List[str], config: Dict[str, Any], segment_name: str = 'nfo', clear_paper_positions: bool = False):

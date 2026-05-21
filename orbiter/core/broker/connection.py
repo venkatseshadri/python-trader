@@ -1,6 +1,7 @@
 import os
 import sys
 import yaml
+import json
 import logging
 import base64
 import hmac
@@ -10,19 +11,68 @@ import time
 import threading
 from typing import Dict, Optional, Any, List
 
-# Add ShoonyaApi-py to path
+# Add both API paths
 base_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 shoonya_path = os.path.join(os.path.dirname(base_dir), 'ShoonyaApi-py')
+flattrade_path = os.path.join(os.path.dirname(base_dir), 'FlattradeApi-py')
+
+# Add Flattrade dist to path first (so its NorenApi takes precedence if needed)
+sys.path.insert(0, os.path.join(flattrade_path, 'dist'))
+sys.path.insert(0, flattrade_path)
 sys.path.insert(0, shoonya_path)
 
-from api_helper import ShoonyaApiPy
+# Import both broker helpers
+from api_helper import ShoonyaApiPy as ShoonyaApi
+
+try:
+    from NorenRestApiPy.NorenApi import NorenApi as FlattradeNorenApi
+    FLATTRADE_API_AVAILABLE = True
+except ImportError as e:
+    print(f"⚠️ Flattrade NorenApi not available: {e}")
+    FLATTRADE_API_AVAILABLE = False
 
 try:
     import pyotp
 except ImportError:
     pyotp = None
 
-logger = logging.getLogger("ORBITER")
+logger = logging.getLogger("ConnectionManager")
+
+# Broker configurations
+BROKER_CONFIGS = {
+    'shoonya': {
+        'host': 'https://api.shoonya.com/NorenWClientAPI/',
+        'websocket': 'wss://api.shoonya.com/NorenWClientAPI/',
+        'login_type': 'password'  # password + TOTP
+    },
+    'flattrade': {
+        'host': 'https://piconnect.flattrade.in/PiConnectAPI/',
+        'websocket': 'wss://piconnect.flattrade.in/PiConnectWSAPI/',
+        'login_type': 'oauth'  # OAuth token
+    }
+}
+
+def get_broker_type() -> str:
+    """Determine which broker to use based on available credentials."""
+    # Check for Flattrade token first
+    flattrade_token_file = os.path.join(flattrade_path, 'tokens.json')
+    if os.path.exists(flattrade_token_file):
+        with open(flattrade_token_file) as f:
+            tokens = json.load(f)
+            if tokens.get('token'):
+                return 'flattrade'
+    
+    # Check for Shoonya credentials
+    shoonya_cred_files = [
+        os.path.join(shoonya_path, 'cred.yml'),
+        os.path.join(shoonya_path, 'cred.shoonya.yml'),
+    ]
+    for cred_file in shoonya_cred_files:
+        if os.path.exists(cred_file):
+            return 'shoonya'
+    
+    # Default to shoonya
+    return 'shoonya'
 
 class ConnectionManager:
     MAX_RECONNECT_ATTEMPTS = 10
@@ -31,10 +81,7 @@ class ConnectionManager:
     
     @staticmethod
     def _generate_totp(secret: str, interval: int = 30, digits: int = 6) -> Optional[str]:
-        """
-        Generate TOTP from a base32 secret.
-        Works even when `pyotp` is unavailable.
-        """
+        """Generate TOTP from a base32 secret."""
         try:
             clean = (secret or "").replace(" ", "").upper()
             if not clean:
@@ -50,8 +97,12 @@ class ConnectionManager:
         except Exception:
             return None
 
-    def __init__(self, config_path: str = '../cred.yml'):
-        self.api = ShoonyaApiPy()
+    def __init__(self, config_path: str = '../cred.yml', broker: str = None):
+        # Determine broker type
+        self.broker_type = broker or get_broker_type()
+        print(f"🎯 Using broker: {self.broker_type}")
+        
+        self.api = None
         self.socket_opened = False
         self._reconnect_attempts = 0
         self._reconnect_thread = None
@@ -61,22 +112,48 @@ class ConnectionManager:
         self._pending_reconnect = False
         self.tick_handler = None
         
-        # Load credentials - search multiple locations
+        if self.broker_type == 'flattrade':
+            self._init_flattrade()
+        else:
+            self._init_shoonya(config_path)
+
+    def _init_flattrade(self):
+        """Initialize Flattrade API - just store paths, create API at login time."""
+        if not FLATTRADE_API_AVAILABLE:
+            raise RuntimeError("Flattrade API not available")
+        
+        # Load user config for user ID
+        flattrade_cred_file = os.path.join(flattrade_path, 'cred.yml')
+        self.cred = {}
+        if os.path.exists(flattrade_cred_file):
+            with open(flattrade_cred_file) as f:
+                self.cred = yaml.load(f, Loader=yaml.FullLoader) or {}
+        
+        self.user_id = self.cred.get('user', 'FT055702')
+        
+        # Don't create API here - we'll create fresh at login time
+        self.api = None
+        self.tokens = {}
+        
+        print(f"🚀 Flattrade initialized (will create API at login): {self.user_id}")
+
+    def _init_shoonya(self, config_path: str):
+        """Initialize Shoonya API with password+TOTP."""
+        self.api = ShoonyaApi()
+        
+        # Load credentials
         possible_creds = []
         
         if config_path:
             if os.path.isabs(config_path):
                 possible_creds.append(config_path)
             else:
-                # From orbiter root
                 orbiter_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
                 possible_creds.append(os.path.abspath(os.path.join(orbiter_root, config_path)))
-                # From project root
                 project_root = os.path.dirname(orbiter_root)
                 possible_creds.append(os.path.join(project_root, config_path.lstrip('../')))
                 possible_creds.append(os.path.join(project_root, 'ShoonyaApi-py', config_path.lstrip('../')))
         
-        # Add common credential file names
         project_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
         possible_creds.extend([
             os.path.join(project_root, 'ShoonyaApi-py', 'cred.shoonya.yml'),
@@ -85,7 +162,6 @@ class ConnectionManager:
             os.path.join(project_root, 'cred.yml'),
         ])
         
-        # Find first existing cred file
         self.config_file = None
         for cred_file in possible_creds:
             if cred_file and os.path.exists(cred_file):
@@ -97,29 +173,91 @@ class ConnectionManager:
         
         with open(self.config_file) as f:
             self.cred = yaml.load(f, Loader=yaml.FullLoader)
-            
-        # 🔥 PRE-LOGIN NUCLEAR FIX: Inject username/account early
+        
+        # Inject username early
         setattr(self.api, '_NorenApi__username', self.cred['user'])
         setattr(self.api, '_NorenApi__accountid', self.cred['user'])
-
-        # Enable internal library logging
+        
+        # Enable logging
         logging.getLogger("NorenRestApiPy").setLevel(logging.DEBUG)
         logging.getLogger("urllib3").setLevel(logging.DEBUG)
         logging.getLogger("websocket").setLevel(logging.DEBUG)
         
-        print(f"🚀 BrokerClient Connection Initialized: {self.cred['user']}")
+        print(f"🚀 Shoonya Connection Initialized: {self.cred['user']}")
 
     def login(self, factor2_override: Optional[str] = None) -> bool:
         print("🔐 Authenticating...")
         
+        if self.broker_type == 'flattrade':
+            return self._login_flattrade()
+        else:
+            return self._login_shoonya(factor2_override)
+
+    def _login_flattrade(self) -> bool:
+        """Login to Flattrade - exec v4 module directly in same context."""
+        import importlib.util
+        import logging
+        
+        try:
+            # Disable verbose logging
+            for name in ['selenium', 'urllib3', 'websocket', 'NorenRestApiPy']:
+                logging.getLogger(name).setLevel(logging.CRITICAL)
+            
+            print("🔄 Running Flattrade OAuth...")
+            
+            # Import v4_e2e as module (same process = same context)
+            spec = importlib.util.spec_from_file_location(
+                "flattrade_v4_e2e", 
+                os.path.join(flattrade_path, 'flattrade_v4_e2e.py')
+            )
+            e2e_module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(e2e_module)
+            
+            # Run it (this does auth + sets session internally)
+            # The v4 module has set_session called already
+            # We need to get its API for our use
+            
+            # Alternative: get token and recreate API
+            with open(os.path.join(flattrade_path, 'tokens.json'), 'r') as f:
+                self.tokens = json.load(f)
+            
+            # Create our API with same token
+            self.api = FlattradeNorenApi(
+                host='https://piconnect.flattrade.in/PiConnectAPI/',
+                websocket='wss://piconnect.flattrade.in/PiConnectWSAPI/'
+            )
+            
+            # Get user from loaded file
+            user = self.tokens.get('client', 'FT055702')
+            token = self.tokens.get('token')
+            
+            # Set session using the token from same run
+            result = self.api.set_session(userid=user, accesstoken=token)
+            
+            if result:
+                print("✅ Flattrade session established")
+                return True
+            else:
+                print(f"❌ Session set failed")
+                return False
+                
+        except Exception as e:
+            print(f"❌ Login error: {e}")
+            import traceback
+            traceback.print_exc()
+            return False
+
+    def _login_shoonya(self, factor2_override: Optional[str] = None) -> bool:
+        """Login to Shoonya using password+TOTP."""
         two_fa = ""
-        # 1. Priority: Manual override
+        
+        # Priority 1: Manual override
         if factor2_override:
             two_fa = factor2_override.strip()
         elif os.environ.get("ORBITER_2FA"):
             two_fa = os.environ.get("ORBITER_2FA", "").strip()
         
-        # 2. Priority: Automated TOTP (Best for Service/Daemon)
+        # Priority 2: Automated TOTP
         elif self.cred.get('totp_key'):
             try:
                 if pyotp:
@@ -129,12 +267,10 @@ class ConnectionManager:
                     two_fa = self._generate_totp(self.cred.get('totp_key', '')) or ""
                 if two_fa:
                     print("🤖 Automated TOTP generated")
-                else:
-                    print("⚠️ TOTP generation failed.")
             except Exception as e:
                 print(f"⚠️ TOTP generation failed: {e}")
 
-        # 3. Priority: Interactive Input (Fallback)
+        # Priority 3: Interactive input
         if not two_fa:
             try:
                 current = self.cred.get('factor2', '')
@@ -142,15 +278,13 @@ class ConnectionManager:
                 if not two_fa:
                     two_fa = current
             except (EOFError, RuntimeError):
-                # Running in non-interactive environment (service)
                 two_fa = self.cred.get('factor2', '')
                 if not two_fa:
-                    print("❌ No 2FA provided and environment is non-interactive.")
+                    print("❌ No 2FA provided")
                     return False
 
         if two_fa:
             self.cred['factor2'] = two_fa
-            # Update local credentials file if it changed
             try:
                 with open(self.config_file, 'w') as f:
                     yaml.dump(self.cred, f)
@@ -160,18 +294,17 @@ class ConnectionManager:
             userid=self.cred['user'],
             password=self.cred['pwd'],
             twoFA=self.cred['factor2'],
-            vendor_code=self.cred['vc'],
-            api_secret=self.cred['apikey'],
-            imei=self.cred['imei']
+            vendor_code=self.cred.get('vc', ''),
+            api_secret=self.cred.get('apikey', ''),
+            imei=self.cred.get('imei', '')
         )
+        
         if not ret or str(ret.get('stat', '')).lower() != 'ok':
             reason = ret.get('emsg') or ret.get('reason') if isinstance(ret, dict) else ''
             print(f"❌ Login failed{': ' + reason if reason else ''}")
             return False
         
-        # 🔥 NUCLEAR FIX (v3.14.9)
-        # Manually inject mangled private attributes to ensure all internal API calls (like get_positions)
-        # always find the credentials regardless of how the object was initialized.
+        # Inject credentials
         setattr(self.api, '_NorenApi__username', self.cred['user'])
         setattr(self.api, '_NorenApi__accountid', self.cred['user'])
         
@@ -183,26 +316,23 @@ class ConnectionManager:
             stat = response.get('stat', '')
             if stat == 'Not_Ok':
                 emsg = response.get('emsg', '')
-                if 'session' in emsg.lower() or 'session' in str(emsg).lower():
+                if 'session' in emsg.lower():
                     return True
         return False
 
     def handle_api_call(self, api_method, *args, max_retries=2, **kwargs):
-        """
-        Wrapper for API calls that handles session expiry automatically.
-        Returns (success, response) tuple.
-        """
+        """Wrapper for API calls that handles session expiry."""
         for attempt in range(max_retries):
             try:
                 response = api_method(*args, **kwargs)
                 
                 if self._is_session_expired(response):
                     if attempt < max_retries - 1:
-                        logger.warning(f"🔑 Session expired. Re-authenticating (attempt {attempt + 1}/{max_retries})...")
+                        logger.warning(f"🔑 Session expired. Re-authenticating...")
                         if self.login():
-                            logger.info(f"✅ Re-login successful. Retrying API call...")
+                            logger.info(f"✅ Re-login successful")
                             continue
-                    logger.error(f"❌ Session expired and re-authentication failed.")
+                    logger.error(f"❌ Session expired and re-auth failed")
                     return False, response
                 return True, response
                 
@@ -214,8 +344,7 @@ class ConnectionManager:
                 return False, None
 
     def start_live_feed(self, symbols: List[Any], on_tick_callback, verbose=False):
-        logger.debug(f"[{self.__class__.__name__}.start_live_feed] - Starting live feed for {len(symbols)} symbols.")
-        logger.debug(f"[{self.__class__.__name__}.start_live_feed] - Input symbols: {symbols[:3]}...")
+        logger.debug(f"[{self.__class__.__name__}.start_live_feed] - Starting for {len(symbols)} symbols")
         
         self._symbols_to_subscribe = symbols
         self._on_tick_callback = on_tick_callback
@@ -226,44 +355,38 @@ class ConnectionManager:
                 tk = str(s.get('token'))
                 ex = s.get('exchange', 'NSE')
                 token_to_exch[tk] = ex
-                logger.debug(f"[{self.__class__.__name__}.start_live_feed] - Dict symbol: token={tk}, exchange={ex}")
             elif '|' in str(s):
                 ex, tk = str(s).split('|')
                 token_to_exch[tk] = ex
 
         def on_tick(message):
             if 'lp' not in message: 
-                logger.debug(f"WS message ignored (no lp): {message}")
                 return
             token = str(message.get('tk', ''))
             exch = token_to_exch.get(token) or message.get('e', 'NSE')
-            logger.debug(f"WS tick for {token} ({exch})")
             on_tick_callback(message, token, exch)
         
         def on_open():
             self.socket_opened = True
             self._reconnect_attempts = 0
             logger.info("🚀 WEBSOCKET LIVE!")
+            
             formatted_symbols = []
             for s in symbols:
                 if isinstance(s, dict):
                     tk = s.get('token')
                     ex = s.get('exchange', 'NSE')
                     formatted_symbols.append(f"{ex}|{tk}")
-                    logger.debug(f"[{self.__class__.__name__}.on_open] - Subscribing dict: {ex}|{tk}")
                 elif '|' in str(s):
                     formatted_symbols.append(str(s))
-                    logger.debug(f"[{self.__class__.__name__}.on_open] - Subscribing pipe: {str(s)}")
                 else:
                     formatted_symbols.append(f"NSE|{s}")
-                    logger.debug(f"[{self.__class__.__name__}.on_open] - Subscribing default: NSE|{s}")
             
-            logger.debug(f"Subscribing to: {formatted_symbols}")
             self.api.subscribe(formatted_symbols, feed_type='d')
             self.api.subscribe_orders()
         
         def on_close():
-            logger.warning(f"🔌 WebSocket closed. Attempting reconnect...")
+            logger.warning(f"🔌 WebSocket closed. Reconnecting...")
             self.socket_opened = False
             self._schedule_reconnect()
         
@@ -271,14 +394,14 @@ class ConnectionManager:
             subscribe_callback=on_tick,
             socket_open_callback=on_open,
             socket_close_callback=on_close,
-            order_update_callback=lambda x: print("📋 ORDER:", x)
+            order_update_callback=lambda x: logger.info(f"📋 ORDER: {x}")
         )
 
     def _schedule_reconnect(self):
         if not self._should_reconnect:
             return
         if self._reconnect_attempts >= self.MAX_RECONNECT_ATTEMPTS:
-            logger.error(f"❌ Max reconnection attempts ({self.MAX_RECONNECT_ATTEMPTS}) reached. Giving up.")
+            logger.error(f"❌ Max reconnection attempts reached")
             return
         if self._pending_reconnect:
             return
@@ -286,7 +409,7 @@ class ConnectionManager:
         self._pending_reconnect = True
         delay = min(self.INITIAL_RECONNECT_DELAY * (2 ** self._reconnect_attempts), self.MAX_RECONNECT_DELAY)
         self._reconnect_attempts += 1
-        logger.info(f"⏳ Reconnecting in {delay}s (attempt {self._reconnect_attempts}/{self.MAX_RECONNECT_ATTEMPTS})...")
+        logger.info(f"⏳ Reconnecting in {delay}s...")
         
         def delayed_reconnect():
             self._pending_reconnect = False
@@ -294,7 +417,6 @@ class ConnectionManager:
                 return
             try:
                 self.start_live_feed(self._symbols_to_subscribe, self._on_tick_callback)
-                logger.info(f"✅ Reconnected successfully after {self._reconnect_attempts} attempts")
             except Exception as e:
                 logger.error(f"❌ Reconnection failed: {e}")
                 self._schedule_reconnect()

@@ -13,7 +13,10 @@ from orbiter.core.broker.order_manager import OrderManager
 
 def _create_logger(project_root: str, segment_name: str) -> logging.Logger:
     """Create a logger for trade calls."""
-    log_dir = os.path.join(project_root, 'logs', segment_name)
+    from orbiter.utils.system import get_manifest
+    manifest = get_manifest()
+    logs_base = manifest.get('structure', {}).get('logs', 'logs/system').replace('logs/system', 'logs')
+    log_dir = os.path.join(project_root, logs_base, segment_name)
     os.makedirs(log_dir, exist_ok=True)
     path = os.path.join(log_dir, 'trade_calls.log')
     

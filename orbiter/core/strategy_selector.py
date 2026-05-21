@@ -4,11 +4,11 @@ import logging
 from orbiter.utils.yf_adapter import get_market_adx, get_market_regime
 from orbiter.utils.argument_parser import ArgumentParser
 
-logger = logging.getLogger("ORBITER")
-
-
 class StrategySelector:
     """Handles dynamic strategy selection based on market regime."""
+
+    # Class-level logger for static methods
+    logger = logging.getLogger(__name__)
 
     @staticmethod
     def evaluate(context: dict, project_root: str) -> tuple[str | None, str | None]:

@@ -44,7 +44,7 @@ class TestNoDataHandling(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         setup_logging('TRACE', project_root)
-        cls.logger = logging.getLogger("ORBITER")
+        cls.logger = logging.getLogger("TestNoDataHandling")
         cls.logger.info("=== TestNoDataHandling: Starting ===")
     
     def test_01_no_data_response_parsing(self):
@@ -306,7 +306,7 @@ class TestNoDataFixRecommendations(unittest.TestCase):
     
     def test_recommendations(self):
         """Print recommendations for fixing no data."""
-        logger = logging.getLogger("ORBITER")
+        logger = logging.getLogger("tests.unit.test_no_data_handling")
         
         recommendations = """
 === RECOMMENDATIONS FOR FIXING "NO DATA" / YF FALLBACK ISSUES ===

@@ -22,7 +22,7 @@ class FakeApi:
 
 class TestOrderExecutor(unittest.TestCase):
     def setUp(self):
-        self.logger = logging.getLogger("test_executor")
+        self.logger = logging.getLogger("FakeApi")
 
     def test_get_execution_params_override_and_default(self):
         policy = {

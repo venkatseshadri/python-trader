@@ -12,7 +12,10 @@ from orbiter.core.broker.broker_options_executor import BrokerOptionsOrderExecut
 
 def _create_logger(project_root: str, segment_name: str) -> logging.Logger:
     """Create a logger for trade calls."""
-    log_dir = os.path.join(project_root, 'logs', segment_name)
+    from orbiter.utils.system import get_manifest
+    manifest = get_manifest()
+    logs_base = manifest.get('structure', {}).get('logs', 'logs/system').replace('logs/system', 'logs')
+    log_dir = os.path.join(project_root, logs_base, segment_name)
     os.makedirs(log_dir, exist_ok=True)
     path = os.path.join(log_dir, 'trade_calls.log')
     
@@ -59,8 +62,12 @@ class BrokerOrderExecutor:
         """Place an option order."""
         return self._options_executor.place_option_order(option_details, side, execute, product_type, price_type)
     
-    def place_spread(self, spread_details: Dict, execute: bool, product_type: str, price_type: str) -> Dict:
+    def place_spread(self, spread_details: Dict = None, execute: bool = False, product_type: str = 'C', price_type: str = 'L', *args, **kwargs):
         """Place a spread order."""
+        if spread_details is None:
+            spread_details = {}
+        for k, v in kwargs.items():
+            spread_details[k] = v
         return self._options_executor.place_spread(spread_details, execute, product_type, price_type)
     
     def get_option_theta(self, symbol: str, expiry_date: str, strike_price: float, option_type: str):

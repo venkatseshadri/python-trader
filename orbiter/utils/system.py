@@ -1,10 +1,14 @@
 import os
 import sys
 import json
+import logging
 import subprocess
 from datetime import datetime
 from .data_manager import ConfigLoader, DataManager
 from .argument_parser import ArgumentParser
+
+# Module-level logger
+logger = logging.getLogger(__name__)
 
 LOCK_ACQUIRE = "acquire"
 LOCK_RELEASE = "release"
@@ -44,7 +48,7 @@ def get_global_config() -> dict:
     """Get loaded global config."""
     return GLOBAL_CONFIG
 
-def bootstrap(logger) -> tuple[str, dict]:
+def bootstrap() -> tuple[str, dict]:
     """
     Early initialization: resolve root, load manifest, init constants, parse CLI.
     Must be called AFTER setup_logging() in main.py.
@@ -76,20 +80,15 @@ def bootstrap(logger) -> tuple[str, dict]:
     logger.debug(f"Constants loaded: {list(CONSTANTS.keys())}")
 
     # Load global_config.json - optional, system-wide settings
-    global_config_path = ConfigLoader.get_path(project_root, 'optional_files', 'global_config')
-    if global_config_path:
-        if os.path.exists(global_config_path):
-            GLOBAL_CONFIG = ConfigLoader.load_json_file(global_config_path)
-            logger.debug(f"Global config loaded: {list(GLOBAL_CONFIG.keys())}")
-        else:
-            # Path resolved but file doesn't exist - this is optional, log what it's for
-            logger.info("📄 global_config.json not found (optional) - expected at orbiter/config/global_config.json")
-            logger.info("   Purpose: Strategy-wide parameters (trade score thresholds, risk limits)")
-            logger.info("   Example: orbiter/config/global_config.json.example")
-            GLOBAL_CONFIG = {}
+    # Use ConfigLoader.load_config for consistent manifest-based loading
+    GLOBAL_CONFIG = ConfigLoader.load_config(project_root, 'optional_files', 'global_config')
+    if GLOBAL_CONFIG:
+        logger.debug(f"Global config loaded: {list(GLOBAL_CONFIG.keys())}")
     else:
-        # Path not in manifest - different error
-        logger.warning("⚠️ global_config.json not in manifest (orbiter/config/global_config.json)")
+        # Empty config - optional file doesn't exist or is empty
+        logger.info("📄 global_config.json not found (optional) - expected at orbiter/config/global_config.json")
+        logger.info("   Purpose: Strategy-wide parameters (trade score thresholds, risk limits)")
+        logger.info("   Example: orbiter/config/global_config.json.example")
         GLOBAL_CONFIG = {}
     
     # Parse CLI arguments to determine strategy code, debug mode, etc.

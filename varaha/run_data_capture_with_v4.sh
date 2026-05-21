@@ -1,0 +1,120 @@
+#!/bin/bash
+# Master Data Capture + Aggregation Wrapper
+# Starts v3.1 (1-min capture) and v4 (multi-TF aggregation) together
+# Both run continuously from 9:14 AM until 3:31 PM
+
+set -euo pipefail
+
+PROJECT_ROOT=/home/trading_ceo/python-trader
+ANTARIKSH_ROOT=/home/trading_ceo/antariksh
+LOG_DIR=/home/trading_ceo/antariksh/logs
+LOG_V3_NIFTY="$LOG_DIR/v3_nifty.log"
+LOG_V3_SENSEX="$LOG_DIR/v3_sensex.log"
+LOG_V4="$LOG_DIR/v4_aggregator.log"
+LOCK="/home/trading_ceo/antariksh/locks/data_capture_master.lock"
+
+# Check if already running
+if [ -f "$LOCK" ]; then
+    OLD_PID=$(cat "$LOCK")
+    if kill -0 "$OLD_PID" 2>/dev/null; then
+        echo "[$(date)] Master already running (PID: $OLD_PID), exiting"
+        exit 0
+    else
+        echo "[$(date)] Stale lock found, removing"
+        rm -f "$LOCK"
+    fi
+fi
+
+# Create lock file
+trap 'rm -f "$LOCK"; pkill -f "data_capture_v3.1_duckdb.py|data_capture_v4_queue"' EXIT
+echo $$ > "$LOCK"
+
+echo "[$(date)] Starting Data Capture + Aggregation Pipeline"
+
+# Start v3.1 NIFTY in background (uses varaha_data.duckdb)
+echo "[$(date)] Starting v3.1 NIFTY..."
+cd "$PROJECT_ROOT"
+nohup python3 varaha/data_capture_v3.1_duckdb.py --index NIFTY --db varaha/data/varaha_data.duckdb >>"$LOG_V3_NIFTY" 2>&1 &
+V3_NIFTY_PID=$!
+echo "[$(date)] v3.1 NIFTY started (PID: $V3_NIFTY_PID)"
+
+# Start v3.1 SENSEX in background (uses separate varaha_data_sensex.duckdb)
+echo "[$(date)] Starting v3.1 SENSEX..."
+nohup python3 varaha/data_capture_v3.1_duckdb.py --index SENSEX --db varaha/data/varaha_data_sensex.duckdb >>"$LOG_V3_SENSEX" 2>&1 &
+V3_SENSEX_PID=$!
+echo "[$(date)] v3.1 SENSEX started (PID: $V3_SENSEX_PID)"
+
+# Pre-flight: verify v4 aggregator can import before starting
+echo "[$(date)] Pre-flight: verifying v4 aggregator imports..."
+if ! cd "$ANTARIKSH_ROOT" && python3 -c "from data_capture_v4_queue_aggregator import MultiTFAggregatorQueue; print('OK')" 2>/dev/null; then
+    echo "[$(date)] ⚠️  V4 import check failed — aggregator may have issues"
+fi
+
+# Start v4 (Multi-TF Aggregator) in background
+echo "[$(date)] Starting v4 (Multi-TF Aggregator)..."
+cd "$ANTARIKSH_ROOT"
+nohup python3 data_capture_v4_queue_aggregator.py >>"$LOG_V4" 2>&1 &
+V4_PID=$!
+sleep 2
+if kill -0 $V4_PID 2>/dev/null; then
+    echo "[$(date)] v4 started (PID: $V4_PID)"
+else
+    echo "[$(date)] ⚠️  v4 failed to start — check $LOG_V4"
+fi
+
+echo "[$(date)] Pipeline running:"
+echo "  v3.1 NIFTY (PID $V3_NIFTY_PID) → 1-min capture"
+echo "  v3.1 SENSEX (PID $V3_SENSEX_PID) → 1-min capture"
+echo "  v4 (PID $V4_PID) → Multi-TF aggregation"
+echo ""
+echo "Logs:"
+echo "  v3 NIFTY: $LOG_V3_NIFTY"
+echo "  v3 SENSEX: $LOG_V3_SENSEX"
+echo "  v4: $LOG_V4"
+echo ""
+
+# Keep master process alive, monitoring child processes
+while true; do
+    # Check if market hours are over (after 15:31)
+    HOUR=$(date +%H)
+    MIN=$(date +%M)
+    WEEKDAY=$(date +%u)
+
+    if [ "$WEEKDAY" -ge 6 ] || ([ "$HOUR" -gt 15 ] || ([ "$HOUR" -eq 15 ] && [ "$MIN" -ge 31 ])); then
+        echo "[$(date)] Market closed, shutting down pipeline"
+        break
+    fi
+
+    # Check if child processes are alive
+    if ! kill -0 $V3_NIFTY_PID 2>/dev/null; then
+        echo "[$(date)] WARNING: v3.1 NIFTY died, restarting..."
+        cd "$PROJECT_ROOT"
+        nohup python3 varaha/data_capture_v3.1_duckdb.py --index NIFTY --db varaha/data/varaha_data.duckdb >>"$LOG_V3_NIFTY" 2>&1 &
+        V3_NIFTY_PID=$!
+    fi
+
+    if ! kill -0 $V3_SENSEX_PID 2>/dev/null; then
+        echo "[$(date)] WARNING: v3.1 SENSEX died, restarting..."
+        cd "$PROJECT_ROOT"
+        nohup python3 varaha/data_capture_v3.1_duckdb.py --index SENSEX --db varaha/data/varaha_data_sensex.duckdb >>"$LOG_V3_SENSEX" 2>&1 &
+        V3_SENSEX_PID=$!
+    fi
+
+    if ! kill -0 $V4_PID 2>/dev/null; then
+        echo "[$(date)] WARNING: v4 died, restarting..."
+        cd "$ANTARIKSH_ROOT"
+        nohup python3 data_capture_v4_queue_aggregator.py >>"$LOG_V4" 2>&1 &
+        V4_PID=$!
+        sleep 1
+        if kill -0 $V4_PID 2>/dev/null; then
+            echo "[$(date)] v4 restarted (PID: $V4_PID)"
+        else
+            echo "[$(date)] ⚠️  v4 restart failed — check $LOG_V4"
+        fi
+    fi
+
+    sleep 30  # Check every 30 seconds
+done
+
+echo "[$(date)] Pipeline stopped"
+exit 0

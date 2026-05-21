@@ -3,128 +3,1447 @@
     "symbol": "SENSEX",
     "token": "825565",
     "exchange": "BFO",
-    "derivative": "option",
-    "instrument_type": "index",
-    "expiry_cycle": "weekly"
+    "instrument_type": "index"
   },
   {
     "symbol": "BANKEX",
     "token": "825571",
     "exchange": "BFO",
-    "derivative": "option",
-    "instrument_type": "index",
-    "expiry_cycle": "weekly"
+    "instrument_type": "index"
   },
   {
-    "symbol": "RELIANCE",
-    "token": "500325",
-    "exchange": "BSE",
-    "derivative": "option",
+    "symbol": "360ONE",
+    "token": "851840",
+    "exchange": "BFO",
     "instrument_type": "stock",
-    "expiry_cycle": "monthly"
+    "lotsize": 500
   },
   {
-    "symbol": "HDFCBANK",
-    "token": "500180",
-    "exchange": "BSE",
-    "derivative": "option",
+    "symbol": "ABB",
+    "token": "849188",
+    "exchange": "BFO",
     "instrument_type": "stock",
-    "expiry_cycle": "monthly"
+    "lotsize": 125
   },
   {
-    "symbol": "TCS",
-    "token": "532540",
-    "exchange": "BSE",
-    "derivative": "option",
+    "symbol": "ABCAPITAL",
+    "token": "855074",
+    "exchange": "BFO",
     "instrument_type": "stock",
-    "expiry_cycle": "monthly"
+    "lotsize": 3100
   },
   {
-    "symbol": "INFY",
-    "token": "500209",
-    "exchange": "BSE",
-    "derivative": "option",
+    "symbol": "ADANIENSOL",
+    "token": "850350",
+    "exchange": "BFO",
     "instrument_type": "stock",
-    "expiry_cycle": "monthly"
+    "lotsize": 675
   },
   {
-    "symbol": "ICICIBANK",
-    "token": "532174",
-    "exchange": "BSE",
-    "derivative": "option",
+    "symbol": "ADANIENT",
+    "token": "855951",
+    "exchange": "BFO",
     "instrument_type": "stock",
-    "expiry_cycle": "monthly"
+    "lotsize": 309
   },
   {
-    "symbol": "SBIN",
-    "token": "500112",
-    "exchange": "BSE",
-    "derivative": "option",
+    "symbol": "ADANIGREEN",
+    "token": "853250",
+    "exchange": "BFO",
     "instrument_type": "stock",
-    "expiry_cycle": "monthly"
+    "lotsize": 600
+  },
+  {
+    "symbol": "ADANIPORTS",
+    "token": "853489",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 475
+  },
+  {
+    "symbol": "ALKEM",
+    "token": "853663",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 125
+  },
+  {
+    "symbol": "AMBER",
+    "token": "851773",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 100
+  },
+  {
+    "symbol": "AMBUJACEM",
+    "token": "852171",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 1050
+  },
+  {
+    "symbol": "ANGELONE",
+    "token": "853114",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 2500
+  },
+  {
+    "symbol": "APLAPOLLO",
+    "token": "855278",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 350
+  },
+  {
+    "symbol": "APOLLOHOSP",
+    "token": "852347",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 125
+  },
+  {
+    "symbol": "ASHOKLEY",
+    "token": "855190",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 5000
+  },
+  {
+    "symbol": "ASIANPAINT",
+    "token": "854495",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 250
+  },
+  {
+    "symbol": "ASTRAL",
+    "token": "854629",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 425
+  },
+  {
+    "symbol": "AUBANK",
+    "token": "850224",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 1000
+  },
+  {
+    "symbol": "AUROPHARMA",
+    "token": "852690",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 550
   },
   {
     "symbol": "AXISBANK",
-    "token": "532215",
-    "exchange": "BSE",
-    "derivative": "option",
+    "token": "851179",
+    "exchange": "BFO",
     "instrument_type": "stock",
-    "expiry_cycle": "monthly"
+    "lotsize": 625
   },
   {
-    "symbol": "KOTAKBANK",
-    "token": "500247",
-    "exchange": "BSE",
-    "derivative": "option",
+    "symbol": "BAJAJ-AUTO",
+    "token": "850357",
+    "exchange": "BFO",
     "instrument_type": "stock",
-    "expiry_cycle": "monthly"
+    "lotsize": 75
+  },
+  {
+    "symbol": "BAJAJFINSV",
+    "token": "856247",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 250
+  },
+  {
+    "symbol": "BAJAJHLDNG",
+    "token": "851487",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 50
   },
   {
     "symbol": "BAJFINANCE",
-    "token": "500034",
-    "exchange": "BSE",
-    "derivative": "option",
+    "token": "849234",
+    "exchange": "BFO",
     "instrument_type": "stock",
-    "expiry_cycle": "monthly"
+    "lotsize": 750
   },
   {
-    "symbol": "TITAN",
-    "token": "500114",
-    "exchange": "BSE",
-    "derivative": "option",
+    "symbol": "BANDHANBNK",
+    "token": "852449",
+    "exchange": "BFO",
     "instrument_type": "stock",
-    "expiry_cycle": "monthly"
+    "lotsize": 3600
   },
   {
-    "symbol": "LT",
-    "token": "500510",
-    "exchange": "BSE",
-    "derivative": "option",
+    "symbol": "BANKBARODA",
+    "token": "855664",
+    "exchange": "BFO",
     "instrument_type": "stock",
-    "expiry_cycle": "monthly"
+    "lotsize": 2925
+  },
+  {
+    "symbol": "BANKINDIA",
+    "token": "853331",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 5200
+  },
+  {
+    "symbol": "BDL",
+    "token": "856572",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 350
+  },
+  {
+    "symbol": "BEL",
+    "token": "850090",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 1425
+  },
+  {
+    "symbol": "BHARATFORG",
+    "token": "851075",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 500
+  },
+  {
+    "symbol": "BHARTIARTL",
+    "token": "851125",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 475
+  },
+  {
+    "symbol": "BHEL",
+    "token": "849739",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 2625
+  },
+  {
+    "symbol": "BIOCON",
+    "token": "855223",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 2500
+  },
+  {
+    "symbol": "BLUESTARCO",
+    "token": "854113",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 325
+  },
+  {
+    "symbol": "BOSCHLTD",
+    "token": "849434",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 25
+  },
+  {
+    "symbol": "BPCL",
+    "token": "856125",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 1975
+  },
+  {
+    "symbol": "BRITANNIA",
+    "token": "854474",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 125
+  },
+  {
+    "symbol": "BSE",
+    "token": "847800",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 375
+  },
+  {
+    "symbol": "CAMS",
+    "token": "851251",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 750
+  },
+  {
+    "symbol": "CANBK",
+    "token": "853485",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 6750
+  },
+  {
+    "symbol": "CDSL",
+    "token": "847853",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 475
+  },
+  {
+    "symbol": "CGPOWER",
+    "token": "855550",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 850
+  },
+  {
+    "symbol": "CHOLAFIN",
+    "token": "855695",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 625
+  },
+  {
+    "symbol": "CIPLA",
+    "token": "853767",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 375
+  },
+  {
+    "symbol": "COALINDIA",
+    "token": "851766",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 1350
+  },
+  {
+    "symbol": "COFORGE",
+    "token": "850352",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 375
+  },
+  {
+    "symbol": "COLPAL",
+    "token": "848709",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 225
+  },
+  {
+    "symbol": "CONCOR",
+    "token": "856396",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 1250
+  },
+  {
+    "symbol": "CROMPTON",
+    "token": "853501",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 1800
+  },
+  {
+    "symbol": "CUMMINSIND",
+    "token": "855206",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 200
+  },
+  {
+    "symbol": "DABUR",
+    "token": "850258",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 1250
+  },
+  {
+    "symbol": "DALBHARAT",
+    "token": "850447",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 325
+  },
+  {
+    "symbol": "DELHIVERY",
+    "token": "853011",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 2075
+  },
+  {
+    "symbol": "DIVISLAB",
+    "token": "854158",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 100
+  },
+  {
+    "symbol": "DIXON",
+    "token": "851595",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 50
+  },
+  {
+    "symbol": "DLF",
+    "token": "850429",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 825
+  },
+  {
+    "symbol": "DMART",
+    "token": "855800",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 150
+  },
+  {
+    "symbol": "DRREDDY",
+    "token": "850277",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 625
+  },
+  {
+    "symbol": "EICHERMOT",
+    "token": "852045",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 100
+  },
+  {
+    "symbol": "ETERNAL",
+    "token": "851511",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 2425
+  },
+  {
+    "symbol": "EXIDEIND",
+    "token": "854358",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 1800
+  },
+  {
+    "symbol": "FEDERALBNK",
+    "token": "852177",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 5000
+  },
+  {
+    "symbol": "FORTIS",
+    "token": "850815",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 775
+  },
+  {
+    "symbol": "GAIL",
+    "token": "856569",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 3150
+  },
+  {
+    "symbol": "GLENMARK",
+    "token": "852397",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 375
+  },
+  {
+    "symbol": "GMRAIRPORT",
+    "token": "849124",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 6975
+  },
+  {
+    "symbol": "GODREJCP",
+    "token": "852362",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 500
+  },
+  {
+    "symbol": "GODREJPROP",
+    "token": "856008",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 275
+  },
+  {
+    "symbol": "GRASIM",
+    "token": "856028",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 250
+  },
+  {
+    "symbol": "HAL",
+    "token": "855875",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 150
+  },
+  {
+    "symbol": "HAVELLS",
+    "token": "849388",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 500
+  },
+  {
+    "symbol": "HCLTECH",
+    "token": "855474",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 350
+  },
+  {
+    "symbol": "HDFCAMC",
+    "token": "851337",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 300
+  },
+  {
+    "symbol": "HDFCBANK",
+    "token": "853099",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 550
+  },
+  {
+    "symbol": "HDFCLIFE",
+    "token": "848734",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 1100
+  },
+  {
+    "symbol": "HEROMOTOCO",
+    "token": "852113",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 150
+  },
+  {
+    "symbol": "HINDALCO",
+    "token": "855400",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 700
+  },
+  {
+    "symbol": "HINDPETRO",
+    "token": "852282",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 2025
   },
   {
     "symbol": "HINDUNILVR",
-    "token": "500696",
-    "exchange": "BSE",
-    "derivative": "option",
+    "token": "852597",
+    "exchange": "BFO",
     "instrument_type": "stock",
-    "expiry_cycle": "monthly"
+    "lotsize": 300
+  },
+  {
+    "symbol": "HINDZINC",
+    "token": "854197",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 1225
+  },
+  {
+    "symbol": "HUDCO",
+    "token": "853819",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 2775
+  },
+  {
+    "symbol": "ICICIBANK",
+    "token": "853336",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 700
+  },
+  {
+    "symbol": "ICICIGI",
+    "token": "853581",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 325
+  },
+  {
+    "symbol": "ICICIPRULI",
+    "token": "855186",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 925
+  },
+  {
+    "symbol": "IDEA",
+    "token": "854246",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 71475
+  },
+  {
+    "symbol": "IDFCFIRSTB",
+    "token": "854636",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 9275
+  },
+  {
+    "symbol": "IEX",
+    "token": "855366",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 3750
+  },
+  {
+    "symbol": "INDHOTEL",
+    "token": "855394",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 1000
+  },
+  {
+    "symbol": "INDIANB",
+    "token": "852519",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 1000
+  },
+  {
+    "symbol": "INDIGO",
+    "token": "848763",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 150
+  },
+  {
+    "symbol": "INDUSINDBK",
+    "token": "854151",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 700
+  },
+  {
+    "symbol": "INDUSTOWER",
+    "token": "850253",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 1700
+  },
+  {
+    "symbol": "INFY",
+    "token": "849078",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 400
+  },
+  {
+    "symbol": "INOXWIND",
+    "token": "853455",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 3575
+  },
+  {
+    "symbol": "IOC",
+    "token": "850551",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 4875
+  },
+  {
+    "symbol": "IREDA",
+    "token": "851210",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 3450
+  },
+  {
+    "symbol": "IRFC",
+    "token": "856630",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 4250
   },
   {
     "symbol": "ITC",
-    "token": "500875",
-    "exchange": "BSE",
-    "derivative": "option",
+    "token": "850573",
+    "exchange": "BFO",
     "instrument_type": "stock",
-    "expiry_cycle": "monthly"
+    "lotsize": 1600
+  },
+  {
+    "symbol": "JINDALSTEL",
+    "token": "854583",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 625
+  },
+  {
+    "symbol": "JIOFIN",
+    "token": "854035",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 2350
+  },
+  {
+    "symbol": "JSWENERGY",
+    "token": "853355",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 1000
+  },
+  {
+    "symbol": "JSWSTEEL",
+    "token": "848569",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 675
+  },
+  {
+    "symbol": "JUBLFOOD",
+    "token": "856333",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 1250
+  },
+  {
+    "symbol": "KALYANKJIL",
+    "token": "855485",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 1175
+  },
+  {
+    "symbol": "KAYNES",
+    "token": "856548",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 100
+  },
+  {
+    "symbol": "KEI",
+    "token": "854271",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 175
+  },
+  {
+    "symbol": "KFINTECH",
+    "token": "854333",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 500
+  },
+  {
+    "symbol": "KOTAKBANK",
+    "token": "848894",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 2000
+  },
+  {
+    "symbol": "KPITTECH",
+    "token": "856359",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 425
+  },
+  {
+    "symbol": "LAURUSLABS",
+    "token": "856496",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 850
+  },
+  {
+    "symbol": "LICHSGFIN",
+    "token": "854369",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 1000
+  },
+  {
+    "symbol": "LICI",
+    "token": "851792",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 700
+  },
+  {
+    "symbol": "LODHA",
+    "token": "850330",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 450
+  },
+  {
+    "symbol": "LT",
+    "token": "855584",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 175
+  },
+  {
+    "symbol": "LTF",
+    "token": "852733",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 2250
+  },
+  {
+    "symbol": "LTM",
+    "token": "850818",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 150
+  },
+  {
+    "symbol": "LUPIN",
+    "token": "855671",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 425
+  },
+  {
+    "symbol": "M&M",
+    "token": "850847",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 200
+  },
+  {
+    "symbol": "MANAPPURAM",
+    "token": "852876",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 3000
+  },
+  {
+    "symbol": "MANKIND",
+    "token": "855744",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 225
+  },
+  {
+    "symbol": "MARICO",
+    "token": "856074",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 1200
   },
   {
     "symbol": "MARUTI",
-    "token": "532500",
-    "exchange": "BSE",
-    "derivative": "option",
+    "token": "852797",
+    "exchange": "BFO",
     "instrument_type": "stock",
-    "expiry_cycle": "monthly"
+    "lotsize": 50
+  },
+  {
+    "symbol": "MAXHEALTH",
+    "token": "849273",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 525
+  },
+  {
+    "symbol": "MAZDOCK",
+    "token": "856146",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 200
+  },
+  {
+    "symbol": "MCX",
+    "token": "855596",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 625
+  },
+  {
+    "symbol": "MFSL",
+    "token": "855684",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 400
+  },
+  {
+    "symbol": "MOTHERSON",
+    "token": "855312",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 6150
+  },
+  {
+    "symbol": "MPHASIS",
+    "token": "849299",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 275
+  },
+  {
+    "symbol": "MUTHOOTFIN",
+    "token": "855945",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 275
+  },
+  {
+    "symbol": "NATIONALUM",
+    "token": "854284",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 3750
+  },
+  {
+    "symbol": "NAUKRI",
+    "token": "850341",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 375
+  },
+  {
+    "symbol": "NBCC",
+    "token": "853051",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 6500
+  },
+  {
+    "symbol": "NESTLEIND",
+    "token": "852650",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 500
+  },
+  {
+    "symbol": "NHPC",
+    "token": "849725",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 6400
+  },
+  {
+    "symbol": "NMDC",
+    "token": "852629",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 6750
+  },
+  {
+    "symbol": "NTPC",
+    "token": "851593",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 1500
+  },
+  {
+    "symbol": "NUVAMA",
+    "token": "852798",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 500
+  },
+  {
+    "symbol": "NYKAA",
+    "token": "851147",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 3125
+  },
+  {
+    "symbol": "OBEROIRLTY",
+    "token": "855032",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 350
+  },
+  {
+    "symbol": "OFSS",
+    "token": "856121",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 75
+  },
+  {
+    "symbol": "OIL",
+    "token": "851484",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 1400
+  },
+  {
+    "symbol": "ONGC",
+    "token": "849523",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 2250
+  },
+  {
+    "symbol": "PAGEIND",
+    "token": "855099",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 15
+  },
+  {
+    "symbol": "PATANJALI",
+    "token": "856269",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 900
+  },
+  {
+    "symbol": "PAYTM",
+    "token": "852076",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 725
+  },
+  {
+    "symbol": "PERSISTENT",
+    "token": "851047",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 100
+  },
+  {
+    "symbol": "PETRONET",
+    "token": "851924",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 1900
+  },
+  {
+    "symbol": "PFC",
+    "token": "852223",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 1300
+  },
+  {
+    "symbol": "PGEL",
+    "token": "853985",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 950
+  },
+  {
+    "symbol": "PHOENIXLTD",
+    "token": "855891",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 350
+  },
+  {
+    "symbol": "PIDILITIND",
+    "token": "849362",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 500
+  },
+  {
+    "symbol": "PIIND",
+    "token": "853169",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 175
+  },
+  {
+    "symbol": "PNB",
+    "token": "851293",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 8000
+  },
+  {
+    "symbol": "PNBHOUSING",
+    "token": "849716",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 650
+  },
+  {
+    "symbol": "POLICYBZR",
+    "token": "851704",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 350
+  },
+  {
+    "symbol": "POLYCAB",
+    "token": "850662",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 125
+  },
+  {
+    "symbol": "POWERGRID",
+    "token": "851280",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 1900
+  },
+  {
+    "symbol": "POWERINDIA",
+    "token": "850358",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 50
+  },
+  {
+    "symbol": "PPLPHARMA",
+    "token": "854432",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 2625
+  },
+  {
+    "symbol": "PREMIERENE",
+    "token": "854101",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 575
+  },
+  {
+    "symbol": "PRESTIGE",
+    "token": "855176",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 450
+  },
+  {
+    "symbol": "RBLBANK",
+    "token": "850625",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 3175
+  },
+  {
+    "symbol": "RECLTD",
+    "token": "851518",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 1400
+  },
+  {
+    "symbol": "RELIANCE",
+    "token": "854916",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 500
+  },
+  {
+    "symbol": "RVNL",
+    "token": "856393",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 1525
+  },
+  {
+    "symbol": "SAIL",
+    "token": "848793",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 4700
+  },
+  {
+    "symbol": "SAMMAANCAP",
+    "token": "854352",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 4300
+  },
+  {
+    "symbol": "SBICARD",
+    "token": "852777",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 800
+  },
+  {
+    "symbol": "SBILIFE",
+    "token": "853577",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 375
+  },
+  {
+    "symbol": "SBIN",
+    "token": "856045",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 750
+  },
+  {
+    "symbol": "SHREECEM",
+    "token": "854834",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 25
+  },
+  {
+    "symbol": "SHRIRAMFIN",
+    "token": "851681",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 825
+  },
+  {
+    "symbol": "SIEMENS",
+    "token": "852982",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 175
+  },
+  {
+    "symbol": "SOLARINDS",
+    "token": "852134",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 50
+  },
+  {
+    "symbol": "SONACOMS",
+    "token": "851166",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 1225
+  },
+  {
+    "symbol": "SRF",
+    "token": "850283",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 200
+  },
+  {
+    "symbol": "SUNPHARMA",
+    "token": "856636",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 350
+  },
+  {
+    "symbol": "SUPREMEIND",
+    "token": "849207",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 175
+  },
+  {
+    "symbol": "SUZLON",
+    "token": "854351",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 9025
+  },
+  {
+    "symbol": "SWIGGY",
+    "token": "848833",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 1300
+  },
+  {
+    "symbol": "TATACONSUM",
+    "token": "851278",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 550
+  },
+  {
+    "symbol": "TATAELXSI",
+    "token": "856012",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 100
+  },
+  {
+    "symbol": "TATAPOWER",
+    "token": "851115",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 1450
+  },
+  {
+    "symbol": "TATASTEEL",
+    "token": "853526",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 5500
+  },
+  {
+    "symbol": "TATATECH",
+    "token": "851683",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 800
+  },
+  {
+    "symbol": "TCS",
+    "token": "850579",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 175
+  },
+  {
+    "symbol": "TECHM",
+    "token": "854930",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 600
+  },
+  {
+    "symbol": "TIINDIA",
+    "token": "852502",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 200
+  },
+  {
+    "symbol": "TITAN",
+    "token": "853887",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 175
+  },
+  {
+    "symbol": "TMPV",
+    "token": "853004",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 800
+  },
+  {
+    "symbol": "TORNTPHARM",
+    "token": "849303",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 250
+  },
+  {
+    "symbol": "TORNTPOWER",
+    "token": "856660",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 425
+  },
+  {
+    "symbol": "TRENT",
+    "token": "854107",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 100
+  },
+  {
+    "symbol": "TVSMOTOR",
+    "token": "851775",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 175
+  },
+  {
+    "symbol": "ULTRACEMCO",
+    "token": "853677",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 50
+  },
+  {
+    "symbol": "UNIONBANK",
+    "token": "850834",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 4425
+  },
+  {
+    "symbol": "UNITDSPR",
+    "token": "854346",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 400
+  },
+  {
+    "symbol": "UNOMINDA",
+    "token": "849913",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 550
+  },
+  {
+    "symbol": "UPL",
+    "token": "853146",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 1355
+  },
+  {
+    "symbol": "VBL",
+    "token": "855129",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 1125
+  },
+  {
+    "symbol": "VEDL",
+    "token": "850565",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 1150
+  },
+  {
+    "symbol": "VOLTAS",
+    "token": "852532",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 375
+  },
+  {
+    "symbol": "WAAREEENER",
+    "token": "855746",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 175
+  },
+  {
+    "symbol": "WIPRO",
+    "token": "856115",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 3000
+  },
+  {
+    "symbol": "YESBANK",
+    "token": "855370",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 31100
+  },
+  {
+    "symbol": "ZYDUSLIFE",
+    "token": "855697",
+    "exchange": "BFO",
+    "instrument_type": "stock",
+    "lotsize": 900
   }
 ]

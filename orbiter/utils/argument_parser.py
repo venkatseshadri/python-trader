@@ -16,7 +16,7 @@ class ArgumentParser:
         """Load strategy code mappings from config.json"""
         if not project_root:
             return {}
-        config_json_path = os.path.join(project_root, "orbiter", "config", "config.json")
+        config_json_path = os.path.join(project_root, "orbiter", "config", "strategies.json")
         if os.path.exists(config_json_path):
             try:
                 with open(config_json_path, 'r') as f:
@@ -50,11 +50,12 @@ class ArgumentParser:
         
         strategy_codes = ArgumentParser._load_strategy_codes(project_root)
         
-        # Check if it's a known code
-        if code_or_id in strategy_codes:
-            resolved = strategy_codes[code_or_id]
-            logging.getLogger(__name__).info(f"📋 Strategy code: '{code_or_id}' -> '{resolved}'")
-            return resolved
+        # Check if it's a known code (case-insensitive)
+        code_upper = code_or_id.upper()
+        for k, v in strategy_codes.items():
+            if k.upper() == code_upper:
+                logging.getLogger(__name__).info(f"📋 Strategy code: '{code_or_id}' -> '{v}'")
+                return v
         
         # Not a code, return as-is (full strategyId)
         logging.getLogger(__name__).info(f"📋 Strategy ID: '{code_or_id}' (direct)")
@@ -85,7 +86,8 @@ class ArgumentParser:
         facts = {
             'mode': 'simulation',        # New: explicit mode (simulation/paper/live)
             'strategy_execution': 'fixed',
-            'mock_data_file': None
+            'mock_data_file': None,
+            'sim_delay': 1.0  # Default 1 second delay per symbol in simulation mode
         }
         
         parsed_strategy_input = None
@@ -98,7 +100,11 @@ class ArgumentParser:
             'strategy_id', 'strategyid', 'strategy_code', 
             'strategy_execution', 'strategycode', 'strategyexecution', 
             'clear_paper_positions',
-            'mode'  # New: --mode flag
+            'mode',      # New: --mode flag
+            'troubleshoot',  # Enable troubleshooter for debugging
+            'troubleshoot_count',  # Troubleshooter loop count (default 5)
+            'sim_date', 'simoffset',  # Simulation date options
+            'sim_delay'  # Delay per symbol in simulation mode
         }
         
         # Process only first 5 arguments (to maintain backward compatibility)
@@ -137,6 +143,16 @@ class ArgumentParser:
                                 facts['real_broker_trade'] = False
                         elif k_clean == 'mock_data_file':
                             facts['mock_data_file'] = v
+                        elif k_clean == 'troubleshoot_count':
+                            try:
+                                facts['troubleshoot_count'] = int(v)
+                            except ValueError:
+                                facts['troubleshoot_count'] = 5
+                        elif k_clean == 'sim_delay':
+                            try:
+                                facts['sim_delay'] = float(v)
+                            except ValueError:
+                                facts['sim_delay'] = 1.0
                 else:
                     k_clean = clean.lower().replace("-", "_")
                     facts[k_clean] = True
@@ -171,6 +187,31 @@ class ArgumentParser:
             facts['mode'] = 'simulation'
             logger.info("📊 Mode: SIMULATION (default - captured data, no broker hits)")
         
+        # ============================================================
+        # SIMULATION DATE HANDLING: --sim_date=YYYY-MM-DD or --sim_offset=-N
+        # ============================================================
+        sim_date = facts.get('sim_date')
+        sim_offset = facts.get('sim_offset')
+        
+        if sim_date:
+            facts['simulation_date'] = sim_date
+            logger.info(f"📅 Simulation date: {sim_date} (explicit)")
+        elif sim_offset:
+            try:
+                offset_days = int(sim_offset)
+                from datetime import datetime, timedelta
+                today = datetime.now()
+                sim_date = (today + timedelta(days=offset_days)).strftime('%Y-%m-%d')
+                facts['simulation_date'] = sim_date
+                logger.info(f"📅 Simulation date: {sim_date} (offset: {offset_days} days)")
+            except ValueError:
+                logger.warning(f"⚠️ Invalid sim_offset '{sim_offset}', using random date")
+                facts['simulation_date'] = None
+        else:
+            # No sim_date provided - will be set to random date by mock broker
+            facts['simulation_date'] = None
+            logger.info("📅 Simulation date: random (will pick from available data)")
+        
         # Handle dynamic vs fixed mode
         if strategy_execution == 'dynamic':
             if parsed_strategy_input:
@@ -200,7 +241,7 @@ class ArgumentParser:
             system_default_strategy = None
             
             if project_root:
-                config_json_path = os.path.join(project_root, "orbiter", "config", "config.json")
+                config_json_path = os.path.join(project_root, "orbiter", "config", "strategies.json")
                 if os.path.exists(config_json_path):
                     try:
                         with open(config_json_path, 'r') as f:

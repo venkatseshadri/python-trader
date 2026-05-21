@@ -11,8 +11,9 @@ class LTPManager:
     """Manages last traded prices from tick data."""
     
     def __init__(self, tick_handler):
+        from orbiter.utils.logger import setup_logging
         self.tick_handler = tick_handler
-        self.logger = logging.getLogger("ltp_manager")
+        self.logger = setup_logging(logger_name=self.__class__.__name__)
     
     def get_ltp(self, key: str) -> Optional[float]:
         """Get LTP from SYMBOLDICT by key."""

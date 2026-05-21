@@ -1,3 +1,7 @@
+#!/usr/bin/env python3
+"""
+Session Auditor - Audit trading sessions for margin, risk, etc.
+"""
 import os
 import re
 import yaml
@@ -8,10 +12,15 @@ import sys
 # Add project root to path
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+# === LOGGING SETUP ===
+sys.path.insert(0, "/home/trading_ceo/python-trader")
+from orbiter.utils.logger import setup_logging
+logger = setup_logging("/home/trading_ceo/python-trader", log_level="INFO", logger_name="SessionAuditor")
+
 from orbiter.core.broker import BrokerClient
 
 def audit_session(log_file):
-    print(f"🕵️  Starting Margin Audit for: {os.path.basename(log_file)}")
+    logger.info(f"🕵️  Starting Margin Audit for: {os.path.basename(log_file)}")
     
     # 1. Setup Broker for Span Calculations
     base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

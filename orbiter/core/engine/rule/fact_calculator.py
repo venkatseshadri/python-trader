@@ -7,10 +7,17 @@ import numpy as np
 import importlib
 from typing import Dict, Any, List
 from orbiter.utils.constants_manager import ConstantsManager
-from orbiter.utils.schema_manager import SchemaManager
 from .technical_analyzer import TechnicalAnalyzer
 
-logger = logging.getLogger("ORBITER")
+logger = logging.getLogger(__name__)
+
+FACT_SCHEMA = {
+    'facts_key': 'facts',
+    'provider_key': 'provider',
+    'method_key': 'method',
+    'params_key': 'params',
+    'inputs_key': 'inputs'
+}
 
 _yf_indicators_cache = {'value': None, 'timestamp': 0}
 
@@ -33,8 +40,7 @@ class FactCalculator:
     def __init__(self, project_root: str, fact_definitions: Dict[str, Any]):
         logger.trace(f"[FactCalculator.__init__] - Initializing with project_root: {project_root}")
         self.constants = ConstantsManager.get_instance()
-        self.schema_manager = SchemaManager.get_instance(project_root)
-        self.fact_schema = self.schema_manager.get_key('fact_definition_schema')
+        self.fact_schema = FACT_SCHEMA
         self.fact_definitions = fact_definitions
         self._custom_modules = {}
         self.analyzer = TechnicalAnalyzer()

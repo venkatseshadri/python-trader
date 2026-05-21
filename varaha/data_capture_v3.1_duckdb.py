@@ -780,6 +780,14 @@ def capture_once(
         if pc is not None:
             prev_close = pc
 
+    # Write prev_close to Redis for gap detection in traffic light system
+    if redis_client and prev_close and prev_close > 0:
+        try:
+            key = f"prev_close_{cfg['broker_name']}"
+            redis_client.set(key, str(prev_close))
+        except Exception as e:
+            logger.debug(f"Redis prev_close write failed: {e}")
+
     # Gap and prev day data
     gap_pct = None
     if open_price and prev_close and prev_close > 0:
@@ -1155,7 +1163,7 @@ def capture_once(
     if spot:
         vol = futures_vol if futures_vol and futures_vol > 0 else 1
 
-        # [v3.1 ENHANCEMENT] Publish 1-min OHLCV to Redis queue + log file for v4 aggregator
+        # [v3.1 ENHANCEMENT] Publish 1-min OHLCV + indicators to Redis queue + log file
         ohlcv_bar = {
             "timestamp": timestamp,
             "index": ds.index,
@@ -1164,6 +1172,29 @@ def capture_once(
             "low": spot,
             "close": spot,
             "volume": vol,
+            # 1-min indicators (computed from rolling buffer)
+            "ema5": round(indicators["ema_5"], 2)
+            if indicators.get("ema_5") is not None
+            else None,
+            "ema20": round(indicators["ema_20"], 2)
+            if indicators.get("ema_20") is not None
+            else None,
+            "ema50": round(indicators["ema_50"], 2)
+            if indicators.get("ema_50") is not None
+            else None,
+            "rsi": round(indicators["rsi"], 1)
+            if indicators.get("rsi") is not None
+            else None,
+            "atr": round(indicators["atr"], 2)
+            if indicators.get("atr") is not None
+            else None,
+            "adx": round(indicators["adx"], 1)
+            if indicators.get("adx") is not None
+            else None,
+            "st_direction": indicators.get("supertrend_direction"),
+            "bb_pct_b": round(indicators["bb_pct_b"], 2)
+            if indicators.get("bb_pct_b") is not None
+            else None,
         }
 
         # Publish to Redis queue (primary path)

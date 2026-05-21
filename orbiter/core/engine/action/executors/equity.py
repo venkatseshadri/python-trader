@@ -20,7 +20,7 @@ class EquityActionExecutor(BaseActionExecutor):
 
     def _simulate(self, side: str, tsym: str, exch: str, qty: int, params: Dict) -> Any:
         import logging
-        logging.getLogger("ORBITER").info(f"🔬 SIM-EQUITY: {side} {tsym} | QTY: {qty}")
+        logging.getLogger(__name__).info(f"🔬 SIM-EQUITY: {side} {tsym} | QTY: {qty}")
         # Add to active_positions for paper trading
         token = params.get('token', tsym)
         token_key = f"{exch}|{token}"
@@ -54,7 +54,7 @@ class EquityActionExecutor(BaseActionExecutor):
     def _log_fire(self, side, tsym, qty, live=True):
         prefix = "⚡ ORDER" if live else "🔬 SIM-ORDER"
         import logging
-        logging.getLogger("ORBITER").info(f"{prefix}: {side} {tsym} | QTY: {qty}")
+        logging.getLogger(__name__).info(f"{prefix}: {side} {tsym} | QTY: {qty}")
 
 class EquitySimulationExecutor(EquityActionExecutor):
     """Generic Simulation Executor for Equities or simple instruments."""

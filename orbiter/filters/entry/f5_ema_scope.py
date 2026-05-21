@@ -3,7 +3,7 @@ import numpy as np
 import talib
 from orbiter.utils.utils import safe_float
 
-logger = logging.getLogger("ORBITER")
+logger = logging.getLogger("filters.entry.f5_ema_scope")
 
 def ema_scope_filter(data, candle_data, **kwargs):
     """

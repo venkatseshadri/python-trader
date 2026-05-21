@@ -7,7 +7,7 @@ import time as _time
 from typing import Dict, Optional, Any, List
 from .master import ScripMaster
 
-logger = logging.getLogger("ORBITER")
+logger = logging.getLogger(__name__)
 
 class ContractResolver:
     def __init__(self, scrip_master: ScripMaster, api=None):

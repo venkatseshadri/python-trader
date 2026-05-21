@@ -3,7 +3,7 @@
 import logging
 from typing import Dict, Any
 
-logger = logging.getLogger("ORBITER")
+logger = logging.getLogger("core.actions.cleanup")
 
 def square_off_all_positions(state: Any, reason: str = "SYSTEM_REQUEST"):
     """

@@ -27,15 +27,12 @@ python3 orbiter/main.py --mode=simulation --mock_data_file=orbiter/test_data/nif
 | `--logLevel` | `TRACE`, `DEBUG`, `INFO` | Logging verbosity |
 | `--mode` | `simulation`, `paper`, `live` | Trading mode |
 | `--strategyCode` | `n1`, `n2`, `s1`, `s2`, `m1` | Strategy code |
+| `--troubleshoot` | - | Run one iteration and exit |
+| `--troubleshoot_count` | `N` | Run N iterations (default: 5) |
+| `--sim_date` | `YYYY-MM-DD` | Use specific simulation date |
 | `--mock_data_file` | `/path/to/data.json` | Test data file |
 
-### Environment Variables
-
-| Variable | Description |
-|----------|-------------|
-| `ORBITER_SIMULATE_MARKET_HOURS` | Force market open state (`true`/`false`) |
-| `ORBITER_MOCK_DATA_FILE` | Override data file path |
-| `ORBITER_LOG_LEVEL` | Logging level |
+## Environment Variables
 
 ## Data File Format
 
@@ -74,10 +71,10 @@ python3 orbiter/main.py --mode=simulation --mock_data_file=orbiter/test_data/nif
 
 | File | Description |
 |------|-------------|
-| `orbiter/test_data/nfo_data.json` | NSE F&O sample |
-| `orbiter/test_data/bfo_data.json` | BSE F&O sample |
-| `orbiter/test_data/mcx_data.json` | MCX commodities |
-| `orbiter/test_data/nifty_full.json` | Nifty 50 stocks |
+| `orbiter/test_data/nfo_index_data.json` | NSE Index data (NIFTY, BANKNIFTY, FINNIFTY) for n2 strategies |
+| `orbiter/test_data/bfo_index_data.json` | BSE Index data (SENSEX) for s2 strategies |
+| `orbiter/test_data/mcx_instrument_data.json` | MCX commodity instruments for m1 strategies |
+| `/home/trading_ceo/data/intraday_data.zip` | Historical intraday data (outside git) for n1/s1 strategies |
 
 ## Architecture
 

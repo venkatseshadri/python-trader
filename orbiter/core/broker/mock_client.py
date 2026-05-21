@@ -28,7 +28,24 @@ import time
 from typing import Dict, Optional, Any, List, Callable
 from pathlib import Path
 
-logger = logging.getLogger("ORBITER")
+logger = logging.getLogger(__name__)
+
+
+class MockExecutor:
+    def get_positions(self):
+        return []
+
+    def get_order_history(self):
+        return []
+
+    def place_future_order(self, *args, **kwargs):
+        return {'ok': True, 'mock': True}
+
+    def place_option_order(self, *args, **kwargs):
+        return {'ok': True, 'mock': True}
+
+    def place_spread(self, *args, **kwargs):
+        return {'ok': True, 'mock': True}
 
 
 class MockBrokerClient:
@@ -36,20 +53,24 @@ class MockBrokerClient:
     Mock BrokerClient that replays pre-recorded candle/tick data.
     Used for testing Orbiter outside market hours.
     """
+
+    @property
+    def executor(self):
+        return MockExecutor()
     
     _DEFAULT_DATA_FILES = {
+        'nfo': 'orbiter/test_data/nfo_index_data.json',
+        'bfo': 'orbiter/test_data/bfo_index_data.json',
+        'mcx': 'orbiter/test_data/mcx_instrument_data.json',
+    }
+    
+    _LEGACY_DATA_FILES = {
         'nfo': '/root/.openclaw/agents/main/workspace/memory/OrbiterTestData/nfo_data.json',
         'bfo': '/root/.openclaw/agents/main/workspace/memory/OrbiterTestData/bfo_data.json',
         'mcx': '/root/.openclaw/agents/main/workspace/memory/OrbiterTestData/mcx_data.json',
     }
     
-    _LOCAL_DATA_FILES = {
-        'nfo': 'orbiter/test_data/nfo_data.json',
-        'bfo': 'orbiter/test_data/bfo_data.json',
-        'mcx': 'orbiter/test_data/mcx_data.json',
-    }
-    
-    def __init__(self, project_root: str = None, config_path: str = None, segment_name: str = 'nfo'):
+    def __init__(self, project_root: str = None, config_path: str = None, segment_name: str = 'nfo', simulation_date: str = None, strategy_id: str = None):
         self.project_root = project_root or os.getcwd()
         self.segment_name = segment_name.lower()
         self.constants = None
@@ -60,10 +81,19 @@ class MockBrokerClient:
         self._candle_data = {}
         self._replay_index = 0
         self._replaying = False
+        self._simulation_date = simulation_date
+        self._strategy_id = strategy_id
+        self._zip_cache = {}  # Cache for zip data
         
         # Add mock resolver and master for compatibility
         self.resolver = MockResolver()
         self.master = MockMaster()
+        
+        # Add mock margin calculator for compatibility
+        from orbiter.utils.margin.margin_calculator import MarginCalculator
+        self.margin = MarginCalculator(self.master, cache_path=None)
+        
+        self.conn = MockConnection(self)
         
         self._load_data()
         self._init_constants()
@@ -73,29 +103,262 @@ class MockBrokerClient:
         from orbiter.utils.constants_manager import ConstantsManager
         self.constants = ConstantsManager.get_instance()
     
+    def _get_zip_dates(self) -> list:
+        """Get sorted list of all available dates in intraday_data.zip"""
+        import zipfile
+        
+        zip_path = '/home/trading_ceo/data/intraday_data.zip'
+        if not os.path.exists(zip_path):
+            return []
+        
+        try:
+            zf = zipfile.ZipFile(zip_path)
+            dates = set()
+            for name in zf.namelist():
+                if name.startswith('intraday1pct/') and name.endswith('.json') and '__MACOSX' not in name:
+                    # Extract date from filename like RELIANCE_2025-03-15.json
+                    parts = name.split('_')
+                    if len(parts) >= 2:
+                        date_str = parts[-1].replace('.json', '')
+                        # Only include valid dates (YYYY-MM-DD format)
+                        if len(date_str) == 10 and date_str[4] == '-':
+                            dates.add(date_str)
+            return sorted(list(dates))
+        except Exception as e:
+            logger.warning(f"Could not read dates from zip: {e}")
+            return []
+    
+    def _get_random_simulation_date(self) -> str:
+        """Pick a random date from available intraday data"""
+        import random
+        
+        dates = self._get_zip_dates()
+        if not dates:
+            logger.warning("intraday_data.zip not found or has no dates, using fallback date")
+            return '2025-03-30'
+        
+        selected = random.choice(dates)
+        logger.info(f"🎲 Random simulation date selected: {selected} (from {len(dates)} available dates)")
+        return selected
+    
     def _load_data(self):
-        """Load recorded data from JSON file"""
-        # Priority: env var > default location > local project location
+        """Load recorded data based on strategy type"""
+        use_zip_for_stocks = self._uses_zip_data()
+        use_silver_csv = self._uses_silver_csv()
+        
+        logger.info(f"MockBrokerClient: _load_data called - strategy_id={self._strategy_id}, segment={self.segment_name}, use_zip={use_zip_for_stocks}, use_mcx_csv={use_silver_csv}")
+        
+        if use_zip_for_stocks:
+            self._load_from_zip()
+        
+        if use_silver_csv:
+            self._load_from_mcx_csv()
+        else:
+            self._load_from_static_files()
+    
+    def _uses_zip_data(self) -> bool:
+        """Check if strategy uses zip data (n1/s1 for stock scanning)"""
+        stock_strategies = ['nifty_fno_topn_trend', 'bsensex_bfo_topn_trend']
+        stock_codes = ['n1', 's1', 'x1']
+        
+        strat_id = self._strategy_id or ''
+        
+        # Check strategy_id (full name)
+        if strat_id in stock_strategies:
+            return True
+        
+        # Check strategy code (short code like n1, s1)
+        if strat_id in stock_codes:
+            return True
+        
+        config_path = os.path.join(self.project_root, 'orbiter', 'config', 'strategies.json')
+        if os.path.exists(config_path):
+            try:
+                with open(config_path, 'r') as f:
+                    config = json.load(f)
+                    codes = config.get('strategy_codes', {})
+                    for code, strategy_name in codes.items():
+                        if strategy_name in stock_strategies and code in stock_codes:
+                            if strat_id == code:  # Fixed: compare to code, not strategy_name
+                                return True
+            except:
+                pass
+        
+        return False
+    
+    def _uses_silver_csv(self) -> bool:
+        """Check if strategy uses silver CSV data (m1 for MCX commodities)"""
+        mcx_strategies = ['mcx_trend_follower']
+        mcx_codes = ['m1', 'x2']
+        
+        strat_id = self._strategy_id or ''
+        
+        if strat_id in mcx_strategies:
+            return True
+        if strat_id in mcx_codes:
+            return True
+        
+        config_path = os.path.join(self.project_root, 'orbiter', 'config', 'strategies.json')
+        if os.path.exists(config_path):
+            try:
+                with open(config_path, 'r') as f:
+                    config = json.load(f)
+                    codes = config.get('strategy_codes', {})
+                    for code, strategy_name in codes.items():
+                        if strategy_name in mcx_strategies and code in mcx_codes:
+                            if strat_id == code:
+                                return True
+            except:
+                pass
+        
+        return False
+    
+    def _is_index_token(self, token: str) -> bool:
+        """Check if token is an index (NIFTY, BANKNIFTY, etc.)"""
+        index_tokens = {'26013', '5851', '26037', '26074', '26013'}
+        return str(token) in index_tokens
+    
+    def _load_from_zip(self):
+        """Load data from intraday_data.zip for stock strategies"""
+        import zipfile
+        
+        zip_path = '/home/trading_ceo/data/intraday_data.zip'
+        if not os.path.exists(zip_path):
+            logger.error(f"MockBrokerClient: intraday_data.zip not found at {zip_path}")
+            return
+        
+        # Get simulation date (random if not set)
+        sim_date = self._simulation_date
+        if not sim_date:
+            sim_date = self._get_random_simulation_date()
+        
+        # If date not in zip, keep trying random dates until we find one with data
+        max_retries = 10
+        retry_count = 0
+        
+        try:
+            zf = zipfile.ZipFile(zip_path)
+            
+            while retry_count < max_retries:
+                self._simulation_date = sim_date
+                logger.info(f"MockBrokerClient: Loading data for date {sim_date} from zip")
+                
+                # Load candles for all stocks for the given date
+                loaded_count = 0
+                for name in zf.namelist():
+                    if '__MACOSX' in name:
+                        continue
+                    
+                    # Match files for the simulation date - format: intraday1pct/RELIANCE/RELIANCE_2025-03-24.json
+                    if f"_{sim_date}.json" in name:
+                        # Extract symbol from path like intraday1pct/RELIANCE/RELIANCE_2025-03-15.json
+                        parts = name.split('/')
+                        if len(parts) >= 2:
+                            symbol = parts[1]  # e.g., RELIANCE
+                        
+                        with zf.open(name) as f:
+                            candles = json.load(f)
+                        
+                        # Convert to standard format
+                        formatted_candles = self._format_candles_from_zip(candles, symbol)
+                        
+                        # Store in SYMBOLDICT for broker interface
+                        # Use symbol name as token (for zip data)
+                        key = f"NSE|{symbol}"
+                        self.SYMBOLDICT[key] = {
+                            'symbol': symbol,
+                            'token': symbol,  # Use symbol name as token for zip data
+                            'exchange': 'NSE',
+                            'candles': formatted_candles
+                        }
+                        # Store with multiple keys for flexible lookup
+                        self.SYMBOLDICT[symbol] = self.SYMBOLDICT[key]
+                        self.SYMBOLDICT[f"NSE|{symbol.upper()}"] = self.SYMBOLDICT[key]
+                        
+                        # Also add BFO/BSE mappings for s1 strategy (same stocks, different exchange)
+                        self.SYMBOLDICT[f"BSE|{symbol}"] = self.SYMBOLDICT[key]
+                        self.SYMBOLDICT[f"BFO|{symbol}"] = self.SYMBOLDICT[key]
+                        
+                        # Also try to add numeric tokens from instruments.json
+                        strategy_paths = [
+                            os.path.join(self.project_root, 'orbiter', 'strategies', 'nifty_fno_topn_trend', 'instruments.json'),
+                            os.path.join(self.project_root, 'orbiter', 'strategies', 'bsensex_bfo_topn_trend', 'instruments.json'),
+                            os.path.join(self.project_root, 'orbiter', 'strategies', 'mcx_trend_follower', 'instruments.json'),
+                        ]
+                        for instruments_path in strategy_paths:
+                            if os.path.exists(instruments_path):
+                                try:
+                                    with open(instruments_path, 'r') as f:
+                                        instruments = json.load(f)
+                                    for inst in instruments:
+                                        if inst.get('symbol', '').upper() == symbol.upper():
+                                            numeric_token = inst.get('token', '')
+                                            if numeric_token:
+                                                # NSE mapping
+                                                self.SYMBOLDICT[f"NSE|{numeric_token}"] = self.SYMBOLDICT[key]
+                                                # BFO mapping for s1 strategy (same stocks, different exchange)
+                                                self.SYMBOLDICT[f"BFO|{numeric_token}"] = self.SYMBOLDICT[key]
+                                                self.SYMBOLDICT[f"BSE|{numeric_token}"] = self.SYMBOLDICT[key]
+                                except:
+                                    pass
+                        
+                        loaded_count += 1
+                
+                # If no data loaded, pick a new random date and retry
+                if loaded_count == 0:
+                    retry_count += 1
+                    sim_date = self._get_random_simulation_date()
+                    logger.warning(f"MockBrokerClient: No data for {self._simulation_date}, retrying with {sim_date} (attempt {retry_count}/{max_retries})")
+                    continue
+                
+                # Success - found data
+                logger.info(f"MockBrokerClient: Loaded {loaded_count} symbols from zip for {sim_date}")
+                break
+            
+        except Exception as e:
+            logger.error(f"MockBrokerClient: Failed to load from zip: {e}")
+    
+    def _format_candles_from_zip(self, candles: list, symbol: str) -> list:
+        """Convert zip format to broker format"""
+        formatted = []
+        for c in candles:
+            formatted.append({
+                'stat': 'Ok',
+                'time': c.get('date', ''),
+                'into': str(c.get('open', 0)),
+                'inth': str(c.get('high', 0)),
+                'intl': str(c.get('low', 0)),
+                'intc': str(c.get('close', 0)),
+                'intvwap': '0.00',
+                'intv': str(c.get('volume', 0)),
+                'intoi': '0',
+                'v': str(c.get('volume', 0)),
+                'oi': '0'
+            })
+        return formatted
+    
+    def _load_from_static_files(self):
+        """Load data from static JSON files (for n2/s2/m1)"""
+        # Priority: env var > local project location > legacy location
         custom_file = os.environ.get('ORBITER_MOCK_DATA_FILE')
         if custom_file and os.path.exists(custom_file):
             self._data_file = custom_file
             logger.info(f"MockBrokerClient: Using custom data file from env: {self._data_file}")
         else:
+            # Try local project directory first
             default_file = self._DEFAULT_DATA_FILES.get(self.segment_name, self._DEFAULT_DATA_FILES['nfo'])
-            if os.path.exists(default_file):
-                self._data_file = default_file
-                logger.info(f"MockBrokerClient: Using default data file: {self._data_file}")
+            local_file = os.path.join(self.project_root, default_file)
+            if os.path.exists(local_file):
+                self._data_file = local_file
+                logger.info(f"MockBrokerClient: Using local data file: {self._data_file}")
             else:
-                # Try local project directory
-                local_file = self._LOCAL_DATA_FILES.get(self.segment_name)
-                if local_file:
-                    full_local = os.path.join(self.project_root, local_file)
-                    if os.path.exists(full_local):
-                        self._data_file = full_local
-                        logger.info(f"MockBrokerClient: Using local data file: {self._data_file}")
-        
-        if not self._data_file:
-            logger.warning(f"MockBrokerClient: No data file found. Using synthetic data.")
+                # Fallback to legacy location
+                legacy_file = self._LEGACY_DATA_FILES.get(self.segment_name)
+                if legacy_file and os.path.exists(legacy_file):
+                    self._data_file = legacy_file
+                    logger.info(f"MockBrokerClient: Using legacy data file: {self._data_file}")
+                else:
+                    logger.warning(f"MockBrokerClient: No data file found. Using synthetic data.")
             return
         
         try:
@@ -110,7 +373,7 @@ class MockBrokerClient:
                     candles = info.get('candles', [])
                     
                     key = f"{exchange}|{token}"
-                    self._candle_data[key] = {
+                    self.SYMBOLDICT[key] = {
                         'symbol': symbol,
                         'token': token,
                         'exchange': exchange,
@@ -119,13 +382,165 @@ class MockBrokerClient:
                     
                     # Also store by symbol name
                     short_symbol = symbol.split('_')[-1] if '_' in symbol else symbol
-                    self._candle_data[f"{exchange}|{short_symbol}"] = self._candle_data[key]
-                    self._candle_data[short_symbol] = self._candle_data[key]
+                    self.SYMBOLDICT[f"{exchange}|{short_symbol}"] = self.SYMBOLDICT[key]
+                    self.SYMBOLDICT[short_symbol] = self.SYMBOLDICT[key]
             
-            logger.info(f"MockBrokerClient: Loaded {len(self._candle_data)} instruments from {self._data_file}")
+            logger.info(f"MockBrokerClient: Loaded {len(self.SYMBOLDICT)} instruments from {self._data_file}")
         except Exception as e:
             logger.error(f"MockBrokerClient: Failed to load data: {e}")
-            self._candle_data = {}
+    
+    def _load_from_silver_csv(self):
+        """Load MCX silver data from 1-min CSV file"""
+        csv_path = '/home/trading_ceo/data/Silver_1min.csv'
+        if not os.path.exists(csv_path):
+            csv_path = '/home/trading_ceo/data/Silver_IST_Final.csv'
+            if not os.path.exists(csv_path):
+                logger.error(f"MockBrokerClient: Silver CSV not found")
+                return
+        
+        logger.info(f"MockBrokerClient: Loading silver from {csv_path}")
+        
+        try:
+            import csv
+            candles = []
+            with open(csv_path, 'r') as f:
+                reader = csv.reader(f)
+                header = next(reader)
+                for row in reader:
+                    if len(row) >= 6:
+                        candles.append({
+                            'stat': 'Ok',
+                            'time': row[0],
+                            'into': row[1],
+                            'inth': row[2],
+                            'intl': row[3],
+                            'intc': row[4],
+                            'intvwap': '0.00',
+                            'intv': row[5],
+                            'intoi': '0',
+                            'v': row[5],
+                            'oi': '0'
+                        })
+            
+            self.SYMBOLDICT['SILVER'] = {
+                'symbol': 'SILVER',
+                'token': 'SILVER',
+                'exchange': 'MCX',
+                'candles': candles
+            }
+            self.SYMBOLDICT['MCX|SILVER'] = self.SYMBOLDICT['SILVER']
+            # Add token mappings for instruments.json symbols
+            self.SYMBOLDICT['457532'] = self.SYMBOLDICT['SILVER']  # SILVER token
+            self.SYMBOLDICT['457533'] = self.SYMBOLDICT['SILVER']  # SILVERM token
+            self.SYMBOLDICT['457534'] = self.SYMBOLDICT['SILVER']  # SILVERMIC token
+            
+            logger.info(f"MockBrokerClient: Loaded {len(candles)} silver candles from CSV")
+        except Exception as e:
+            logger.error(f"MockBrokerClient: Failed to load silver CSV: {e}")
+    
+    def _aggregate_to_1min(self, rows: list) -> list:
+        """Aggregate 5-second candles into 1-minute candles"""
+        from collections import defaultdict
+        
+        minute_bars = defaultdict(lambda: {'open': None, 'high': float('-inf'), 'low': float('inf'), 'close': None, 'volume': 0})
+        
+        for row in rows:
+            if len(row) < 6:
+                continue
+            dt_str = row[0]
+            try:
+                dt_part = dt_str.split()[1]  # Get time part
+                minute = dt_part[:5]  # Get HH:MM
+            except:
+                continue
+            
+            open_price = float(row[1])
+            high_price = float(row[2])
+            low_price = float(row[3])
+            close_price = float(row[4])
+            volume = int(row[5])
+            
+            bar = minute_bars[minute]
+            if bar['open'] is None:
+                bar['open'] = open_price
+            bar['high'] = max(bar['high'], high_price)
+            bar['low'] = min(bar['low'], low_price)
+            bar['close'] = close_price
+            bar['volume'] += volume
+        
+        candles = []
+        for minute in sorted(minute_bars.keys()):
+            bar = minute_bars[minute]
+            candles.append({
+                'stat': 'Ok',
+                'time': f"2025-01-01 {minute}:00",
+                'into': str(bar['open']),
+                'inth': str(bar['high']),
+                'intl': str(bar['low']),
+                'intc': str(bar['close']),
+                'intvwap': '0.00',
+                'intv': str(bar['volume']),
+                'intoi': '0',
+                'v': str(bar['volume']),
+                'oi': '0'
+            })
+        
+        return candles
+    
+    def _load_from_gold_csv(self):
+        """Load MCX gold data from 1-min CSV file"""
+        csv_path = '/home/trading_ceo/data/Gold_1min.csv'
+        if not os.path.exists(csv_path):
+            csv_path = '/home/trading_ceo/data/Gold_IST_Final.csv'
+            if not os.path.exists(csv_path):
+                logger.error(f"MockBrokerClient: Gold CSV not found")
+                return
+        
+        logger.info(f"MockBrokerClient: Loading gold from {csv_path}")
+        
+        try:
+            import csv
+            candles = []
+            with open(csv_path, 'r') as f:
+                reader = csv.reader(f)
+                header = next(reader)
+                for row in reader:
+                    if len(row) >= 6:
+                        candles.append({
+                            'stat': 'Ok',
+                            'time': row[0],
+                            'into': row[1],
+                            'inth': row[2],
+                            'intl': row[3],
+                            'intc': row[4],
+                            'intvwap': '0.00',
+                            'intv': row[5],
+                            'intoi': '0',
+                            'v': row[5],
+                            'oi': '0'
+                        })
+            
+            self.SYMBOLDICT['GOLD'] = {
+                'symbol': 'GOLD',
+                'token': 'GOLD',
+                'exchange': 'MCX',
+                'candles': candles
+            }
+            self.SYMBOLDICT['MCX|GOLD'] = self.SYMBOLDICT['GOLD']
+            # Add token mappings for instruments.json symbols
+            self.SYMBOLDICT['454818'] = self.SYMBOLDICT['GOLD']  # GOLD token from instruments.json
+            self.SYMBOLDICT['457519'] = self.SYMBOLDICT['GOLD']  # GOLDM token
+            self.SYMBOLDICT['457523'] = self.SYMBOLDICT['GOLD']  # GOLDTEN token
+            self.SYMBOLDICT['487664'] = self.SYMBOLDICT['GOLD']  # GOLDGUINEA token
+            
+            logger.info(f"MockBrokerClient: Loaded {len(candles)} gold candles from CSV")
+        except Exception as e:
+            logger.error(f"MockBrokerClient: Failed to load gold CSV: {e}")
+    
+    def _load_from_mcx_csv(self):
+        """Load MCX commodities (gold and silver) from CSV files"""
+        self._load_from_gold_csv()
+        self._load_from_silver_csv()
     
     def register_tick_callback(self, callback: Callable):
         """Register a callback to be called on every tick."""
@@ -143,6 +558,7 @@ class MockBrokerClient:
     def start_live_feed(self, symbols: List[Any], on_tick_callback: Callable = None, verbose: bool = False):
         """
         Simulate live feed by replaying candle data as ticks.
+        Uses both _candle_data (static files) and SYMBOLDICT (zip data).
         """
         logger.info(f"MockBrokerClient: Starting live feed for {len(symbols)} symbols...")
         
@@ -155,10 +571,19 @@ class MockBrokerClient:
         
         # Flatten all candles into chronological list
         all_candles = []
+        
+        # Collect from both _candle_data (static) and SYMBOLDICT (zip)
+        data_sources = {}
+        data_sources.update(self._candle_data)
+        # Also add from SYMBOLDICT (exclude entries without candles)
+        for key, info in self.SYMBOLDICT.items():
+            if isinstance(info, dict) and 'candles' in info and key not in data_sources:
+                data_sources[key] = info
+        
         for symbol in symbols:
             symbol_key = f"NSE|{symbol}" if '|' not in str(symbol) else symbol
             
-            for key, info in self._candle_data.items():
+            for key, info in data_sources.items():
                 if symbol.upper() in key.upper() or symbol in info.get('symbol', '').upper():
                     for candle in info.get('candles', []):
                         all_candles.append({
@@ -233,15 +658,26 @@ class MockBrokerClient:
         matched_count = 0
         
         # Build a mapping from symbol name to data
+        # Check both _candle_data (static files) and SYMBOLDICT (zip data)
         symbol_to_data = {}
+        
+        # First, build from SYMBOLDICT (zip data)
+        for key, info in self.SYMBOLDICT.items():
+            if isinstance(info, dict) and 'candles' in info:
+                data_symbol = info.get('symbol', '')
+                if data_symbol:
+                    short_name = data_symbol.split('_')[-1] if '_' in data_symbol else data_symbol
+                    symbol_to_data[short_name.upper()] = (key, info)
+                    symbol_to_data[data_symbol.upper()] = (key, info)
+        
+        # Then, build from _candle_data (static files)
         for key, info in self._candle_data.items():
-            # Use key (e.g., "NSE_NIFTY") as the symbol if not set
             data_symbol = info.get('symbol') or key
-            # Extract short name (NSE_NIFTY -> NIFTY)
             short_name = data_symbol.split('_')[-1] if '_' in data_symbol else data_symbol
-            symbol_to_data[short_name.upper()] = (key, info)
-            # Also map the full key
-            symbol_to_data[data_symbol.upper()] = (key, info)
+            if short_name.upper() not in symbol_to_data:
+                symbol_to_data[short_name.upper()] = (key, info)
+            if data_symbol.upper() not in symbol_to_data:
+                symbol_to_data[data_symbol.upper()] = (key, info)
         
         for item in symbols:
             # Get symbol name (could be in various formats)
@@ -274,6 +710,7 @@ class MockBrokerClient:
                 self.SYMBOLDICT[f"{exch}|{data_token}"] = entry
                 self.SYMBOLDICT[f"NSE|{data_token}"] = entry
                 self.SYMBOLDICT[f"NFO|{data_token}"] = entry
+                self.SYMBOLDICT[f"MCX|{data_token}"] = entry
                 self.SYMBOLDICT[symbol_name] = entry
                 self.SYMBOLDICT[key] = entry
                 
@@ -390,6 +827,11 @@ class MockBrokerClient:
         logger.info(f"MockBrokerClient: place_future_order (mock, no actual order)")
         return {'ok': True, 'mock': True}
     
+    def place_spread(self, spread_details: Dict = None, execute: bool = False, product_type: str = 'C', price_type: str = 'L', *args, **kwargs):
+        """Mock - return success without placing"""
+        logger.info(f"MockBrokerClient: place_spread (mock, no actual order)")
+        return {'ok': True, 'mock': True}
+    
     def get_option_theta(self, symbol: str, expiry_date: str, strike_price: float, option_type: str) -> Optional[float]:
         """Mock theta return"""
         return -0.5
@@ -467,6 +909,20 @@ class MockApi:
     def get_order_book(self):
         """Return empty order book"""
         return []
+
+
+class MockConnection:
+    def __init__(self, client):
+        self.client = client
+        self.tick_handler = MockTickHandler(client)
+        self.api = MockApi()
+        self.cred = {'user': 'mock_user'}
+
+
+class MockTickHandler:
+    def __init__(self, client):
+        self.client = client
+        self.SYMBOLDICT = client.SYMBOLDICT
 
 
 class MockResolver:

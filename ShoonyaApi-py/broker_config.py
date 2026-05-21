@@ -1,6 +1,6 @@
 """
 Broker Configuration Module
-==========================
+===========================
 Supports multiple brokers: Shoonya, Flattrade, Simulation
 
 Usage in cred.yml:
@@ -22,14 +22,14 @@ broker: simulation
 BROKER_ENDPOINTS = {
     'shoonya': {
         'name': 'Shoonya (Finvasia)',
-        'rest': 'https://api.shoonya.com/NorenWClientTP/',
-        'websocket': 'wss://api.shoonya.com/NorenWSTP/',
+        'rest': 'https://api.shoonya.com/NorenWClientAPI/',
+        'websocket': 'wss://api.shoonya.com/NorenWSAPI/',
         'broker_code': 'shoonya'
     },
     'flattrade': {
         'name': 'Flattrade',
-        'rest': 'https://piconnect.flattrade.in/NorenWClientTP/',
-        'websocket': 'wss://piconnect.flattrade.in/NorenWSTP/',
+        'rest': 'https://piconnect.flattrade.in/PiConnectAPI/',
+        'websocket': 'wss://piconnect.flattrade.in/PiConnectWSAPI/',
         'broker_code': 'flattrade'
     },
     'simulation': {
@@ -40,7 +40,7 @@ BROKER_ENDPOINTS = {
     }
 }
 
-DEFAULT_BROKER = 'shoonya'
+DEFAULT_BROKER = 'flattrade'
 
 def get_broker_config(broker_name=None):
     """Get broker configuration by name"""

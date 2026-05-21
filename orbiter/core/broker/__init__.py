@@ -32,7 +32,7 @@ from .resolver import ContractResolver
 from orbiter.utils.margin.margin_calculator import MarginCalculator
 from orbiter.utils.constants_manager import ConstantsManager
 
-logger = logging.getLogger("ORBITER")
+logger = logging.getLogger("core.broker.__init__")
 
 
 class BrokerClient:

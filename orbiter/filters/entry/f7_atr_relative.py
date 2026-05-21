@@ -3,7 +3,7 @@ import numpy as np
 import talib
 from orbiter.utils.utils import safe_float
 
-logger = logging.getLogger("ORBITER")
+logger = logging.getLogger("filters.entry.f7_atr_relative")
 
 def atr_momentum_filter(data, candle_data, **kwargs):
     """

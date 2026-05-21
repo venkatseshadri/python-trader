@@ -1,72 +1,191 @@
 [
   {
     "symbol": "ALUMINI",
-    "token": "487655",
+    "token": "488789",
     "exchange": "MCX",
-    "instrument_type": "future",
-    "derivative": "future"
+    "instrument_type": "commodity",
+    "lotsize": 1
+  },
+  {
+    "symbol": "ALUMINIUM",
+    "token": "488790",
+    "exchange": "MCX",
+    "instrument_type": "commodity",
+    "lotsize": 5
+  },
+  {
+    "symbol": "CARDAMOM",
+    "token": "488799",
+    "exchange": "MCX",
+    "instrument_type": "commodity",
+    "lotsize": 100
+  },
+  {
+    "symbol": "COPPER",
+    "token": "488791",
+    "exchange": "MCX",
+    "instrument_type": "commodity",
+    "lotsize": 2500
+  },
+  {
+    "symbol": "COTTON",
+    "token": "488800",
+    "exchange": "MCX",
+    "instrument_type": "commodity",
+    "lotsize": 25
+  },
+  {
+    "symbol": "COTTONOIL",
+    "token": "510484",
+    "exchange": "MCX",
+    "instrument_type": "commodity",
+    "lotsize": 5
+  },
+  {
+    "symbol": "CRUDEOIL",
+    "token": "486502",
+    "exchange": "MCX",
+    "instrument_type": "commodity",
+    "lotsize": 100
   },
   {
     "symbol": "CRUDEOILM",
-    "token": "472790",
+    "token": "486503",
     "exchange": "MCX",
-    "instrument_type": "future",
-    "derivative": "future"
+    "instrument_type": "commodity",
+    "lotsize": 10
   },
   {
-    "symbol": "LEADMINI",
-    "token": "487659",
+    "symbol": "ELECDMBL",
+    "token": "510481",
     "exchange": "MCX",
-    "instrument_type": "future",
-    "derivative": "future"
+    "instrument_type": "commodity",
+    "lotsize": 50
   },
   {
-    "symbol": "NATGASMINI",
-    "token": "475112",
+    "symbol": "GOLD",
+    "token": "454818",
     "exchange": "MCX",
-    "instrument_type": "future",
-    "derivative": "future"
+    "instrument_type": "commodity",
+    "lotsize": 1
   },
   {
-    "symbol": "SILVERMIC",
-    "token": "466029",
+    "symbol": "GOLDGUINEA",
+    "token": "487664",
     "exchange": "MCX",
-    "instrument_type": "future",
-    "derivative": "future"
-  },
-  {
-    "symbol": "SILVERM",
-    "token": "457533",
-    "exchange": "MCX",
-    "instrument_type": "future",
-    "derivative": "future"
+    "instrument_type": "commodity",
+    "lotsize": 8
   },
   {
     "symbol": "GOLDM",
     "token": "477904",
     "exchange": "MCX",
-    "instrument_type": "future",
-    "derivative": "future"
+    "instrument_type": "commodity",
+    "lotsize": 100
+  },
+  {
+    "symbol": "GOLDPETAL",
+    "token": "487665",
+    "exchange": "MCX",
+    "instrument_type": "commodity",
+    "lotsize": 1
   },
   {
     "symbol": "GOLDTEN",
-    "token": "477176",
+    "token": "487666",
     "exchange": "MCX",
-    "instrument_type": "future",
-    "derivative": "future"
+    "instrument_type": "commodity",
+    "lotsize": 10
   },
   {
-    "symbol": "GOLDGUINEA",
-    "token": "477174",
+    "symbol": "KAPAS",
+    "token": "452854",
     "exchange": "MCX",
-    "instrument_type": "future",
-    "derivative": "future"
+    "instrument_type": "commodity",
+    "lotsize": 4
+  },
+  {
+    "symbol": "LEAD",
+    "token": "488792",
+    "exchange": "MCX",
+    "instrument_type": "commodity",
+    "lotsize": 5
+  },
+  {
+    "symbol": "LEADMINI",
+    "token": "488793",
+    "exchange": "MCX",
+    "instrument_type": "commodity",
+    "lotsize": 1
+  },
+  {
+    "symbol": "MENTHAOIL",
+    "token": "487670",
+    "exchange": "MCX",
+    "instrument_type": "commodity",
+    "lotsize": 360
+  },
+  {
+    "symbol": "NATGASMINI",
+    "token": "487466",
+    "exchange": "MCX",
+    "instrument_type": "commodity",
+    "lotsize": 250
+  },
+  {
+    "symbol": "NATURALGAS",
+    "token": "487465",
+    "exchange": "MCX",
+    "instrument_type": "commodity",
+    "lotsize": 1250
+  },
+  {
+    "symbol": "NICKEL",
+    "token": "488796",
+    "exchange": "MCX",
+    "instrument_type": "commodity",
+    "lotsize": 250
+  },
+  {
+    "symbol": "SILVER",
+    "token": "457532",
+    "exchange": "MCX",
+    "instrument_type": "commodity",
+    "lotsize": 30
+  },
+  {
+    "symbol": "SILVERM",
+    "token": "457533",
+    "exchange": "MCX",
+    "instrument_type": "commodity",
+    "lotsize": 5
+  },
+  {
+    "symbol": "SILVERMIC",
+    "token": "466029",
+    "exchange": "MCX",
+    "instrument_type": "commodity",
+    "lotsize": 1
+  },
+  {
+    "symbol": "STEELREBAR",
+    "token": "488797",
+    "exchange": "MCX",
+    "instrument_type": "commodity",
+    "lotsize": 5
+  },
+  {
+    "symbol": "ZINC",
+    "token": "488794",
+    "exchange": "MCX",
+    "instrument_type": "commodity",
+    "lotsize": 5
   },
   {
     "symbol": "ZINCMINI",
-    "token": "487663",
+    "token": "488795",
     "exchange": "MCX",
-    "instrument_type": "future",
-    "derivative": "future"
+    "instrument_type": "commodity",
+    "lotsize": 1
   }
 ]

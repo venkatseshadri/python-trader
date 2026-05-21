@@ -3,7 +3,7 @@ import numpy as np
 import talib
 from orbiter.utils.utils import safe_float
 
-logger = logging.getLogger("ORBITER")
+logger = logging.getLogger("filters.entry.f4_supertrend")
 
 def calculate_st_values(highs, lows, closes, period, multiplier):
     """Internal helper to calculate SuperTrend array."""

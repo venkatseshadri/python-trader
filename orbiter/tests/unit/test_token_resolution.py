@@ -13,7 +13,7 @@ project_root = '/home/trading_ceo/python-trader'
 sys.path.insert(0, project_root)
 
 # Setup logger
-logger = logging.getLogger("ORBITER")
+logger = logging.getLogger("tests.unit.test_token_resolution")
 logger.setLevel(logging.DEBUG)
 if not hasattr(logger, 'trace'):
     logger.trace = lambda msg: logger.debug(msg)

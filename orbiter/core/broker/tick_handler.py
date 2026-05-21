@@ -15,11 +15,12 @@ class TickHandler:
     """Manages live tick feed from websocket."""
     
     def __init__(self, api, master, project_root: str, segment_name: str):
+        from orbiter.utils.logger import setup_logging
         self.api = api
         self.master = master
         self.project_root = project_root
         self.segment_name = segment_name
-        self.logger = logging.getLogger("tick_handler")
+        self.logger = setup_logging(project_root, logger_name=self.__class__.__name__)
         
         self.SYMBOLDICT: Dict[str, Dict[str, Any]] = {}
         self._tick_callbacks: List[Callable] = []

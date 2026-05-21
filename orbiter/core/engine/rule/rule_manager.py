@@ -6,13 +6,24 @@ import threading
 from typing import List, Dict, Any, Callable, Optional
 from orbiter.utils.data_manager import DataManager
 from orbiter.utils.constants_manager import ConstantsManager
-from orbiter.utils.schema_manager import SchemaManager
 from .fact_calculator import FactCalculator
 from .fact_converter import FactConverter
 from orbiter.core.engine.session.session_manager import SessionManager
 from orbiter.utils.utils import merge_dicts, safe_float
 
-logger = logging.getLogger("ORBITER")
+logger = logging.getLogger(__name__)
+
+RULE_SCHEMA = {
+    'rules_key': 'strategies',
+    'conditions_key': 'market_signals',
+    'actions_key': 'order_operations',
+    'priority_key': 'priority',
+    'scoring_rules_key': 'scoring_rules',
+    'score_expression_key': 'scoring_expression',
+    'fact_key': 'fact',
+    'operator_key': 'operator',
+    'value_key': 'value'
+}
 
 class RuleManager:
     def __init__(self, project_root: str, rules_file_path: str, session_manager: SessionManager):
@@ -20,8 +31,7 @@ class RuleManager:
         self.rules_file_path = rules_file_path
         self.session_manager = session_manager
         self.constants = ConstantsManager.get_instance()
-        self.schema_manager = SchemaManager.get_instance(project_root)
-        self.rule_schema = self.schema_manager.get_key('rule_schema')
+        self.rule_schema = RULE_SCHEMA
         
         fact_defs_path = DataManager.get_manifest_path(project_root, 'mandatory_files', 'fact_definitions')
         self.fact_definitions = DataManager.load_json(fact_defs_path)
@@ -75,11 +85,9 @@ class RuleManager:
         return facts
 
     def evaluate(self, source: Any, context: str = "global", **extra_facts) -> List[dict]:
+        facts = self._get_common_facts(source)
         logger.trace(f"📋 Rule Manager evaluate called with context: {context}")
         logger.trace(f"📋 Rule sets loaded: {len(self.rule_sets)}")
-        # Log the symbol from extra_facts
-        logger.trace(f"🔭 [RuleManager.evaluate] extra_facts symbol: {extra_facts.get('symbol')}")
-        facts = self._get_common_facts(source)
         
         # Always add score-related facts from extra_facts (needed for strategy rules in any context)
         if 'strategy_sum_bi' in extra_facts:
@@ -88,6 +96,7 @@ class RuleManager:
             logger.trace(f"[RuleManager.evaluate] Added score facts: sum_bi={extra_facts.get('strategy_sum_bi')}, sum_uni={extra_facts.get('strategy_sum_uni')}")
         
         ins_ctx = self.constants.get('factContexts', 'instrument_context')
+        logger.debug(f"[RuleManager.evaluate] context={context}, ins_ctx={ins_ctx}, match={context == ins_ctx}")
 
         if context == ins_ctx:
             # 🚀 Optimization: If technical facts are already in extra_facts, don't re-calculate
@@ -121,7 +130,10 @@ class RuleManager:
                         raw_data = source.state.client.conn.tick_handler.SYMBOLDICT.get(token, {})
                     
                     if not raw_data:
-                        logger.warning(f"[{self.__class__.__name__}.evaluate] - No data found for lookup_key={lookup_key}, token={token}, exch={exch}. SYMBOLDICT sample keys: {list(source.state.client.conn.tick_handler.SYMBOLDICT.keys())[:5]}")
+                        # Don't warn if we're about to use YF fallback anyway
+                        # The fact_calculator will handle the fallback gracefully
+                        logger.trace(f"[{self.__class__.__name__}.evaluate] - No local data for {lookup_key}, will use YF fallback")
+                        raw_data = {}
                 
                 candles = raw_data.get('candles', [])
                 standardized = self.fact_converter.convert_candle_data(candles)
@@ -223,7 +235,7 @@ class RuleManager:
                     standardized, 
                     filter_config=self.session_manager.filters, 
                     raw_data_for_filter=raw_data_for_filter,
-                    **extra_facts
+                    **{k: v for k, v in extra_facts.items() if k != 'raw_data_for_filter'}
                 )
                 if not tech_facts_flat:
                     return 0.0

@@ -7,7 +7,7 @@ from orbiter.utils.data_manager import DataManager
 from orbiter.utils.utils import safe_float
 from orbiter.utils.meta_config_manager import MetaConfigManager
 
-logger = logging.getLogger("ORBITER")
+logger = logging.getLogger(__name__)
 
 class FactConverter:
     """

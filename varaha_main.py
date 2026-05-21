@@ -40,23 +40,40 @@ from varaha_sentinel import VarahaSentinel
 # ============================================================
 
 class Config:
-    """Global configuration for Varaha"""
-    
+    """Global configuration for Varaha Strategy A (Index Options)"""
+
     # Market hours (IST)
     MARKET_START = dt_time(9, 20)   # 9:20 AM - Entry window opens
     MARKET_END = dt_time(15, 0)    # 3:00 PM - Entry window closes
     EOD_EXIT = dt_time(15, 5)      # 3:05 PM - All positions closed
-    
+
     # Entry parameters
     TARGET_MTM = 1500      # Exit when net profit >= ₹1,500
     MAX_LOSS = -2200        # Exit when net loss <= -₹2,200
     COST_BUFFER = 400      # Brokerage, STT, slippage
-    
+
     # Execution parameters
-    LOTS = 4               # Default: 4 lots (₹4L margin)
-    INDEX = 'NIFTY'         # Trade Nifty weekly options
+    LOTS = 1               # Default: 1 lot (can be overridden via --lots)
     EXPIRY = 'WEEKLY'      # Current weekly expiry
-    
+
+    # Multi-index scheduling (day-based)
+    # Mon(0), Tue(1), Wed(2), Thu(3), Fri(4)
+    INDEX_SCHEDULE = {
+        0: {'index': 'NIFTY', 'product_type': 'MIS'},     # Monday
+        1: {'index': 'NIFTY', 'product_type': 'MIS'},     # Tuesday
+        2: {'index': 'SENSEX', 'product_type': 'NRML'},   # Wednesday (SENSEX, NRML required)
+        3: {'index': 'SENSEX', 'product_type': 'NRML'},   # Thursday (SENSEX, NRML required)
+        4: {'index': 'NIFTY', 'product_type': 'MIS'},     # Friday
+    }
+
+    @classmethod
+    def get_today_index(cls):
+        """Get index and product type for today"""
+        today_weekday = datetime.now().weekday()
+        if today_weekday in cls.INDEX_SCHEDULE:
+            return cls.INDEX_SCHEDULE[today_weekday]
+        return {'index': 'NIFTY', 'product_type': 'MIS'}  # Fallback to NIFTY
+
     # Logging
     # (varaha_system.log is now created by setup_logging())
 
@@ -796,7 +813,7 @@ def run_orchestrator(dry_run: bool = True, live: bool = False,
     # PHASE 4: EXECUTION
     # ========================================================
     
-    open_positions = execute_position(engine, legs, Config.LOTS)
+    open_positions = execute_position(engine, legs, args.lots)
     
     if not open_positions:
         logger.error("❌ FATAL: Position entry failed")
@@ -883,6 +900,19 @@ if __name__ == "__main__":
         help="Enable REAL order execution to broker. "
              "REQUIRES --confirm-live-execution=yes to prevent accidents. "
              "Cannot be used with --dry-run."
+    )
+
+    # ============================================================
+    # POSITION SIZING PARAMETERS
+    # ============================================================
+
+    parser.add_argument(
+        '--lots',
+        type=int,
+        default=1,
+        help="Number of lots for Strategy A (Index Options). "
+             "Default: 1 lot (safe for Monday launch). "
+             "Example: --lots 2"
     )
 
     parser.add_argument(

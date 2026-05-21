@@ -1,5 +1,15 @@
+#!/usr/bin/env python3
+"""
+PnL Calculator - Calculate realized PnL from log files
+"""
 import re
 import os
+import sys
+
+# === LOGGING SETUP ===
+sys.path.insert(0, "/home/trading_ceo/python-trader")
+from orbiter.utils.logger import setup_logging
+logger = setup_logging("/home/trading_ceo/python-trader", log_level="INFO", logger_name="PnLCalculator")
 
 logs_dir = 'logs/system'
 log_files = sorted([os.path.join(logs_dir, f) for f in os.listdir(logs_dir) if '20260223' in f])
@@ -29,6 +39,6 @@ for f_path in log_files:
                     total_realized += realized_map.pop(token)
                     total_count += 1
 
-print(f"--- SESSION REPORT ---")
-print(f"Realized PnL: ₹{total_realized:.2f}")
-print(f"Trade Count:  {total_count}")
+logger.info(f"--- SESSION REPORT ---")
+logger.info(f"Realized PnL: ₹{total_realized:.2f}")
+logger.info(f"Trade Count:  {total_count}")

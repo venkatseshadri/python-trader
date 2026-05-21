@@ -8,9 +8,9 @@
 
 | What you want... | Command |
 |-----------------|---------|
-| Test at home (after market) | `ORBITER_SIMULATE_MARKET_HOURS=true python -m orbiter.main --strategyCode=m1` |
-| Paper trade live | `python -m orbiter.main --strategyCode=m1` |
-| Live trade | `python -m orbiter.main --real_broker_trade=true --strategyCode=m1` |
+| Test at home (after market) | `python -m orbiter.main --mode=simulation --strategyCode=n1 --troubleshoot --troubleshoot_count=1` |
+| Paper trade live | `python -m orbiter.main --mode=paper --strategyCode=m1` |
+| Live trade | `python -m orbiter.main --mode=live --strategyCode=m1` |
 
 ## CLI Flags (Command Line Arguments)
 
@@ -18,10 +18,18 @@
 
 | Flag | Description |
 |------|-------------|
-| `--real_broker_trade=true` | Real trading - place actual orders |
-| `--real_broker_trade=false` | Paper trading - no real orders placed (DEFAULT) |
+| `--mode=simulation` | Simulation mode - uses captured data, no broker hits (DEFAULT) |
+| `--mode=paper` | Paper trading - live data, no order execution |
+| `--mode=live` | Live trading - place actual orders |
 
-**Default:** `real_broker_trade=false` (always paper trading for safety)
+**Default:** `mode=simulation` (safe - no real orders)
+
+### Troubleshooting
+
+| Flag | Description |
+|------|-------------|
+| `--troubleshoot` | Run only 1 iteration and exit (useful for testing) |
+| `--troubleshoot_count=N` | Run N iterations and exit (default: 5) |
 
 ### Strategy Selection
 
@@ -58,7 +66,6 @@ This is important for strategies like Iron Condor that only trade when `portfoli
 
 | Variable | Values | Description |
 |----------|--------|-------------|
-| `ORBITER_SIMULATE_MARKET_HOURS` | `true` or `false` | Run outside market hours (9:15 AM - 3:30 PM IST) |
 | `ORBITER_LOG_LEVEL` | `TRACE`, `DEBUG`, `INFO`, `WARNING`, `ERROR` | Logging verbosity |
 | `ORBITER_2FA` | TOTP code | Override 2FA (normally auto-generated) |
 
@@ -93,29 +100,34 @@ The YF ADX is used for scoring only. For dynamic strategy selection, the system 
 
 ## Usage Examples
 
-### Test at home (outside market hours)
+### Test at home (simulation mode)
 ```bash
-ORBITER_SIMULATE_MARKET_HOURS=true python -m orbiter.main --strategyCode=s1
+python -m orbiter.main --mode=simulation --strategyCode=n1 --troubleshoot --troubleshoot_count=1
+```
+
+### Test with specific date
+```bash
+python -m orbiter.main --mode=simulation --strategyCode=n1 --sim_date=2025-03-15 --troubleshoot --troubleshoot_count=1
 ```
 
 ### Paper trade during market hours
 ```bash
-python -m orbiter.main --strategyCode=s1
+python -m orbiter.main --mode=paper --strategyCode=m1
 ```
 
 ### Live trading during market hours
 ```bash
-python -m orbiter.main --real_broker_trade=true --strategyCode=s1
+python -m orbiter.main --mode=live --strategyCode=m1
 ```
 
 ### Debug mode (verbose logging)
 ```bash
-ORBITER_LOG_LEVEL=TRACE python -m orbiter.main --strategyCode=m1
+ORBITER_LOG_LEVEL=TRACE python -m orbiter.main --mode=simulation --strategyCode=m1 --troubleshoot
 ```
 
 ### Dynamic strategy selection (auto-select based on ADX)
 ```bash
-ORBITER_SIMULATE_MARKET_HOURS=true python -m orbiter.main --strategyExecution=dynamic
+python -m orbiter.main --mode=simulation --strategyExecution=dynamic --troubleshoot --troubleshoot_count=1
 ```
 
 ## Mode Matrix

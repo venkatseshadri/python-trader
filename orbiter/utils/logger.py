@@ -6,6 +6,10 @@ import logging
 from datetime import datetime
 from orbiter.utils.system import get_manifest, get_constants
 
+# Global cache for project_root
+_PROJECT_ROOT_CACHE = None
+_LOGGING_INITIALIZED = False
+
 # Define custom TRACE level
 TRACE_LEVEL_NUM = 5  # Below DEBUG (10)
 logging.addLevelName(TRACE_LEVEL_NUM, 'TRACE')
@@ -39,8 +43,42 @@ def _get(d: dict, category: str, key: str, default=None):
     """Helper to get nested dict value."""
     return d.get(category, {}).get(key, default)
 
-def setup_logging(project_root: str, log_level: str = "INFO") -> logging.Logger:
+# Class-based logger - use self.__class__.__name__ for the logger name
+class Logger:
+    """Base class for class-based logging.
+    
+    Usage:
+        class MyClass(Logger):
+            def __init__(self, project_root):
+                super().__init__(project_root)
+                self.logger.info("Hello")  # Logs as "MyClass"
+    """
+    def __init__(self, project_root: str = None, log_level: str = "INFO", logger_name: str = None):
+        from orbiter.utils.logger import setup_logging
+        if logger_name is None:
+            logger_name = self.__class__.__name__
+        self.logger = setup_logging(project_root, log_level, logger_name)
+
+def setup_logging(project_root: str = None, log_level: str = "INFO", logger_name: str = None) -> logging.Logger:
     """Setup dual logging with paths from manifest.json and configurable level."""
+    global _PROJECT_ROOT_CACHE, _LOGGING_INITIALIZED
+    
+    # Skip if already initialized (use cached logger)
+    if _LOGGING_INITIALIZED:
+        return logging.getLogger(logger_name or "orbiter.main")
+    
+    _LOGGING_INITIALIZED = True
+    
+    # Use cached project_root if not provided
+    if project_root is None:
+        if _PROJECT_ROOT_CACHE is None:
+            from orbiter.utils.system import get_project_root
+            project_root = get_project_root()
+        else:
+            project_root = _PROJECT_ROOT_CACHE
+    else:
+        _PROJECT_ROOT_CACHE = project_root
+    
     # CRITICAL: Disable "Logging error" messages BEFORE any logging setup
     logging.raiseExceptions = False
     
@@ -52,28 +90,34 @@ def setup_logging(project_root: str, log_level: str = "INFO") -> logging.Logger:
     os.makedirs(log_dir, exist_ok=True)
     
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    log_name = _get(constants, 'magicStrings', 'log_name', 'ORBITER')
+    # Use passed logger_name, fall back to constants only if not provided
+    log_name = logger_name or _get(constants, 'magicStrings', 'log_name', 'ORBITER')
     log_file = os.path.join(log_dir, f"{log_name.lower()}_{timestamp}.log")
 
     # Convert string log level to logging module constant
     numeric_level = LOG_LEVELS.get(log_level.upper(), logging.INFO)
 
     # Set external API loggers to same level
-    for logger_name in ("NorenRestApiPy", "urllib3", "websocket", "websockets"):
-        logging.getLogger(logger_name).setLevel(numeric_level)
+    for ext_logger in ("NorenRestApiPy", "urllib3", "websocket", "websockets"):
+        logging.getLogger(ext_logger).setLevel(numeric_level)
 
-    logging.basicConfig(
-        level=numeric_level,
-        format='%(asctime)s | %(levelname)-8s | %(message)s',
-        handlers=[
-            logging.FileHandler(log_file),
-            logging.StreamHandler(sys.stdout)
-        ]
-    )
+    # Configure root logger - all child loggers will inherit handlers/format from root
+    root_logger = logging.getLogger()
+    root_logger.setLevel(numeric_level)
+    root_logger.handlers = [
+        logging.FileHandler(log_file),
+        logging.StreamHandler(sys.stdout)
+    ]
     
+    # Set format on root handler
+    for h in root_logger.handlers:
+        h.setFormatter(logging.Formatter('%(asctime)s | %(levelname)-8s | %(name)-12s | %(message)s'))
+    
+    # Return Main logger (child of root) - will delegate to root handlers due to propagation
     l = logging.getLogger(log_name)
-    l.setLevel(numeric_level)  # Explicitly set logger level (not just effective level)
+    l.setLevel(numeric_level)
+    l.propagate = True  # Default, but explicit
+    
     sys.stdout = LoggerWriter(l.info, raw=True)
     sys.stderr = LoggerWriter(l.error)
-    # Skip - init message handled separately, or set a marker
     return l

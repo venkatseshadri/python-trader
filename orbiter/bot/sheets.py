@@ -328,7 +328,7 @@ def log_scan_metrics(metrics, tab_name="scan_metrics"):
         return
 
     import logging
-    logger = logging.getLogger("ORBITER")
+    logger = logging.getLogger("bot.sheets")
     logger.trace(f"[sheets.log_scan_metrics] - Received {len(metrics)} metrics for tab {tab_name}")
 
     creds_path = os.path.join(os.path.dirname(__file__), "credentials.json")

@@ -48,11 +48,11 @@ Located in `orbiter/config/`:
 |------|---------|
 | `manifest.json` | Master registry of all config files |
 | `constants.json` | Hardcoded strings (messages, keys) |
-| `config.json` | Strategy codes, defaults |
+| `strategies.json` | Strategy codes, default strategy |
 | `global_config.json` | Global trading params (optional) |
 | `session.json` | Broker credentials path |
 
-### config.json
+### strategies.json
 
 ```json
 {
@@ -101,7 +101,8 @@ orbiter/strategies/
 |----------|--------|-------------|
 | `ORBITER_LOG_LEVEL` | TRACE/DEBUG/INFO/WARNING/ERROR | Override log level |
 | `ORBITER_2FA` | TOTP code | Override 2FA token |
-| `ORBITER_SIMULATE_MARKET_HOURS` | true/false | Force market open |
+
+**Note:** Use `--mode=simulation` instead of `ORBITER_SIMULATE_MARKET_HOURS=true` for testing outside market hours.
 
 ---
 

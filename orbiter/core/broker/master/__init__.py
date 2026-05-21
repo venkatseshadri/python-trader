@@ -13,7 +13,7 @@ from orbiter.utils.data_manager import DataManager
 from orbiter.utils.constants_manager import ConstantsManager
 from orbiter.utils.meta_config_manager import MetaConfigManager
 
-logger = logging.getLogger("ORBITER")
+logger = logging.getLogger("core.broker.master.__init__")
 
 class ScripMaster:
     """

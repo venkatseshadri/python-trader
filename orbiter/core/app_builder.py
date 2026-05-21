@@ -5,11 +5,10 @@ from typing import Any
 from orbiter.core.engine.session.session_manager import SessionManager
 from orbiter.core.engine.rule.rule_manager import RuleManager
 from orbiter.core.engine.action.action_manager import ActionManager
-from orbiter.core.engine.action.registration_manager import RegistrationManager
 from orbiter.utils.constants_manager import ConstantsManager
 from orbiter.utils.system import get_manifest
 
-logger = logging.getLogger("ORBITER")
+logger = logging.getLogger(__name__)
 
 
 class AppContext:
@@ -21,7 +20,6 @@ class AppContext:
         session_manager,
         action_manager,
         rule_manager,
-        registration_manager,
         constants: ConstantsManager = None
     ):
         self.project_root: str = project_root
@@ -29,11 +27,20 @@ class AppContext:
         self.session_manager = session_manager
         self.action_manager = action_manager
         self.rule_manager = rule_manager
-        self.registration_manager = registration_manager
         self.engine = None
         self.initialized = False
         self.logged_in = False
         self.constants = constants or ConstantsManager.get_instance()
+
+    def register_engine(self, engine):
+        self.engine = engine
+        self.rule_manager.register_provider(lambda: self.session_manager.get_session_facts())
+        self.rule_manager.register_provider(lambda: self._get_engine_facts())
+
+    def _get_engine_facts(self):
+        if self.engine and hasattr(self.engine.state, 'get_portfolio_facts'):
+            return self.engine.state.get_portfolio_facts()
+        return {}
 
 
 class AppBuilder:
@@ -44,9 +51,8 @@ class AppBuilder:
         """Build the application context with all dependencies."""
         logger.info("Building application context...")
 
-        # Derive paper_trade from mode (for backward compatibility with SessionManager)
         mode = context.get('mode', 'simulation')
-        paper_trade = (mode != 'live')  # simulation or paper = paper_trade=True, live = paper_trade=False
+        paper_trade = (mode != 'live')
 
         session_manager = SessionManager(
             project_root,
@@ -55,18 +61,18 @@ class AppBuilder:
             context=context
         )
         
+        # Force market open when in simulation mode
+        if mode == 'simulation':
+            session_manager._force_market_open = True
+        
+        # Set troubleshoot mode flag
+        if context.get('troubleshoot'):
+            session_manager._troubleshoot_mode = True
+        
         action_manager = ActionManager()
         
-        rules_path = get_manifest().get('mandatory_files', {}).get('system_rules')
+        rules_path = session_manager.get_active_rules_file()
         rule_manager = RuleManager(project_root, rules_path, session_manager)
-        
-        registration_manager = RegistrationManager(
-            app=None,
-            engine=None,
-            session_manager=session_manager,
-            action_manager=action_manager,
-            rule_manager=rule_manager
-        )
 
         constants = ConstantsManager.get_instance()
         
@@ -76,7 +82,6 @@ class AppBuilder:
             session_manager=session_manager,
             action_manager=action_manager,
             rule_manager=rule_manager,
-            registration_manager=registration_manager,
             constants=constants
         )
 
@@ -84,10 +89,5 @@ class AppBuilder:
     def setup_engine(ctx: AppContext, engine: Any, app: Any = None) -> None:
         """Wire up engine after it's built."""
         ctx.engine = engine
-        if app:
-            ctx.registration_manager.app = app
-            # Re-register app actions now that app is available
-            ctx.registration_manager._register_app_actions()
+        ctx.register_engine(engine)
         ctx.initialized = True
-        ctx.registration_manager.engine = engine
-        ctx.registration_manager.update_registrations_for_engine()

@@ -15,6 +15,11 @@ import time
 from datetime import datetime
 from collections import defaultdict
 
+# === LOGGING SETUP ===
+sys.path.insert(0, "/home/trading_ceo/python-trader")
+from orbiter.utils.logger import setup_logging
+logger = setup_logging("/home/trading_ceo/python-trader", log_level="INFO", logger_name="MorningResearch")
+
 # === CONFIG ===
 REPORT_DIR = "/home/trading_ceo/python-trader/orbiter/reports"
 OVERRIDES_FILE = "/home/trading_ceo/python-trader/orbiter/config/overrides.json"
@@ -204,10 +209,8 @@ def generate_macro_summary():
 
 # === HELPER FUNCTIONS ===
 def log(msg):
-    timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    with open(LOG_FILE, "a") as f:
-        f.write(f"[{timestamp}] {msg}\n")
-    print(f"[{timestamp}] {msg}")
+    """Log using the configured logger"""
+    logger.info(msg)
 
 def ensure_dir(path):
     os.makedirs(path, exist_ok=True)
@@ -682,9 +685,9 @@ def main():
     # Step 7: Generate Telegram message with macro data
     tg_msg = generate_telegram_message(score_overrides, weights, market_bias, stock_details, macro_data)
     
-    print("\n" + "=" * 60)
-    print(tg_msg)
-    print("=" * 60)
+    logger.info("\n" + "=" * 60)
+    logger.info(tg_msg)
+    logger.info("=" * 60)
     
     # Save message
     msg_path = f"{REPORT_DIR}/message_{datetime.now().strftime('%Y%m%d')}.txt"

@@ -31,6 +31,10 @@ class PaperFutureOrderExecutor(FutureOrderExecutor):
         """Place option order through margin-aware executor."""
         return self._executor.place_option_order(option_details, side, execute, product_type, price_type)
     
-    def place_spread(self, spread_details: Dict, execute: bool, product_type: str, price_type: str) -> Dict:
+    def place_spread(self, spread_details: Dict = None, execute: bool = False, product_type: str = 'C', price_type: str = 'L', *args, **kwargs):
         """Place spread order through margin-aware executor."""
+        if spread_details is None:
+            spread_details = {}
+        for k, v in kwargs.items():
+            spread_details[k] = v
         return self._executor.place_spread(spread_details, execute, product_type, price_type)

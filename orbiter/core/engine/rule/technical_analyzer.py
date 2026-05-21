@@ -2,7 +2,7 @@ import numpy as np
 import talib
 import logging
 
-logger = logging.getLogger("ORBITER")
+logger = logging.getLogger(__name__)
 
 class TechnicalAnalyzer:
     """

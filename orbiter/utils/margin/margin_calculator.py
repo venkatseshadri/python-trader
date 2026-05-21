@@ -38,7 +38,7 @@ class MarginCalculator:
     def calculate_span_for_spread(self, spread: Dict[str, Any], api, actid, product_type: str = "I", haircut: float = 0.20) -> Dict[str, Any]:
         """Calculate margin for a 2-leg spread"""
         import logging
-        logger = logging.getLogger("ORBITER")
+        logger = logging.getLogger(__name__)
         logger.trace(f"[MarginCalculator.calculate_span_for_spread] - Calculating for spread: {spread}")
 
         def get_row(tsym):
@@ -98,7 +98,7 @@ class MarginCalculator:
     def calculate_future_margin(self, future_details: Dict[str, Any], api, actid, product_type: str = "I", haircut: float = 0.20) -> Dict[str, Any]:
         """Calculate margin for a single future contract"""
         import logging
-        logger = logging.getLogger("ORBITER")
+        logger = logging.getLogger("utils.margin.margin_calculator")
         
         def get_row(tsym):
             if not tsym: return None

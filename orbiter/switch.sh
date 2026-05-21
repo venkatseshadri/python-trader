@@ -87,9 +87,7 @@ User=trader
 Group=trader
 WorkingDirectory=/home/trader/python-trader
 Environment=PYTHONPATH=/home/trader/python-trader
-$(if [ "$SIMULATE_HOURS" = "true" ]; then echo 'Environment=ORBITER_SIMULATE_MARKET_HOURS=true'; fi)
-
-ExecStart=/home/trader/python-trader/.venv/bin/python3 orbiter/main.py --strategyCode=$STRATEGY --paper_trade=$PAPER_TRADE
+ExecStart=/home/trader/python-trader/.venv/bin/python3 orbiter/main.py --strategyCode=$STRATEGY --mode=$(if [ "$SIMULATE_HOURS" = "true" ]; then echo "simulation"; else echo "paper"; fi)
 
 Restart=always
 RestartSec=10

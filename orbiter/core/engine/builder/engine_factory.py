@@ -14,7 +14,7 @@ from orbiter.utils.constants_manager import ConstantsManager
 from orbiter.utils.meta_config_manager import MetaConfigManager
 from orbiter.core.engine.session.session_manager import SessionManager # Import SessionManager to access its methods
 
-logger = logging.getLogger("ORBITER")
+logger = logging.getLogger(__name__)
 
 class EngineFactory:
     """
@@ -46,10 +46,14 @@ class EngineFactory:
         # Segment config now comes directly from SessionManager (extracted from strategy bundle)
         segment_config = session_manager.get_segment_config() 
         
+        # Get strategy parameters (includes top_n, trend_score_threshold, etc.)
+        strategy_params = session_manager.get_all_strategy_parameters()
+        
         # real_broker_trade=false means paper trading (default safe)
         full_config = {
             **global_config,
             **segment_config,
+            **strategy_params,
             'paper_trade': not real_broker_trade,
             'verbose_logs': True
         }
@@ -68,7 +72,36 @@ class EngineFactory:
                 os.environ['ORBITER_MOCK_DATA_FILE'] = mock_data_file
                 logger.info(f"[{EngineFactory.__name__}.build_engine] - Using mock data file: {mock_data_file}")
             
-            client = MockBrokerClient(session_manager.project_root, segment_name=seg_name)
+            simulation_date = context.get('simulation_date') if context else None
+            strategy_id = context.get('strategyid') if context else None
+            
+            # For n1/s1 stock strategies, filter out index tokens (NIFTY, BANKNIFTY, etc.)
+            # These indices are only needed for n2/s2 strategies that calculate ATM strikes
+            client = MockBrokerClient(session_manager.project_root, segment_name=seg_name, simulation_date=simulation_date, strategy_id=strategy_id)
+            
+            # Log the actual simulation date used (random if not specified)
+            actual_date = client._simulation_date
+            logger.info(f"[{EngineFactory.__name__}.build_engine] - Simulation date: {actual_date}")
+            
+            # Update context with actual date for visibility
+            if context is not None:
+                context['simulation_date'] = actual_date
+            
+            if strategy_id in ['nifty_fno_topn_trend', 'bsensex_bfo_topn_trend'] or strategy_id in ['n1', 's1', 'x1']:
+                # NFO indices (for n1) - updated tokens from Shoonya API
+                nfo_index_tokens = {'26000', '26009', '26017', '26037', '26074'}
+                # BFO indices (for s1)
+                bfo_index_tokens = {'825565', '825571'}  # SENSEX, BANKEX
+                
+                all_index_tokens = nfo_index_tokens | bfo_index_tokens
+                universe = [t for t in universe if t.get('token', '') not in all_index_tokens]
+                logger.debug(f"[{EngineFactory.__name__}.build_engine] - Filtered index tokens, {len(universe)} stocks remaining")
+            
+            # For m1 in simulation mode: only trade GOLD and SILVER (we have data for these)
+            if mock_data and (strategy_id == 'mcx_trend_follower' or strategy_id == 'm1'):
+                mcx_tokens = {'454818', '457519', '457523', '487664', '457532', '457533', '457534'}
+                universe = [t for t in universe if t.get('token', '') in mcx_tokens]
+                logger.debug(f"[{EngineFactory.__name__}.build_engine] - Simulation mode: filtered to GOLD/SILVER, {len(universe)} instruments remaining")
             
             # Prime with mock data
             if universe:
@@ -102,4 +135,8 @@ class EngineFactory:
         print(constants.get('constants', 'entry_threshold_msg').format(threshold=full_config.get(trade_score_key)))
 
         logger.info(f"[{EngineFactory.__name__}.build_engine] - Engine build process complete. Returning Engine instance.")
-        return Engine(state, session_manager, action_manager)
+        
+        # Get simulation delay (default 1 second per symbol)
+        sim_delay = context.get('sim_delay', 1.0) if context else 1.0
+        
+        return Engine(state, session_manager, action_manager, sim_delay=sim_delay)

@@ -7,7 +7,7 @@ import math
 from orbiter.utils.utils import safe_float
 
 VERBOSE_LOGS = False
-logger = logging.getLogger("ORBITER")
+logger = logging.getLogger("filters.entry.f1_orb")
 
 # 📂 Load Research Master for dynamic weighting
 _base = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

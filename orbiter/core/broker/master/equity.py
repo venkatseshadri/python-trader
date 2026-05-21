@@ -8,7 +8,7 @@ from orbiter.utils.data_manager import DataManager
 from orbiter.utils.constants_manager import ConstantsManager
 from orbiter.utils.meta_config_manager import MetaConfigManager
 
-logger = logging.getLogger("ORBITER")
+logger = logging.getLogger(__name__)
 
 class EquityManager(BaseParser):
     def __init__(self, project_root: str):

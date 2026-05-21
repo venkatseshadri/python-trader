@@ -8,8 +8,8 @@
 set -euo pipefail
 
 PROJECT_ROOT=/home/trading_ceo/python-trader
-LOG=/tmp/varaha_watchdog.log
-LOCK=/tmp/varaha_watchdog.lock
+LOG=/home/trading_ceo/antariksh/logs/varaha_watchdog.log
+LOCK=/home/trading_ceo/antariksh/logs/varaha_watchdog.lock
 TIMESTAMP=$(date '+%Y-%m-%d %H:%M:%S')
 
 exec >>"$LOG" 2>&1
@@ -54,4 +54,4 @@ if ! is_market_open; then
 fi
 
 # Launch master pipeline (v3.1 + v4 aggregator with built-in monitoring)
-check_and_restart "DATA_CAPTURE_PIPELINE" "$PROJECT_ROOT/varaha/run_data_capture_with_v4.sh" /tmp/data_capture_master.lock
+check_and_restart "DATA_CAPTURE_PIPELINE" "$PROJECT_ROOT/varaha/run_data_capture_with_v4.sh" /home/trading_ceo/antariksh/logs/data_capture_master.lock
