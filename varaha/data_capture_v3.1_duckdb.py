@@ -1201,6 +1201,7 @@ def capture_once(
         if redis_client:
             try:
                 redis_client.lpush("v3_ohlcv_queue", json.dumps(ohlcv_bar))
+                redis_client.expire("v3_ohlcv_queue", 604800)  # auto-clean after 7 days
             except Exception as e:
                 logger.debug(f"[v3.1] Redis publish failed: {e}")
 
