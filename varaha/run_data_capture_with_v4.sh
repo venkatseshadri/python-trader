@@ -26,7 +26,15 @@ if [ -f "$LOCK" ]; then
 fi
 
 # Create lock file
-trap 'rm -f "$LOCK"; pkill -f "data_capture_v3.1_duckdb.py|data_capture_v4_queue"' EXIT
+cleanup() {
+    rm -f "$LOCK"
+    # Kill ONLY the children this master started — not a global pkill, which
+    # let one teardown nuke other instances' captures (incident 2026-05-24).
+    for p in "${V3_NIFTY_PID:-}" "${V3_SENSEX_PID:-}" "${V4_PID:-}"; do
+        [ -n "$p" ] && kill "$p" 2>/dev/null || true
+    done
+}
+trap cleanup EXIT
 echo $$ > "$LOCK"
 
 echo "[$(date)] Starting Data Capture + Aggregation Pipeline"
@@ -73,6 +81,17 @@ echo "  v3 SENSEX: $LOG_V3_SENSEX"
 echo "  v4: $LOG_V4"
 echo ""
 
+# Liveness by command match, not a single tracked PID. A tracked PID can diverge
+# from the real worker and trigger endless duplicate respawns (2026-05-25 incident:
+# 739 NIFTY restarts). The capture also holds a single-writer flock, so a duplicate
+# exits cleanly anyway — this just stops needless respawns from piling up.
+capture_alive() {  # $1 = NIFTY | SENSEX
+    pgrep -f "data_capture_v3.1_duckdb.py --index $1" >/dev/null 2>&1
+}
+v4_alive() {
+    pgrep -f "data_capture_v4_queue_aggregator.py" >/dev/null 2>&1
+}
+
 # Keep master process alive, monitoring child processes
 while true; do
     # Check if market hours are over (after 15:31)
@@ -85,22 +104,22 @@ while true; do
         break
     fi
 
-    # Check if child processes are alive
-    if ! kill -0 $V3_NIFTY_PID 2>/dev/null; then
+    # Restart only if the tracked PID is gone AND no instance is actually running.
+    if ! kill -0 $V3_NIFTY_PID 2>/dev/null && ! capture_alive NIFTY; then
         echo "[$(date)] WARNING: v3.1 NIFTY died, restarting..."
         cd "$PROJECT_ROOT"
         nohup python3 varaha/data_capture_v3.1_duckdb.py --index NIFTY --db varaha/data/varaha_data.duckdb >>"$LOG_V3_NIFTY" 2>&1 &
         V3_NIFTY_PID=$!
     fi
 
-    if ! kill -0 $V3_SENSEX_PID 2>/dev/null; then
+    if ! kill -0 $V3_SENSEX_PID 2>/dev/null && ! capture_alive SENSEX; then
         echo "[$(date)] WARNING: v3.1 SENSEX died, restarting..."
         cd "$PROJECT_ROOT"
         nohup python3 varaha/data_capture_v3.1_duckdb.py --index SENSEX --db varaha/data/varaha_data_sensex.duckdb >>"$LOG_V3_SENSEX" 2>&1 &
         V3_SENSEX_PID=$!
     fi
 
-    if ! kill -0 $V4_PID 2>/dev/null; then
+    if ! kill -0 $V4_PID 2>/dev/null && ! v4_alive; then
         echo "[$(date)] WARNING: v4 died, restarting..."
         cd "$ANTARIKSH_ROOT"
         nohup python3 data_capture_v4_queue_aggregator.py >>"$LOG_V4" 2>&1 &

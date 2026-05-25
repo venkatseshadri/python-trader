@@ -7,7 +7,7 @@ set -euo pipefail
 
 PROJECT_ROOT="/home/trading_ceo/python-trader"
 MASTER_SCRIPT="$PROJECT_ROOT/varaha/run_data_capture_with_v4.sh"
-MASTER_LOCK="/tmp/data_capture_master.lock"
+MASTER_LOCK="/home/trading_ceo/antariksh/locks/data_capture_master.lock"
 LOG_DIR="/tmp"
 HEALTH_LOG="$LOG_DIR/pipeline_health.log"
 
@@ -55,22 +55,11 @@ count_processes() {
     ps aux | grep -E "data_capture_v3.1_duckdb.py|data_capture_v4_queue_aggregator.py" | grep -v grep | wc -l
 }
 
-restart_pipeline() {
-    log_msg "❌ Master script dead or not running. Restarting..."
-
-    # Cleanup stale processes
-    pkill -9 -f "data_capture_v3.1_duckdb" 2>/dev/null || true
-    pkill -9 -f "data_capture_v4_queue" 2>/dev/null || true
-    sleep 1
-
-    # Remove stale lock
-    rm -f "$MASTER_LOCK"
-
-    # Start fresh master script
-    cd "$PROJECT_ROOT"
-    nohup "$MASTER_SCRIPT" >>"$LOG_DIR/validate_pipeline.log" 2>&1 &
-
-    log_msg "✅ Pipeline restarted (new master PID: $!)"
+report_master_down() {
+    # Health-report ONLY. watchdog_capture.sh is the sole (re)launcher.
+    # Do NOT pkill/relaunch here: competing supervisors with mismatched lock
+    # paths crash-looped the capture every 5 min (incident 2026-05-24).
+    log_msg "❌ Master not running (per lock $MASTER_LOCK). watchdog_capture.sh will relaunch."
 }
 
 # ============================================================
@@ -97,8 +86,8 @@ if check_master_running; then
         log_msg "⚠️  WARNING: $PROC_COUNT processes (expected 3) - watchdog should restart"
     fi
 else
-    # Master is dead - restart
-    restart_pipeline
+    # Master is dead — report only; watchdog_capture.sh handles relaunch
+    report_master_down
 fi
 
 exit 0

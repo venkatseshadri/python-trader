@@ -1237,6 +1237,35 @@ def sleep_until_next_minute():
 def run_capture_loop(use_broker: bool = True, once: bool = False, index: str = "NIFTY"):
     index = index.upper()
     logger.info(f"Starting DuckDB capture loop for {index}...")
+
+    # ── Single-writer guard ──────────────────────────────────────────────
+    # DuckDB allows exactly one read-write process per file. The supervisor can
+    # respawn this script while a prior instance is still alive, and multiple
+    # writers racing for varaha_data.duckdb caused a lock-conflict crash storm
+    # (2026-05-25: 739 NIFTY restarts, 743 "Conflicting lock" IOExceptions, procs
+    # piling to 50). Take an exclusive, non-blocking flock keyed by index; if another
+    # writer already holds it, exit cleanly BEFORE opening the DB so we can never
+    # become a second writer. The OS releases the flock when the holder dies, so a
+    # genuine crash is fully recoverable on the next respawn.
+    import fcntl
+
+    _lock_dir = Path("/home/trading_ceo/antariksh/locks")
+    _lock_dir.mkdir(parents=True, exist_ok=True)
+    _writer_lock_path = _lock_dir / f"capture_v3_{index}.lock"
+    _writer_lock_fd = open(_writer_lock_path, "w")
+    try:
+        fcntl.flock(_writer_lock_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        logger.warning(
+            f"⛔ Another {index} capture already holds {_writer_lock_path} — "
+            f"exiting to avoid a second DuckDB writer."
+        )
+        _writer_lock_fd.close()
+        sys.exit(0)
+    _writer_lock_fd.write(f"{os.getpid()}\n")
+    _writer_lock_fd.flush()
+    logger.info(f"🔒 Single-writer lock acquired for {index} (PID {os.getpid()})")
+
     db = duckdb.connect(str(DB_PATH))
     init_schema(db)
 

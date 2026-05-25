@@ -54,4 +54,4 @@ if ! is_market_open; then
 fi
 
 # Launch master pipeline (v3.1 + v4 aggregator with built-in monitoring)
-check_and_restart "DATA_CAPTURE_PIPELINE" "$PROJECT_ROOT/varaha/run_data_capture_with_v4.sh" /home/trading_ceo/antariksh/logs/data_capture_master.lock
+check_and_restart "DATA_CAPTURE_PIPELINE" "$PROJECT_ROOT/varaha/run_data_capture_with_v4.sh" /home/trading_ceo/antariksh/locks/data_capture_master.lock
