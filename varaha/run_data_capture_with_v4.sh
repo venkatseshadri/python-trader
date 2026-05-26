@@ -2,6 +2,10 @@
 # Master Data Capture + Aggregation Wrapper
 # Starts v3.1 (1-min capture) and v4 (multi-TF aggregation) together
 # Both run continuously from 9:14 AM until 3:31 PM
+#
+# CRITICAL: Kills any zombie data_capture/aggregator processes from previous
+# days that may still hold DuckDB file locks. If not cleaned, new processes
+# fail with "Conflicting lock" errors.
 
 set -euo pipefail
 
@@ -12,6 +16,17 @@ LOG_V3_NIFTY="$LOG_DIR/v3_nifty.log"
 LOG_V3_SENSEX="$LOG_DIR/v3_sensex.log"
 LOG_V4="$LOG_DIR/v4_aggregator.log"
 LOCK="/home/trading_ceo/antariksh/locks/data_capture_master.lock"
+
+# ── Kill zombie processes holding DuckDB file locks from previous days ──
+echo "[$(date)] Cleaning zombie data_capture/aggregator processes..."
+pkill -9 -f "data_capture_v3.1_duckdb" 2>/dev/null || true
+pkill -9 -f "data_capture_v4_queue_aggregator" 2>/dev/null || true
+fuser -k /home/trading_ceo/python-trader/varaha/data/varaha_data.duckdb 2>/dev/null || true
+fuser -k /home/trading_ceo/python-trader/varaha/data/market_data_multitf.duckdb 2>/dev/null || true
+sleep 2  # allow file locks to release
+
+# Clean stale lock files from previous runs
+rm -f /home/trading_ceo/antariksh/locks/*.lock 2>/dev/null || true
 
 # Check if already running
 if [ -f "$LOCK" ]; then
