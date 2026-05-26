@@ -1200,8 +1200,8 @@ def capture_once(
         # Publish to Redis queue (primary path)
         if redis_client:
             try:
-                redis_client.lpush("v3_ohlcv_queue", json.dumps(ohlcv_bar))
-                redis_client.expire("v3_ohlcv_queue", 604800)  # auto-clean after 7 days
+                redis_client.lpush(f"v3_ohlcv_queue_{index}", json.dumps(ohlcv_bar))
+                redis_client.expire(f"v3_ohlcv_queue_{index}", 604800)
             except Exception as e:
                 logger.debug(f"[v3.1] Redis publish failed: {e}")
 
