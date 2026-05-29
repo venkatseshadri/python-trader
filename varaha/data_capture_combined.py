@@ -41,7 +41,7 @@ sys.path.insert(0, str(PROJECT_ROOT / "orbiter"))
 sys.path.insert(0, "/home/trading_ceo/brahmand")
 sys.path.insert(0, "/home/trading_ceo/antariksh")
 
-from config.db_paths import get_multitf_db_path
+from config.db_paths import get_multitf_db_path, get_v31_db_path
 
 # ── Logging ───────────────────────────────────────────────────────
 logging.basicConfig(
@@ -803,7 +803,7 @@ def write_multitf_bars(db_path: Path, bars: list):
                 (timestamp, index_name, timeframe_min, open, high, low, close, volume,
                  sma20, sma50, sma200, rsi, atr, macd, macd_signal, macd_histogram,
                  adx, di_plus, di_minus, bb_upper, bb_middle, bb_lower, obv, cmf, cci, st_consensus)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 ON CONFLICT (timestamp, index_name, timeframe_min) DO UPDATE SET
                     open=EXCLUDED.open, high=EXCLUDED.high, low=EXCLUDED.low,
                     close=EXCLUDED.close, volume=EXCLUDED.volume,
@@ -1096,7 +1096,7 @@ def capture_one_minute(
          pcr_total, pcr_atm, sentiment, max_pain_strike,
          call_oi_concentration, put_oi_concentration, oi_skew,
          data_source, buffer_bars)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     """,
         [
             timestamp,
@@ -1456,9 +1456,15 @@ def run_combined(index: str):
         # Day change detection
         if prev_day_data is None and not daily_done:
             prev_day = (today - timedelta(days=1)).isoformat()
-            prev_day_data = (
-                get_prev_day_summary(db, prev_day, index) if "db" in dir() else None
-            )
+            try:
+                _tmp_db = duckdb.connect(str(v31_db_path), read_only=True)
+                try:
+                    prev_day_data = get_prev_day_summary(_tmp_db, prev_day, index)
+                finally:
+                    _tmp_db.close()
+            except Exception as e:
+                logger.warning(f"prev_day_summary fetch failed: {e}")
+                prev_day_data = None
 
         if last_date is not None and today != last_date:
             daily_done = False
