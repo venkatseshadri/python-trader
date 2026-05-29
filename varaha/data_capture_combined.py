@@ -1544,12 +1544,10 @@ def run_combined(index: str):
                         if last_ts:
                             _last_ema_ts = last_ts
 
-                    # Aggregate and write each timeframe
+                    # Aggregate for EMA updates (multi-TF writing is handled by v4 aggregator)
                     for tf_min in MULTITF_MINUTES:
                         agg_bars = aggregate_multitf(bars, tf_min, index)
                         if agg_bars:
-                            write_multitf_bars(multitf_db_path, agg_bars)
-
                             # Update multi-TF EMA (exclude last/in-progress bar)
                             tf_name = MULTITF_EMA_MAP.get(tf_min)
                             if update_ema and tf_name and len(agg_bars) > 1:
