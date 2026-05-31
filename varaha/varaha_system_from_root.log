@@ -1,0 +1,92 @@
+2026-05-04 09:20:03,251 - INFO - 🐗 Varaha: Trade=$trade_name, Datafeed=$df_name
+2026-05-04 09:20:03,251 - INFO - 🐗 Varaha: Trying trade broker: Shoonya
+2026-05-04 09:20:03,252 - INFO - 🐗 Varaha: Connecting to Shoonya...
+2026-05-04 09:20:03,252 - INFO - 🐗 Varaha: Shoonya login response: {'Authorization': 'Bearer bca75c862baa9d631fe909ad92d26141412755f74aea93713587b1a6785fd837', 'Content-Type': 'application/json; charset=utf-8'}
+2026-05-04 09:20:03,301 - INFO - 🐗 Varaha: ✅ Shoonya session established
+2026-05-05 07:51:54,512 - INFO - 🐗 Varaha: Trade=$trade_name, Datafeed=$df_name
+2026-05-05 07:51:54,512 - INFO - 🐗 Varaha: Trying trade broker: Shoonya
+2026-05-05 07:51:54,513 - INFO - 🐗 Varaha: Connecting to Shoonya...
+2026-05-05 07:51:54,513 - INFO - 🐗 Varaha: Shoonya login response: {'Authorization': 'Bearer bca75c862baa9d631fe909ad92d26141412755f74aea93713587b1a6785fd837', 'Content-Type': 'application/json; charset=utf-8'}
+2026-05-05 07:51:54,752 - ERROR - 🐗 Shoonya login failed
+2026-05-05 07:51:54,753 - ERROR - 🐗 All trade brokers failed
+2026-05-05 07:54:06,191 - INFO - 🐗 Varaha: Trade=$trade_name, Datafeed=$df_name
+2026-05-05 07:54:06,191 - INFO - 🐗 Varaha: Trying trade broker: Shoonya
+2026-05-05 07:54:06,191 - INFO - 🐗 Varaha: Connecting to Shoonya...
+2026-05-05 07:54:06,191 - INFO - 🐗 Varaha: Shoonya login response: {'Authorization': 'Bearer a4e6de91818f2a4f1cb58b44046dcc01840ff8ee5a2eba6f60d22997d2c8bc43', 'Content-Type': 'application/json; charset=utf-8'}
+2026-05-05 07:54:06,227 - INFO - 🐗 Varaha: ✅ Shoonya session established
+2026-05-05 07:54:22,085 - INFO - 🐗 Varaha: Trade=$trade_name, Datafeed=$df_name
+2026-05-05 07:54:22,085 - INFO - 🐗 Varaha: Trying trade broker: Shoonya
+2026-05-05 07:54:22,086 - INFO - 🐗 Varaha: Connecting to Shoonya...
+2026-05-05 07:54:22,086 - INFO - 🐗 Varaha: Shoonya login response: {'Authorization': 'Bearer a4e6de91818f2a4f1cb58b44046dcc01840ff8ee5a2eba6f60d22997d2c8bc43', 'Content-Type': 'application/json; charset=utf-8'}
+2026-05-05 07:54:22,126 - INFO - 🐗 Varaha: ✅ Shoonya session established
+2026-05-05 07:54:57,361 - INFO - 🐗 Varaha: Trade=$trade_name, Datafeed=$df_name
+2026-05-05 07:54:57,361 - INFO - 🐗 Varaha: Trying trade broker: Shoonya
+2026-05-05 07:54:57,362 - INFO - 🐗 Varaha: Connecting to Shoonya...
+2026-05-05 07:54:57,362 - INFO - 🐗 Varaha: Shoonya login response: {'Authorization': 'Bearer a4e6de91818f2a4f1cb58b44046dcc01840ff8ee5a2eba6f60d22997d2c8bc43', 'Content-Type': 'application/json; charset=utf-8'}
+2026-05-05 07:54:57,424 - INFO - 🐗 Varaha: ✅ Shoonya session established
+2026-05-05 07:55:49,578 - INFO - 🐗 Varaha: Trade=$trade_name, Datafeed=$df_name
+2026-05-05 07:55:49,579 - INFO - 🐗 Varaha: Trying trade broker: Shoonya
+2026-05-05 07:55:49,579 - INFO - 🐗 Varaha: Connecting to Shoonya...
+2026-05-05 07:55:49,579 - INFO - 🐗 Varaha: Shoonya login response: {'Authorization': 'Bearer a4e6de91818f2a4f1cb58b44046dcc01840ff8ee5a2eba6f60d22997d2c8bc43', 'Content-Type': 'application/json; charset=utf-8'}
+2026-05-05 07:55:49,627 - INFO - 🐗 Varaha: ✅ Shoonya session established
+2026-05-05 07:56:08,596 - INFO - 🐗 Varaha: Trade=$trade_name, Datafeed=$df_name
+2026-05-05 07:56:08,597 - INFO - 🐗 Varaha: Trying trade broker: Shoonya
+2026-05-05 07:56:08,597 - INFO - 🐗 Varaha: Connecting to Shoonya...
+2026-05-05 07:56:08,597 - INFO - 🐗 Varaha: Shoonya login response: {'Authorization': 'Bearer a4e6de91818f2a4f1cb58b44046dcc01840ff8ee5a2eba6f60d22997d2c8bc43', 'Content-Type': 'application/json; charset=utf-8'}
+2026-05-05 07:56:08,638 - INFO - 🐗 Varaha: ✅ Shoonya session established
+2026-05-05 07:56:23,716 - INFO - 🐗 Varaha: Trade=$trade_name, Datafeed=$df_name
+2026-05-05 07:56:23,716 - INFO - 🐗 Varaha: Trying trade broker: Shoonya
+2026-05-05 07:56:23,717 - INFO - 🐗 Varaha: Connecting to Shoonya...
+2026-05-05 07:56:23,717 - INFO - 🐗 Varaha: Shoonya login response: {'Authorization': 'Bearer a4e6de91818f2a4f1cb58b44046dcc01840ff8ee5a2eba6f60d22997d2c8bc43', 'Content-Type': 'application/json; charset=utf-8'}
+2026-05-05 07:56:23,755 - INFO - 🐗 Varaha: ✅ Shoonya session established
+2026-05-05 07:56:54,868 - INFO - 🐗 Varaha: Trade=$trade_name, Datafeed=$df_name
+2026-05-05 07:56:54,868 - INFO - 🐗 Varaha: Trying trade broker: Shoonya
+2026-05-05 07:56:54,869 - INFO - 🐗 Varaha: Connecting to Shoonya...
+2026-05-05 07:56:54,869 - INFO - 🐗 Varaha: Shoonya login response: {'Authorization': 'Bearer a4e6de91818f2a4f1cb58b44046dcc01840ff8ee5a2eba6f60d22997d2c8bc43', 'Content-Type': 'application/json; charset=utf-8'}
+2026-05-05 07:56:54,915 - INFO - 🐗 Varaha: ✅ Shoonya session established
+2026-05-05 07:57:10,916 - INFO - 🐗 Varaha: Trade=$trade_name, Datafeed=$df_name
+2026-05-05 07:57:10,917 - INFO - 🐗 Varaha: Trying trade broker: Shoonya
+2026-05-05 07:57:10,917 - INFO - 🐗 Varaha: Connecting to Shoonya...
+2026-05-05 07:57:10,917 - INFO - 🐗 Varaha: Shoonya login response: {'Authorization': 'Bearer a4e6de91818f2a4f1cb58b44046dcc01840ff8ee5a2eba6f60d22997d2c8bc43', 'Content-Type': 'application/json; charset=utf-8'}
+2026-05-05 07:57:10,981 - INFO - 🐗 Varaha: ✅ Shoonya session established
+2026-05-05 07:59:45,578 - INFO - 🐗 Varaha: Trade=$trade_name, Datafeed=$df_name
+2026-05-05 07:59:45,578 - INFO - 🐗 Varaha: Trying trade broker: Shoonya
+2026-05-05 07:59:45,579 - INFO - 🐗 Varaha: Connecting to Shoonya...
+2026-05-05 07:59:45,579 - INFO - 🐗 Varaha: Shoonya login response: {'Authorization': 'Bearer a4e6de91818f2a4f1cb58b44046dcc01840ff8ee5a2eba6f60d22997d2c8bc43', 'Content-Type': 'application/json; charset=utf-8'}
+2026-05-05 07:59:45,640 - INFO - 🐗 Varaha: ✅ Shoonya session established
+2026-05-21 08:37:20,137 - INFO - 🐗 Varaha: Trade=$trade_name, Datafeed=$df_name
+2026-05-21 08:37:20,138 - INFO - 🐗 Varaha: Trying trade broker: Shoonya
+2026-05-21 08:37:20,139 - INFO - 🐗 Varaha: Connecting to Shoonya...
+2026-05-21 08:37:20,139 - INFO - 🐗 Varaha: Shoonya login response: {'Authorization': 'Bearer defd7db6d44f2a764ed421465c3a55cd62d94838626f08ec6a1c0acb947178de', 'Content-Type': 'application/json; charset=utf-8'}
+2026-05-21 08:37:20,240 - INFO - 🐗 Varaha: ✅ Shoonya session established
+2026-05-21 08:38:32,895 - INFO - 🐗 Varaha: Trade=$trade_name, Datafeed=$df_name
+2026-05-21 08:38:32,895 - INFO - 🐗 Varaha: Trying trade broker: Shoonya
+2026-05-21 08:38:32,896 - INFO - 🐗 Varaha: Connecting to Shoonya...
+2026-05-21 08:38:32,896 - INFO - 🐗 Varaha: Shoonya login response: {'Authorization': 'Bearer defd7db6d44f2a764ed421465c3a55cd62d94838626f08ec6a1c0acb947178de', 'Content-Type': 'application/json; charset=utf-8'}
+2026-05-21 08:38:32,939 - INFO - 🐗 Varaha: ✅ Shoonya session established
+2026-05-21 08:38:56,969 - INFO - 🐗 Varaha: Trade=$trade_name, Datafeed=$df_name
+2026-05-21 08:38:56,970 - INFO - 🐗 Varaha: Trying trade broker: Shoonya
+2026-05-21 08:38:56,971 - INFO - 🐗 Varaha: Connecting to Shoonya...
+2026-05-21 08:38:56,971 - INFO - 🐗 Varaha: Shoonya login response: {'Authorization': 'Bearer defd7db6d44f2a764ed421465c3a55cd62d94838626f08ec6a1c0acb947178de', 'Content-Type': 'application/json; charset=utf-8'}
+2026-05-21 08:38:57,007 - INFO - 🐗 Varaha: ✅ Shoonya session established
+2026-05-21 08:41:12,385 - INFO - 🐗 Varaha: Trade=$trade_name, Datafeed=$df_name
+2026-05-21 08:41:12,385 - INFO - 🐗 Varaha: Trying trade broker: Shoonya
+2026-05-21 08:41:12,386 - INFO - 🐗 Varaha: Connecting to Shoonya...
+2026-05-21 08:41:12,386 - INFO - 🐗 Varaha: Shoonya login response: {'Authorization': 'Bearer defd7db6d44f2a764ed421465c3a55cd62d94838626f08ec6a1c0acb947178de', 'Content-Type': 'application/json; charset=utf-8'}
+2026-05-21 08:41:12,447 - INFO - 🐗 Varaha: ✅ Shoonya session established
+2026-05-21 08:45:17,312 - INFO - 🐗 Varaha: Trade=$trade_name, Datafeed=$df_name
+2026-05-21 08:45:17,312 - INFO - 🐗 Varaha: Trying trade broker: Shoonya
+2026-05-21 08:45:17,313 - INFO - 🐗 Varaha: Connecting to Shoonya...
+2026-05-21 08:45:17,313 - INFO - 🐗 Varaha: Shoonya login response: {'Authorization': 'Bearer defd7db6d44f2a764ed421465c3a55cd62d94838626f08ec6a1c0acb947178de', 'Content-Type': 'application/json; charset=utf-8'}
+2026-05-21 08:45:17,410 - INFO - 🐗 Varaha: ✅ Shoonya session established
+2026-05-21 08:46:20,222 - INFO - 🐗 Varaha: Trade=$trade_name, Datafeed=$df_name
+2026-05-21 08:46:20,222 - INFO - 🐗 Varaha: Trying trade broker: Shoonya
+2026-05-21 08:46:20,223 - INFO - 🐗 Varaha: Connecting to Shoonya...
+2026-05-21 08:46:20,223 - INFO - 🐗 Varaha: Shoonya login response: {'Authorization': 'Bearer defd7db6d44f2a764ed421465c3a55cd62d94838626f08ec6a1c0acb947178de', 'Content-Type': 'application/json; charset=utf-8'}
+2026-05-21 08:46:20,264 - INFO - 🐗 Varaha: ✅ Shoonya session established
+2026-05-21 08:48:30,530 - INFO - 🐗 Varaha: Trade=$trade_name, Datafeed=$df_name
+2026-05-21 08:48:30,530 - INFO - 🐗 Varaha: Trying trade broker: Shoonya
+2026-05-21 08:48:30,530 - INFO - 🐗 Varaha: Connecting to Shoonya...
+2026-05-21 08:48:30,530 - INFO - 🐗 Varaha: Shoonya login response: {'Authorization': 'Bearer defd7db6d44f2a764ed421465c3a55cd62d94838626f08ec6a1c0acb947178de', 'Content-Type': 'application/json; charset=utf-8'}
+2026-05-21 08:48:30,594 - INFO - 🐗 Varaha: ✅ Shoonya session established
+2026-05-29 12:59:37,780 - INFO - 🐗 Varaha: Trade=$trade_name, Datafeed=$df_name
