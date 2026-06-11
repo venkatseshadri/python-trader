@@ -1,0 +1,82 @@
+{
+  "timestamp": "2026-04-30T22:37:42.087906",
+  "trade_analysis": {
+    "total_trades": 2,
+    "total_pnl": 4600,
+    "winners": 2,
+    "losers": 0,
+    "win_rate": 100.0,
+    "trades": [
+      {
+        "trade_id": "KURMA_20260430_001",
+        "instrument": "CRUDEOILM",
+        "entry_price": 9110,
+        "entry_signal": "support_bounce",
+        "entry_quality": 8.0,
+        "total_pnl": 2300,
+        "win_loss": "WIN",
+        "tranche_1_pnl": 500,
+        "tranche_2_pnl": 1000,
+        "tranche_3_pnl": 800
+      },
+      {
+        "trade_id": "KURMA_20260430_002",
+        "instrument": "CRUDEOILM",
+        "entry_price": 9180,
+        "entry_signal": "momentum_breakout",
+        "entry_quality": 7.0,
+        "total_pnl": 2300,
+        "win_loss": "WIN",
+        "tranche_1_pnl": 500,
+        "tranche_2_pnl": 1000,
+        "tranche_3_pnl": 800
+      }
+    ]
+  },
+  "market_analysis": {
+    "selected_instrument": "CRUDEOILM",
+    "trend_score": 1,
+    "liquidity_score": 4,
+    "bias_score": 8,
+    "final_score": 3.3,
+    "timestamp": "2026-04-30T22:37:42.087553"
+  },
+  "research": {
+    "instruments_scored": 4,
+    "best_signal": [
+      "support_bounce",
+      {
+        "wins": 1,
+        "losses": 0,
+        "total_pnl": 2300
+      }
+    ],
+    "correlation_insights": [
+      "Winning trades averaged 7.5/10 entry quality"
+    ],
+    "next_day_prediction": {
+      "predicted_instrument": "CRUDEOILM",
+      "confidence": 33.0,
+      "reasoning": [
+        "Today's selected instrument (CRUDEOILM) was strong",
+        "Momentum tends to persist 1-2 sessions",
+        "Monitor for external catalysts (news, economic data)"
+      ]
+    }
+  },
+  "recommendations": {
+    "parameter_tweaks": [
+      "\u2705 Win rate excellent - keep current parameters"
+    ],
+    "strategy_changes": [],
+    "next_session": {
+      "predicted_instrument": "CRUDEOILM",
+      "confidence": 33.0,
+      "reasoning": [
+        "Today's selected instrument (CRUDEOILM) was strong",
+        "Momentum tends to persist 1-2 sessions",
+        "Monitor for external catalysts (news, economic data)"
+      ]
+    }
+  }
+}

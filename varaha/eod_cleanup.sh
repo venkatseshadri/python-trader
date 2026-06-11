@@ -1,12 +1,14 @@
 #!/bin/bash
-# Varaha EOD cleanup — runs after market close (cron: 35 15 * * 1-5)
+# EOD cleanup — runs after market close (cron: 35 15 * * 1-5)
 #
 # Responsibilities (all idempotent — safe to re-run):
-#   1. Stop capture processes (handles latent bug: loop never exits at 15:30)
+#   1. Stop stale capture processes (v3 legacy)
 #   2. Apply pending source-file swap (data_capture_v3_duckdb.py.new → .py)
-#   3. Migrate DB schema (rename nifty_* columns to semantic names) — once
-#   4. CHECKPOINT both DuckDB files (DuckDB's vacuum equivalent)
-#   5. Print today's capture summary
+#   3. CHECKPOINT Penguin SQLite DBs (capture_nifty.sqlite + capture_mcx.sqlite)
+#   4. Print today's capture summary (Penguin canonical DBs)
+#
+# Retired v3.1 DuckDB steps (schema migration, varaha_data.duckdb summary)
+# removed — live data is in Penguin capture_*.sqlite + Redis.
 
 set -uo pipefail
 
@@ -60,81 +62,40 @@ else
     echo "[$(date)] No .new file pending swap — skipping"
 fi
 
-# ───────────── 3. DB schema migration ─────────────
-echo "[$(date)] Applying DB schema migration (idempotent)..."
-python3 - <<'PYEOF'
-import duckdb, os
-RENAMES = [
-    ('nifty_spot', 'spot'),
-    ('nifty_futures', 'futures'),
-    ('nifty_open', 'open_price'),
-    ('nifty_prev_close', 'prev_close'),
-]
-INDEXES = [
-    ('idx_md_date', 'CREATE INDEX idx_md_date ON market_data(date)'),
-    ('idx_md_ts',   'CREATE INDEX idx_md_ts ON market_data("timestamp")'),
-]
-for db_path in [
-    '/home/trading_ceo/python-trader/varaha/data/varaha_data.duckdb',
-    '/home/trading_ceo/python-trader/varaha/data/varaha_data_sensex.duckdb',
-]:
-    if not os.path.exists(db_path):
-        print(f"  {db_path}: missing, skip")
-        continue
-    db = duckdb.connect(db_path)
-    cols = {r[0] for r in db.execute('DESCRIBE market_data').fetchall()}
-    pending = [(o, n) for o, n in RENAMES if o in cols and n not in cols]
-    if not pending:
-        print(f"  {db_path}: already migrated")
-        db.close()
-        continue
-    # DuckDB requires dropping indexes before ALTER TABLE RENAME COLUMN
-    existing_idx = {r[0] for r in db.execute("SELECT index_name FROM duckdb_indexes() WHERE table_name='market_data'").fetchall()}
-    for idx_name, _ in INDEXES:
-        if idx_name in existing_idx:
-            db.execute(f'DROP INDEX {idx_name}')
-    for old, new in pending:
-        db.execute(f'ALTER TABLE market_data RENAME COLUMN {old} TO {new}')
-    for _, ddl in INDEXES:
-        db.execute(ddl)
-    db.commit()
-    db.close()
-    print(f"  {db_path}: renamed {[f'{o}->{n}' for o, n in pending]}")
-PYEOF
-
-# ───────────── 4. CHECKPOINT (DuckDB vacuum) ─────────────
-echo "[$(date)] CHECKPOINT both DBs..."
-for db in "$DATA_DIR/varaha_data.duckdb" "$DATA_DIR/varaha_data_sensex.duckdb"; do
+# ───────────── 3. CHECKPOINT Penguin SQLite DBs ─────────────
+echo "[$(date)] CHECKPOINT Penguin SQLite DBs..."
+PENGUIN_CAPTURE_DIR="/home/trading_ceo/python-trader/varaha/data"
+for db in "$PENGUIN_CAPTURE_DIR/capture_nifty.sqlite" "$PENGUIN_CAPTURE_DIR/capture_mcx.sqlite"; do
     if [ -f "$db" ]; then
-        python3 -c "import duckdb; c=duckdb.connect('$db'); c.execute('CHECKPOINT'); c.close()" \
+        python3 -c "import sqlite3; c=sqlite3.connect('$db'); c.execute('PRAGMA wal_checkpoint(TRUNCATE)'); c.close()" \
             && echo "  $db: ok" || echo "  $db: FAILED"
+    else
+        echo "  $db: not found, skip"
     fi
 done
 
-# ───────────── 5. Daily summary ─────────────
-echo "[$(date)] Today's capture summary:"
+# ───────────── 4. Daily summary (Penguin canonical DBs) ─────────────
+echo "[$(date)] Today's capture summary (Penguin):"
 python3 - <<'PYEOF'
-import duckdb, os
+import sqlite3, os
+
 for db_path, label in [
-    ('/home/trading_ceo/python-trader/varaha/data/varaha_data.duckdb', 'NIFTY'),
-    ('/home/trading_ceo/python-trader/varaha/data/varaha_data_sensex.duckdb', 'SENSEX'),
+    ('/home/trading_ceo/python-trader/varaha/data/capture_nifty.sqlite', 'NIFTY'),
+    ('/home/trading_ceo/python-trader/varaha/data/capture_mcx.sqlite', 'MCX'),
 ]:
     if not os.path.exists(db_path):
+        print(f"  {label}: DB not found — skip")
         continue
-    db = duckdb.connect(db_path, read_only=True)
-    cols = {r[0] for r in db.execute('DESCRIBE market_data').fetchall()}
-    spot_col = 'spot' if 'spot' in cols else 'nifty_spot'
-    fut_col = 'futures' if 'futures' in cols else 'nifty_futures'
-    md = db.execute(f"""
-        SELECT COUNT(*),
-               COUNT({spot_col}), COUNT({fut_col}),
-               COUNT(india_vix), COUNT(rsi), COUNT(adx),
-               MIN({spot_col}), MAX({spot_col})
-        FROM market_data WHERE date=CURRENT_DATE
-    """).fetchone()
-    os_ct = db.execute("SELECT COUNT(*) FROM option_snapshots WHERE date=CURRENT_DATE").fetchone()[0]
-    print(f"  {label}: rows={md[0]} | spot_nn={md[1]} fut_nn={md[2]} vix_nn={md[3]} rsi_nn={md[4]} adx_nn={md[5]} | spot range {md[6]}-{md[7]} | option_snaps={os_ct}")
-    db.close()
+    conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    try:
+        md = conn.execute(
+            "SELECT COUNT(*), MIN(close), MAX(close) FROM market_data WHERE date = DATE('now')"
+        ).fetchone()
+        print(f"  {label}: bars={md[0]} | close range {md[1]}-{md[2]}")
+    except Exception as e:
+        print(f"  {label}: query failed: {e}")
+    finally:
+        conn.close()
 PYEOF
 
 echo "[$(date)] === EOD cleanup done ==="

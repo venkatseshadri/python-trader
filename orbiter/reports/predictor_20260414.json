@@ -1,0 +1,113 @@
+{
+  "date": "Apr 14, 2026",
+  "timestamp": "2026-04-14T08:30:06.793291",
+  "sentiment": {
+    "sentiment": "BULLISH",
+    "score": 0.82,
+    "positive": 5,
+    "negative": 5,
+    "total": 10
+  },
+  "results": [
+    {
+      "symbol": "INFY",
+      "name": "Infosys",
+      "type": "ADR",
+      "exchange": "NASDAQ",
+      "prev_close": 13.29,
+      "current": 13.97,
+      "change": 0.68,
+      "change_pct": 5.12
+    },
+    {
+      "symbol": "HDB",
+      "name": "HDFC Bank",
+      "type": "ADR",
+      "exchange": "NYSE",
+      "prev_close": 26.73,
+      "current": 26.8,
+      "change": 0.07,
+      "change_pct": 0.26
+    },
+    {
+      "symbol": "IBN",
+      "name": "ICICI Bank",
+      "type": "ADR",
+      "exchange": "NYSE",
+      "prev_close": 27.73,
+      "current": 28.04,
+      "change": 0.31,
+      "change_pct": 1.12
+    },
+    {
+      "symbol": "WIT",
+      "name": "Wipro",
+      "type": "ADR",
+      "exchange": "NYSE",
+      "prev_close": 2.17,
+      "current": 2.24,
+      "change": 0.07,
+      "change_pct": 3.23
+    },
+    {
+      "symbol": "RDY",
+      "name": "Dr. Reddy's Labs",
+      "type": "ADR",
+      "exchange": "NYSE",
+      "prev_close": 13.31,
+      "current": 13.27,
+      "change": -0.04,
+      "change_pct": -0.3
+    },
+    {
+      "symbol": "MMYT",
+      "name": "MakeMyTrip",
+      "type": "ADR",
+      "exchange": "NASDAQ",
+      "prev_close": 40.85,
+      "current": 43.09,
+      "change": 2.24,
+      "change_pct": 5.48
+    },
+    {
+      "symbol": "RIGD",
+      "name": "Reliance Industries",
+      "type": "GDR",
+      "exchange": "LSE",
+      "prev_close": 58.1,
+      "current": 57.1,
+      "change": -1.0,
+      "change_pct": -1.72
+    },
+    {
+      "symbol": "SBID",
+      "name": "State Bank of India",
+      "type": "GDR",
+      "exchange": "LSE",
+      "prev_close": 115.4,
+      "current": 114.2,
+      "change": -1.2,
+      "change_pct": -1.04
+    },
+    {
+      "symbol": "MHID",
+      "name": "Mahindra & Mahindra",
+      "type": "GDR",
+      "exchange": "LSE",
+      "prev_close": 34.75,
+      "current": 34.15,
+      "change": -0.6,
+      "change_pct": -1.73
+    },
+    {
+      "symbol": "TTST",
+      "name": "Tata Steel",
+      "type": "GDR",
+      "exchange": "LSE",
+      "prev_close": 22.2,
+      "current": 21.7,
+      "change": -0.5,
+      "change_pct": -2.25
+    }
+  ]
+}

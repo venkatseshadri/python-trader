@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Route C - Market Report 6 Apr 2026</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { 
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; 
+    background: #0d0f14; 
+    min-height: 100vh;
+    color: #e2e8f0;
+}
+.container { max-width: 700px; margin: 0 auto; padding: 20px 16px; }
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, #1a1d2e 0%, #0d0f14 100%);
+    padding: 24px 20px;
+    border-radius: 12px 12px 0 0;
+}
+.date { font-size: 13px; color: #94a3b8; letter-spacing: 2px; margin-bottom: 4px; }
+.title { font-size: 22px; font-weight: 800; color: #f1f5f9; margin-bottom: 16px; }
+.title span { color: #facc15; }
+
+/* Tabs */
+.tabs { display: flex; gap: 4px; margin-bottom: 0; }
+.tab {
+    padding: 10px 24px;
+    border: none;
+    border-radius: 8px 8px 0 0;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 1;
+    background: transparent;
+    color: #64748b;
+    border-bottom: 2px solid transparent;
+    transition: all 0.15s;
+}
+.tab:hover { color: #94a3b8; }
+.tab.active {
+    background: #1e293b;
+    color: #facc15;
+    border-bottom-color: #facc15;
+}
+
+/* Content */
+.content { background: #1e293b; padding: 20px; border-radius: 0 0 12px 12px; }
+.section { margin-bottom: 20px; }
+.section-header {
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1;
+    margin-bottom: 12px;
+}
+
+/* Info Row */
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #334155;
+}
+.info-row:last-child { border-bottom: none; }
+.info-label { color: #94a3b8; font-size: 13px; }
+.info-value { font-weight: 600; font-size: 14px; }
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 8px;
+}
+.grid-item {
+    background: #0d0f14;
+    padding: 12px 8px;
+    border-radius: 8px;
+    text-align: center;
+}
+.grid-label { font-size: 11px; color: #64748b; margin-bottom: 4px; }
+.grid-value { font-size: 14px; font-weight: 700; }
+
+/* Sectors */
+.sector-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background: #0d0f14;
+    border-radius: 6px;
+    margin-bottom: 6px;
+}
+.sector-name { font-weight: 600; }
+.sector-change { font-weight: 700; }
+.sector-status { font-size: 12px; opacity: 0.8; }
+
+/* Verdict */
+.verdict-box {
+    text-align: center;
+    padding: 24px;
+    border-radius: 12px;
+    margin-top: 16px;
+}
+.verdict-label { font-size: 28px; font-weight: 800; margin-bottom: 8px; }
+.verdict-sub { font-size: 14px; opacity: 0.8; }
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+.footer {
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+    font-size: 11px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="date">ROUTE C INTELLIGENCE</div>
+        <div class="title">Market Report — <span>6 Apr 2026</span></div>
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('today')">TODAY</button>
+            <button class="tab" onclick="showTab('levels')">LEVELS</button>
+            <button class="tab" onclick="showTab('verdict')">VERDICT</button>
+        </div>
+    </div>
+    
+    <div class="content">
+        <!-- TODAY TAB -->
+        <div id="today" class="tab-content active">
+            <!-- Bullish Section -->
+            <div class="section">
+                <div class="section-header" style="background: #166534; color: #dcfce7;">
+                    ▲ BULLISH
+                </div>
+                <div class="info-row"><span class="info-label">Nifty up +1.12%</span><span class="info-value" style="color: #22c55e;">Strong recovery</span></div><div class="info-row"><span class="info-label">DII buying > FII selling</span><span class="info-value" style="color: #22c55e;">Support visible</span></div><div class="info-row"><span class="info-label">GIFT Nifty gap manageable</span><span class="info-value" style="color: #22c55e;">No extreme gap</span></div>
+            </div>
+            
+            <!-- Bearish Section -->
+            <div class="section">
+                <div class="section-header" style="background: #7f1d1d; color: #fecaca;">
+                    ▼ BEARISH
+                </div>
+                <div class="info-row"><span class="info-label">VIX elevated at 16.5</span><span class="info-value" style="color: #ef4444;">Moderate volatility</span></div><div class="info-row"><span class="info-label">FII selling continues</span><span class="info-value" style="color: #ef4444;">₹8,167 Cr net</span></div><div class="info-row"><span class="info-label">US markets mixed</span><span class="info-value" style="color: #ef4444;">No clear cue</span></div>
+            </div>
+            
+            <!-- Quick Stats -->
+            <div class="section">
+                <div class="section-header" style="background: #1e293b; color: #94a3b8;">
+                    📊 MARKET SNAPSHOT
+                </div>
+                <div class="grid-3">
+                    <div class="grid-item">
+                        <div class="grid-label">NIFTY</div>
+                        <div class="grid-value" style="color: #22c55e;">22,968.25</div>
+                    </div>
+                    <div class="grid-item">
+                        <div class="grid-label">CHANGE</div>
+                        <div class="grid-value" style="color: #22c55e;">+1.12%</div>
+                    </div>
+                    <div class="grid-item">
+                        <div class="grid-label">GIFT NIFTY</div>
+                        <div class="grid-value" style="color: #facc15;">22,903 (-65)</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sectors -->
+            <div class="section">
+                <div class="section-header" style="background: #1e293b; color: #94a3b8;">
+                    📈 SECTOR PERFORMANCE
+                </div>
+                <div class="sector-row"><span class="sector-name">IT</span><span class="sector-change" style="color: #22c55e">+1.85%</span></div><div class="sector-row"><span class="sector-name">PHARMA</span><span class="sector-change" style="color: #22c55e">+1.45%</span></div><div class="sector-row"><span class="sector-name">BANK</span><span class="sector-change" style="color: #22c55e">+1.12%</span></div><div class="sector-row"><span class="sector-name">AUTO</span><span class="sector-change" style="color: #22c55e">+0.85%</span></div><div class="sector-row"><span class="sector-name">FMCG</span><span class="sector-change" style="color: #fbbf24">+0.45%</span></div><div class="sector-row"><span class="sector-name">METAL</span><span class="sector-change" style="color: #ef4444">-0.65%</span></div><div class="sector-row"><span class="sector-name">ENERGY</span><span class="sector-change" style="color: #ef4444">-0.88%</span></div><div class="sector-row"><span class="sector-name">REALTY</span><span class="sector-change" style="color: #ef4444">-1.25%</span></div>
+            </div>
+        </div>
+        
+        <!-- LEVELS TAB -->
+        <div id="levels" class="tab-content">
+            <div class="section">
+                <div class="section-header" style="background: #1e293b; color: #94a3b8;">
+                    🎯 DAILY S/R LEVELS
+                </div>
+                <div class="grid-3">
+                    <div class="grid-item">
+                        <div class="grid-label">R3</div>
+                        <div class="grid-value" style="color: #ef4444;">23,313</div>
+                    </div>
+                    <div class="grid-item">
+                        <div class="grid-label">R2</div>
+                        <div class="grid-value" style="color: #f97316;">23,198</div>
+                    </div>
+                    <div class="grid-item">
+                        <div class="grid-label">R1</div>
+                        <div class="grid-value" style="color: #facc15;">23,083</div>
+                    </div>
+                </div>
+                <div style="text-align: center; padding: 16px 0;">
+                    <div class="grid-label">PIVOT</div>
+                    <div class="grid-value" style="font-size: 20px; color: #94a3b8;">22,853</div>
+                </div>
+                <div class="grid-3">
+                    <div class="grid-item">
+                        <div class="grid-label">S1</div>
+                        <div class="grid-value" style="color: #facc15;">22,739</div>
+                    </div>
+                    <div class="grid-item">
+                        <div class="grid-label">S2</div>
+                        <div class="grid-value" style="color: #f97316;">22,624</div>
+                    </div>
+                    <div class="grid-item">
+                        <div class="grid-label">S3</div>
+                        <div class="grid-value" style="color: #22c55e;">22,509</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-header" style="background: #1e293b; color: #94a3b8;">
+                    💰 FII/DII ACTIVITY
+                </div>
+                <div class="info-row">
+                    <span class="info-label">FII Net</span>
+                    <span class="info-value" style="color: #ef4444;">-8,167 Cr</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">DII Net</span>
+                    <span class="info-value" style="color: #22c55e;">+8,089 Cr</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- VERDICT TAB -->
+        <div id="verdict" class="tab-content">
+            <div class="verdict-box" style="background: linear-gradient(135deg, #1a1d2e 0%, #0d0f14 100%);">
+                <div class="verdict-label" style="color: #fbbf24;">NEUTRAL</div>
+                <div class="verdict-sub">Confidence: LOW | Score: 5/10</div>
+            </div>
+            
+            <div class="section" style="margin-top: 20px;">
+                <div class="section-header" style="background: #1e293b; color: #94a3b8;">
+                    🎬 RECOMMENDATION
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Strategy</span>
+                    <span class="info-value" style="color: #facc15;">Wait & Watch</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Action</span>
+                    <span class="info-value">Stay neutral, await clear setup</span>
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-header" style="background: #1e293b; color: #94a3b8;">
+                    📋 SETUP CONDITIONS
+                </div>
+                <div class="info-row">
+                    <span class="info-label">If Nifty holds 22,800</span>
+                    <span class="info-value" style="color: #22c55e;">Buy call options</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">If below 22,700</span>
+                    <span class="info-value" style="color: #ef4444;">Avoid longs</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">If break 23,100</span>
+                    <span class="info-value" style="color: #facc15;">Scalp momentum</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        Route C — Market Intelligence | Generated 06 Apr 2026, 22:07 IST
+    </div>
+</div>
+
+<script>
+function showTab(tabId) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    event.target.classList.add('active');
+}
+</script>
+</body>
+</html>

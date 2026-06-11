@@ -1,0 +1,1954 @@
+{
+  "date": "Apr 09, 2026",
+  "timestamp": "2026-04-09T10:10:28.971084",
+  "total_scanned": 213,
+  "total_results": 213,
+  "top3": [
+    {
+      "symbol": "SRF",
+      "direction": "BEARISH",
+      "distance_percent": 1.01,
+      "orb_high": 2451.0,
+      "orb_low": 2413.8,
+      "price_at_check": 2389.5,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "PIIND",
+      "direction": "BEARISH",
+      "distance_percent": 0.87,
+      "orb_high": 2884.6,
+      "orb_low": 2848.0,
+      "price_at_check": 2823.3,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "PGEL",
+      "direction": "BEARISH",
+      "distance_percent": 0.83,
+      "orb_high": 483.65,
+      "orb_low": 467.6,
+      "price_at_check": 463.7,
+      "status": "SUCCESS"
+    }
+  ],
+  "all_results": [
+    {
+      "symbol": "SRF",
+      "direction": "BEARISH",
+      "distance_percent": 1.01,
+      "orb_high": 2451.0,
+      "orb_low": 2413.8,
+      "price_at_check": 2389.5,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "PIIND",
+      "direction": "BEARISH",
+      "distance_percent": 0.87,
+      "orb_high": 2884.6,
+      "orb_low": 2848.0,
+      "price_at_check": 2823.3,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "PGEL",
+      "direction": "BEARISH",
+      "distance_percent": 0.83,
+      "orb_high": 483.65,
+      "orb_low": 467.6,
+      "price_at_check": 463.7,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "NAUKRI",
+      "direction": "BEARISH",
+      "distance_percent": 0.82,
+      "orb_high": 1027.9,
+      "orb_low": 996.35,
+      "price_at_check": 988.15,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "M&M",
+      "direction": "BEARISH",
+      "distance_percent": 0.7,
+      "orb_high": 3198.0,
+      "orb_low": 3157.0,
+      "price_at_check": 3135.0,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "SWIGGY",
+      "direction": "BEARISH",
+      "distance_percent": 0.68,
+      "orb_high": 281.25,
+      "orb_low": 272.05,
+      "price_at_check": 270.2,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "INOXWIND",
+      "direction": "BEARISH",
+      "distance_percent": 0.67,
+      "orb_high": 87.35,
+      "orb_low": 84.92,
+      "price_at_check": 84.35,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "AMBER",
+      "direction": "BEARISH",
+      "distance_percent": 0.66,
+      "orb_high": 6931.0,
+      "orb_low": 6806.0,
+      "price_at_check": 6761.0,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "NBCC",
+      "direction": "BEARISH",
+      "distance_percent": 0.63,
+      "orb_high": 89.4,
+      "orb_low": 87.42,
+      "price_at_check": 86.87,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "DIXON",
+      "direction": "BEARISH",
+      "distance_percent": 0.53,
+      "orb_high": 10693.0,
+      "orb_low": 10491.0,
+      "price_at_check": 10435.5,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "LODHA",
+      "direction": "BEARISH",
+      "distance_percent": 0.51,
+      "orb_high": 783.55,
+      "orb_low": 768.5,
+      "price_at_check": 764.6,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "RVNL",
+      "direction": "BEARISH",
+      "distance_percent": 0.51,
+      "orb_high": 277.06,
+      "orb_low": 270.51,
+      "price_at_check": 269.14,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "PRESTIGE",
+      "direction": "BEARISH",
+      "distance_percent": 0.5,
+      "orb_high": 1320.7,
+      "orb_low": 1303.0,
+      "price_at_check": 1296.5,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "KAYNES",
+      "direction": "BEARISH",
+      "distance_percent": 0.46,
+      "orb_high": 3975.0,
+      "orb_low": 3846.0,
+      "price_at_check": 3828.4,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "FORCEMOT",
+      "direction": "BEARISH",
+      "distance_percent": 0.45,
+      "orb_high": 22499.0,
+      "orb_low": 21865.0,
+      "price_at_check": 21766.0,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "UNOMINDA",
+      "direction": "BEARISH",
+      "distance_percent": 0.44,
+      "orb_high": 1091.7,
+      "orb_low": 1065.0,
+      "price_at_check": 1060.3,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "NAM-INDIA",
+      "direction": "BEARISH",
+      "distance_percent": 0.43,
+      "orb_high": 918.6,
+      "orb_low": 892.0,
+      "price_at_check": 888.2,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "CONCOR",
+      "direction": "BEARISH",
+      "distance_percent": 0.41,
+      "orb_high": 473.65,
+      "orb_low": 466.5,
+      "price_at_check": 464.6,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "TRENT",
+      "direction": "BEARISH",
+      "distance_percent": 0.41,
+      "orb_high": 3938.5,
+      "orb_low": 3870.2,
+      "price_at_check": 3854.3,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "FORTIS",
+      "direction": "BEARISH",
+      "distance_percent": 0.4,
+      "orb_high": 849.85,
+      "orb_low": 840.15,
+      "price_at_check": 836.8,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "PATANJALI",
+      "direction": "BEARISH",
+      "distance_percent": 0.38,
+      "orb_high": 469.8,
+      "orb_low": 460.15,
+      "price_at_check": 458.4,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "ETERNAL",
+      "direction": "BEARISH",
+      "distance_percent": 0.35,
+      "orb_high": 244.0,
+      "orb_low": 238.3,
+      "price_at_check": 237.46,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "BHARATFORG",
+      "direction": "BEARISH",
+      "distance_percent": 0.34,
+      "orb_high": 1780.0,
+      "orb_low": 1752.2,
+      "price_at_check": 1746.3,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "COFORGE",
+      "direction": "BEARISH",
+      "distance_percent": 0.34,
+      "orb_high": 1280.0,
+      "orb_low": 1246.9,
+      "price_at_check": 1242.7,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "INDIGO",
+      "direction": "BEARISH",
+      "distance_percent": 0.33,
+      "orb_high": 4596.3,
+      "orb_low": 4531.0,
+      "price_at_check": 4516.1,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "DLF",
+      "direction": "BEARISH",
+      "distance_percent": 0.32,
+      "orb_high": 572.1,
+      "orb_low": 562.55,
+      "price_at_check": 560.75,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "JUBLFOOD",
+      "direction": "BEARISH",
+      "distance_percent": 0.32,
+      "orb_high": 436.35,
+      "orb_low": 427.4,
+      "price_at_check": 426.05,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "PHOENIXLTD",
+      "direction": "BEARISH",
+      "distance_percent": 0.32,
+      "orb_high": 1711.6,
+      "orb_low": 1686.5,
+      "price_at_check": 1681.1,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "INDHOTEL",
+      "direction": "BEARISH",
+      "distance_percent": 0.3,
+      "orb_high": 634.45,
+      "orb_low": 622.25,
+      "price_at_check": 620.4,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "MARUTI",
+      "direction": "BEARISH",
+      "distance_percent": 0.3,
+      "orb_high": 13591.0,
+      "orb_low": 13405.0,
+      "price_at_check": 13365.0,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "SUZLON",
+      "direction": "BEARISH",
+      "distance_percent": 0.3,
+      "orb_high": 44.54,
+      "orb_low": 43.55,
+      "price_at_check": 43.42,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "JIOFIN",
+      "direction": "BEARISH",
+      "distance_percent": 0.29,
+      "orb_high": 245.27,
+      "orb_low": 242.41,
+      "price_at_check": 241.7,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "IRFC",
+      "direction": "BEARISH",
+      "distance_percent": 0.28,
+      "orb_high": 99.45,
+      "orb_low": 97.57,
+      "price_at_check": 97.3,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "TATAELXSI",
+      "direction": "BEARISH",
+      "distance_percent": 0.28,
+      "orb_high": 4441.0,
+      "orb_low": 4374.0,
+      "price_at_check": 4361.9,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "INDUSTOWER",
+      "direction": "BEARISH",
+      "distance_percent": 0.26,
+      "orb_high": 442.7,
+      "orb_low": 434.8,
+      "price_at_check": 433.65,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "CROMPTON",
+      "direction": "BEARISH",
+      "distance_percent": 0.25,
+      "orb_high": 246.36,
+      "orb_low": 241.77,
+      "price_at_check": 241.17,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "UNITDSPR",
+      "direction": "BEARISH",
+      "distance_percent": 0.25,
+      "orb_high": 1253.7,
+      "orb_low": 1237.2,
+      "price_at_check": 1234.1,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "HDFCBANK",
+      "direction": "BEARISH",
+      "distance_percent": 0.23,
+      "orb_high": 814.9,
+      "orb_low": 803.0,
+      "price_at_check": 801.15,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "JSWENERGY",
+      "direction": "BEARISH",
+      "distance_percent": 0.23,
+      "orb_high": 507.7,
+      "orb_low": 498.15,
+      "price_at_check": 497.0,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "SHREECEM",
+      "direction": "BEARISH",
+      "distance_percent": 0.23,
+      "orb_high": 24320.0,
+      "orb_low": 23915.0,
+      "price_at_check": 23860.0,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "IDEA",
+      "direction": "BEARISH",
+      "distance_percent": 0.22,
+      "orb_high": 9.21,
+      "orb_low": 9.08,
+      "price_at_check": 9.06,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "TITAN",
+      "direction": "BEARISH",
+      "distance_percent": 0.19,
+      "orb_high": 4497.4,
+      "orb_low": 4455.7,
+      "price_at_check": 4447.1,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "HINDUNILVR",
+      "direction": "BEARISH",
+      "distance_percent": 0.17,
+      "orb_high": 2162.9,
+      "orb_low": 2137.6,
+      "price_at_check": 2134.0,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "SBICARD",
+      "direction": "BEARISH",
+      "distance_percent": 0.17,
+      "orb_high": 673.0,
+      "orb_low": 665.25,
+      "price_at_check": 664.1,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "TATAPOWER",
+      "direction": "BEARISH",
+      "distance_percent": 0.17,
+      "orb_high": 398.85,
+      "orb_low": 393.25,
+      "price_at_check": 392.6,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "HUDCO",
+      "direction": "BEARISH",
+      "distance_percent": 0.16,
+      "orb_high": 183.6,
+      "orb_low": 180.53,
+      "price_at_check": 180.24,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "LUPIN",
+      "direction": "BEARISH",
+      "distance_percent": 0.16,
+      "orb_high": 2308.5,
+      "orb_low": 2285.1,
+      "price_at_check": 2281.5,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "EXIDEIND",
+      "direction": "BEARISH",
+      "distance_percent": 0.15,
+      "orb_high": 316.5,
+      "orb_low": 306.3,
+      "price_at_check": 305.85,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "MANKIND",
+      "direction": "BEARISH",
+      "distance_percent": 0.15,
+      "orb_high": 2054.9,
+      "orb_low": 2031.9,
+      "price_at_check": 2028.8,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "KFINTECH",
+      "direction": "BEARISH",
+      "distance_percent": 0.14,
+      "orb_high": 921.0,
+      "orb_low": 910.3,
+      "price_at_check": 909.0,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "VMM",
+      "direction": "BEARISH",
+      "distance_percent": 0.14,
+      "orb_high": 117.53,
+      "orb_low": 115.15,
+      "price_at_check": 114.99,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "APLAPOLLO",
+      "direction": "BEARISH",
+      "distance_percent": 0.13,
+      "orb_high": 2069.0,
+      "orb_low": 2032.8,
+      "price_at_check": 2030.1,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "PNBHOUSING",
+      "direction": "BEARISH",
+      "distance_percent": 0.13,
+      "orb_high": 870.0,
+      "orb_low": 857.25,
+      "price_at_check": 856.15,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "VBL",
+      "direction": "BEARISH",
+      "distance_percent": 0.13,
+      "orb_high": 423.05,
+      "orb_low": 415.85,
+      "price_at_check": 415.3,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "POLICYBZR",
+      "direction": "BEARISH",
+      "distance_percent": 0.12,
+      "orb_high": 1497.0,
+      "orb_low": 1476.0,
+      "price_at_check": 1474.2,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "RELIANCE",
+      "direction": "BEARISH",
+      "distance_percent": 0.12,
+      "orb_high": 1350.0,
+      "orb_low": 1338.3,
+      "price_at_check": 1336.7,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "SOLARINDS",
+      "direction": "BEARISH",
+      "distance_percent": 0.12,
+      "orb_high": 13755.0,
+      "orb_low": 13550.0,
+      "price_at_check": 13534.0,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "BHARTIARTL",
+      "direction": "BEARISH",
+      "distance_percent": 0.11,
+      "orb_high": 1868.5,
+      "orb_low": 1851.3,
+      "price_at_check": 1849.3,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "IEX",
+      "direction": "BEARISH",
+      "distance_percent": 0.11,
+      "orb_high": 129.63,
+      "orb_low": 127.2,
+      "price_at_check": 127.06,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "TATACONSUM",
+      "direction": "BEARISH",
+      "distance_percent": 0.11,
+      "orb_high": 1074.0,
+      "orb_low": 1062.3,
+      "price_at_check": 1061.1,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "BAJAJFINSV",
+      "direction": "BEARISH",
+      "distance_percent": 0.1,
+      "orb_high": 1786.9,
+      "orb_low": 1770.5,
+      "price_at_check": 1768.8,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "IREDA",
+      "direction": "BEARISH",
+      "distance_percent": 0.1,
+      "orb_high": 123.14,
+      "orb_low": 120.66,
+      "price_at_check": 120.54,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "VOLTAS",
+      "direction": "BEARISH",
+      "distance_percent": 0.1,
+      "orb_high": 1269.3,
+      "orb_low": 1245.3,
+      "price_at_check": 1244.0,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "PPLPHARMA",
+      "direction": "BEARISH",
+      "distance_percent": 0.09,
+      "orb_high": 145.74,
+      "orb_low": 142.55,
+      "price_at_check": 142.42,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "HDFCAMC",
+      "direction": "BEARISH",
+      "distance_percent": 0.06,
+      "orb_high": 2542.0,
+      "orb_low": 2498.0,
+      "price_at_check": 2496.5,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "KEI",
+      "direction": "BEARISH",
+      "distance_percent": 0.06,
+      "orb_high": 4529.6,
+      "orb_low": 4427.6,
+      "price_at_check": 4425.0,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "LTM",
+      "direction": "BEARISH",
+      "distance_percent": 0.06,
+      "orb_high": 4545.9,
+      "orb_low": 4434.0,
+      "price_at_check": 4431.2,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "SIEMENS",
+      "direction": "BEARISH",
+      "distance_percent": 0.06,
+      "orb_high": 3254.7,
+      "orb_low": 3195.4,
+      "price_at_check": 3193.5,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "ICICIBANK",
+      "direction": "BEARISH",
+      "distance_percent": 0.04,
+      "orb_high": 1306.2,
+      "orb_low": 1292.0,
+      "price_at_check": 1291.5,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "CDSL",
+      "direction": "BEARISH",
+      "distance_percent": 0.02,
+      "orb_high": 1285.0,
+      "orb_low": 1263.7,
+      "price_at_check": 1263.4,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "POWERINDIA",
+      "direction": "BEARISH",
+      "distance_percent": 0.02,
+      "orb_high": 26620.0,
+      "orb_low": 25950.0,
+      "price_at_check": 25945.0,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "HDFCLIFE",
+      "direction": "BEARISH",
+      "distance_percent": 0.01,
+      "orb_high": 599.25,
+      "orb_low": 589.1,
+      "price_at_check": 589.05,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "360ONE",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 1004.4,
+      "orb_low": 975.6,
+      "price_at_check": 991.3,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "ABB",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 6590.0,
+      "orb_low": 6495.5,
+      "price_at_check": 6499.0,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "ABCAPITAL",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 340.4,
+      "orb_low": 332.85,
+      "price_at_check": 338.15,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "ADANIENSOL",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 1080.0,
+      "orb_low": 1061.0,
+      "price_at_check": 1062.2,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "ADANIENT",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 2042.7,
+      "orb_low": 2013.9,
+      "price_at_check": 2015.9,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "ADANIGREEN",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 1035.95,
+      "orb_low": 1022.25,
+      "price_at_check": 1029.8,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "ADANIPORTS",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 1439.5,
+      "orb_low": 1418.0,
+      "price_at_check": 1433.7,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "ADANIPOWER",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 172.18,
+      "orb_low": 168.09,
+      "price_at_check": 168.15,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "ALKEM",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 5265.0,
+      "orb_low": 5188.5,
+      "price_at_check": 5219.5,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "AMBUJACEM",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 441.45,
+      "orb_low": 433.0,
+      "price_at_check": 433.45,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "ANGELONE",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 274.73,
+      "orb_low": 266.04,
+      "price_at_check": 271.14,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "APOLLOHOSP",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 7489.0,
+      "orb_low": 7372.0,
+      "price_at_check": 7449.5,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "ASHOKLEY",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 174.63,
+      "orb_low": 170.04,
+      "price_at_check": 170.33,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "ASIANPAINT",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 2288.1,
+      "orb_low": 2252.2,
+      "price_at_check": 2273.3,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "ASTRAL",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 1554.0,
+      "orb_low": 1520.0,
+      "price_at_check": 1530.6,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "AUBANK",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 973.8,
+      "orb_low": 963.05,
+      "price_at_check": 964.7,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "AUROPHARMA",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 1335.0,
+      "orb_low": 1323.3,
+      "price_at_check": 1324.1,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "AXISBANK",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 1326.7,
+      "orb_low": 1316.1,
+      "price_at_check": 1324.9,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "BAJAJ-AUTO",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 9624.5,
+      "orb_low": 9366.5,
+      "price_at_check": 9438.5,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "BAJAJHLDNG",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 10059.0,
+      "orb_low": 9887.5,
+      "price_at_check": 9895.0,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "BAJFINANCE",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 911.45,
+      "orb_low": 894.0,
+      "price_at_check": 903.65,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "BANDHANBNK",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 167.3,
+      "orb_low": 162.91,
+      "price_at_check": 166.23,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "BANKBARODA",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 276.8,
+      "orb_low": 272.59,
+      "price_at_check": 275.82,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "BANKINDIA",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 146.97,
+      "orb_low": 144.5,
+      "price_at_check": 145.79,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "BDL",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 1323.0,
+      "orb_low": 1277.8,
+      "price_at_check": 1283.7,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "BEL",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 441.0,
+      "orb_low": 427.6,
+      "price_at_check": 436.8,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "BHEL",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 275.45,
+      "orb_low": 263.93,
+      "price_at_check": 270.4,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "BIOCON",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 351.05,
+      "orb_low": 346.6,
+      "price_at_check": 346.8,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "BLUESTARCO",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 1639.0,
+      "orb_low": 1596.2,
+      "price_at_check": 1605.3,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "BOSCHLTD",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 36925.0,
+      "orb_low": 35850.0,
+      "price_at_check": 36590.0,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "BPCL",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 299.25,
+      "orb_low": 293.3,
+      "price_at_check": 294.2,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "BRITANNIA",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 5655.0,
+      "orb_low": 5592.0,
+      "price_at_check": 5598.5,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "BSE",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 3210.0,
+      "orb_low": 3144.9,
+      "price_at_check": 3165.0,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "CAMS",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 720.0,
+      "orb_low": 701.7,
+      "price_at_check": 707.15,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "CANBK",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 139.7,
+      "orb_low": 137.21,
+      "price_at_check": 138.4,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "CGPOWER",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 734.85,
+      "orb_low": 719.25,
+      "price_at_check": 719.25,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "CHOLAFIN",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 1541.5,
+      "orb_low": 1526.5,
+      "price_at_check": 1527.2,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "CIPLA",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 1226.1,
+      "orb_low": 1215.0,
+      "price_at_check": 1222.4,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "COALINDIA",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 454.75,
+      "orb_low": 448.25,
+      "price_at_check": 454.65,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "COCHINSHIP",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 1442.0,
+      "orb_low": 1374.3,
+      "price_at_check": 1392.8,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "COLPAL",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 1919.5,
+      "orb_low": 1882.0,
+      "price_at_check": 1892.6,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "CUMMINSIND",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 4889.2,
+      "orb_low": 4772.0,
+      "price_at_check": 4778.1,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "DABUR",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 429.7,
+      "orb_low": 423.3,
+      "price_at_check": 424.0,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "DALBHARAT",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 1935.0,
+      "orb_low": 1898.0,
+      "price_at_check": 1908.0,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "DELHIVERY",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 473.55,
+      "orb_low": 457.45,
+      "price_at_check": 466.75,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "DIVISLAB",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 5928.0,
+      "orb_low": 5862.5,
+      "price_at_check": 5869.0,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "DMART",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 4404.8,
+      "orb_low": 4332.1,
+      "price_at_check": 4370.1,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "DRREDDY",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 1208.9,
+      "orb_low": 1190.4,
+      "price_at_check": 1201.4,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "EICHERMOT",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 7176.0,
+      "orb_low": 7040.0,
+      "price_at_check": 7057.0,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "FEDERALBNK",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 284.55,
+      "orb_low": 282.5,
+      "price_at_check": 282.5,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "GAIL",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 154.16,
+      "orb_low": 151.31,
+      "price_at_check": 152.06,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "GLENMARK",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 2184.5,
+      "orb_low": 2142.0,
+      "price_at_check": 2158.3,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "GMRAIRPORT",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 95.7,
+      "orb_low": 94.0,
+      "price_at_check": 94.41,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "GODFRYPHLP",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 2087.7,
+      "orb_low": 2012.1,
+      "price_at_check": 2020.2,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "GODREJCP",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 1075.0,
+      "orb_low": 1059.0,
+      "price_at_check": 1067.05,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "GODREJPROP",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 1713.8,
+      "orb_low": 1677.0,
+      "price_at_check": 1677.5,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "GRASIM",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 2772.5,
+      "orb_low": 2726.8,
+      "price_at_check": 2740.7,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "HAL",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 4015.0,
+      "orb_low": 3892.5,
+      "price_at_check": 3989.0,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "HAVELLS",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 1263.3,
+      "orb_low": 1236.0,
+      "price_at_check": 1241.4,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "HCLTECH",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 1458.9,
+      "orb_low": 1436.8,
+      "price_at_check": 1439.4,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "HEROMOTOCO",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 5378.5,
+      "orb_low": 5208.0,
+      "price_at_check": 5265.0,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "HINDALCO",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 983.75,
+      "orb_low": 952.3,
+      "price_at_check": 980.95,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "HINDPETRO",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 361.65,
+      "orb_low": 354.8,
+      "price_at_check": 357.0,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "HINDZINC",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 563.45,
+      "orb_low": 549.0,
+      "price_at_check": 559.85,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "HYUNDAI",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 1823.2,
+      "orb_low": 1771.6,
+      "price_at_check": 1771.9,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "ICICIGI",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 1764.8,
+      "orb_low": 1734.1,
+      "price_at_check": 1747.4,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "ICICIPRULI",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 547.3,
+      "orb_low": 536.8,
+      "price_at_check": 546.0,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "IDFCFIRSTB",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 66.24,
+      "orb_low": 65.29,
+      "price_at_check": 65.45,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "INDIANB",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 962.45,
+      "orb_low": 949.6,
+      "price_at_check": 954.4,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "INDUSINDBK",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 833.25,
+      "orb_low": 823.5,
+      "price_at_check": 823.65,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "INFY",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 1329.9,
+      "orb_low": 1314.1,
+      "price_at_check": 1315.2,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "IOC",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 142.62,
+      "orb_low": 140.54,
+      "price_at_check": 141.04,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "ITC",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 304.4,
+      "orb_low": 301.6,
+      "price_at_check": 302.6,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "JINDALSTEL",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 1229.4,
+      "orb_low": 1206.8,
+      "price_at_check": 1208.0,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "JSWSTEEL",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 1217.9,
+      "orb_low": 1186.1,
+      "price_at_check": 1201.6,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "KALYANKJIL",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 448.3,
+      "orb_low": 436.3,
+      "price_at_check": 440.45,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "KOTAKBANK",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 378.65,
+      "orb_low": 376.3,
+      "price_at_check": 376.7,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "KPITTECH",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 722.4,
+      "orb_low": 707.05,
+      "price_at_check": 707.25,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "LAURUSLABS",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 1087.9,
+      "orb_low": 1075.85,
+      "price_at_check": 1080.85,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "LICHSGFIN",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 532.7,
+      "orb_low": 525.5,
+      "price_at_check": 526.0,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "LICI",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 797.7,
+      "orb_low": 788.05,
+      "price_at_check": 788.6,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "LT",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 3980.4,
+      "orb_low": 3924.0,
+      "price_at_check": 3930.3,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "LTF",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 275.9,
+      "orb_low": 271.36,
+      "price_at_check": 273.08,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "MANAPPURAM",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 269.45,
+      "orb_low": 264.2,
+      "price_at_check": 264.3,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "MARICO",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 752.4,
+      "orb_low": 743.55,
+      "price_at_check": 746.15,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "MAXHEALTH",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 958.0,
+      "orb_low": 942.8,
+      "price_at_check": 948.0,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "MAZDOCK",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 2464.6,
+      "orb_low": 2379.9,
+      "price_at_check": 2400.9,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "MCX",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 2648.3,
+      "orb_low": 2579.6,
+      "price_at_check": 2630.4,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "MFSL",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 1590.6,
+      "orb_low": 1566.6,
+      "price_at_check": 1576.2,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "MOTHERSON",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 118.24,
+      "orb_low": 115.57,
+      "price_at_check": 115.78,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "MOTILALOFS",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 768.8,
+      "orb_low": 751.05,
+      "price_at_check": 753.6,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "MPHASIS",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 2360.0,
+      "orb_low": 2319.0,
+      "price_at_check": 2325.0,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "MUTHOOTFIN",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 3507.1,
+      "orb_low": 3445.4,
+      "price_at_check": 3452.4,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "NATIONALUM",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 409.95,
+      "orb_low": 399.3,
+      "price_at_check": 407.35,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "NESTLEIND",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 1225.2,
+      "orb_low": 1207.8,
+      "price_at_check": 1215.4,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "NHPC",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 78.53,
+      "orb_low": 76.85,
+      "price_at_check": 77.0,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "NMDC",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 84.96,
+      "orb_low": 82.66,
+      "price_at_check": 83.41,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "NTPC",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 381.25,
+      "orb_low": 377.6,
+      "price_at_check": 379.7,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "NUVAMA",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 1296.5,
+      "orb_low": 1280.0,
+      "price_at_check": 1280.4,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "NYKAA",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 257.5,
+      "orb_low": 252.35,
+      "price_at_check": 254.35,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "OBEROIRLTY",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 1647.0,
+      "orb_low": 1620.0,
+      "price_at_check": 1621.1,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "OFSS",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 7171.0,
+      "orb_low": 7089.0,
+      "price_at_check": 7097.5,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "OIL",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 462.85,
+      "orb_low": 456.55,
+      "price_at_check": 458.8,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "ONGC",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 288.65,
+      "orb_low": 284.95,
+      "price_at_check": 288.5,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "PAGEIND",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 35925.0,
+      "orb_low": 35110.0,
+      "price_at_check": 35430.0,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "PAYTM",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 1121.8,
+      "orb_low": 1100.4,
+      "price_at_check": 1107.65,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "PERSISTENT",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 5348.7,
+      "orb_low": 5271.1,
+      "price_at_check": 5307.0,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "PETRONET",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 267.18,
+      "orb_low": 262.67,
+      "price_at_check": 264.82,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "PFC",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 422.25,
+      "orb_low": 413.7,
+      "price_at_check": 417.6,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "PIDILITIND",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 1358.0,
+      "orb_low": 1335.1,
+      "price_at_check": 1341.4,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "PNB",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 111.12,
+      "orb_low": 109.09,
+      "price_at_check": 110.0,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "POLYCAB",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 7657.5,
+      "orb_low": 7521.0,
+      "price_at_check": 7546.5,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "POWERGRID",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 299.0,
+      "orb_low": 294.65,
+      "price_at_check": 298.0,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "PREMIERENE",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 977.4,
+      "orb_low": 952.75,
+      "price_at_check": 960.45,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "RBLBANK",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 321.9,
+      "orb_low": 315.5,
+      "price_at_check": 316.0,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "RECLTD",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 344.75,
+      "orb_low": 338.9,
+      "price_at_check": 341.45,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "SAIL",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 168.56,
+      "orb_low": 163.9,
+      "price_at_check": 165.41,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "SAMMAANCAP",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 152.67,
+      "orb_low": 149.66,
+      "price_at_check": 149.74,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "SBILIFE",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 1930.0,
+      "orb_low": 1902.2,
+      "price_at_check": 1908.1,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "SBIN",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 1064.2,
+      "orb_low": 1051.7,
+      "price_at_check": 1053.7,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "SHRIRAMFIN",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 1010.1,
+      "orb_low": 995.95,
+      "price_at_check": 1005.4,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "SONACOMS",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 533.35,
+      "orb_low": 525.35,
+      "price_at_check": 527.4,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "SUNPHARMA",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 1730.7,
+      "orb_low": 1710.3,
+      "price_at_check": 1721.2,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "SUPREMEIND",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 3797.3,
+      "orb_low": 3707.9,
+      "price_at_check": 3753.0,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "TATASTEEL",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 208.18,
+      "orb_low": 204.07,
+      "price_at_check": 205.33,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "TATATECH",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 565.7,
+      "orb_low": 554.35,
+      "price_at_check": 555.15,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "TCS",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 2577.9,
+      "orb_low": 2531.1,
+      "price_at_check": 2564.2,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "TECHM",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 1454.9,
+      "orb_low": 1434.4,
+      "price_at_check": 1435.4,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "TIINDIA",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 2769.7,
+      "orb_low": 2702.0,
+      "price_at_check": 2706.9,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "TMPV",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 338.85,
+      "orb_low": 330.5,
+      "price_at_check": 333.7,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "TORNTPHARM",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 4072.4,
+      "orb_low": 4029.9,
+      "price_at_check": 4047.4,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "TORNTPOWER",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 1453.7,
+      "orb_low": 1435.0,
+      "price_at_check": 1438.5,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "TVSMOTOR",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 3768.5,
+      "orb_low": 3670.0,
+      "price_at_check": 3686.7,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "ULTRACEMCO",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 11552.0,
+      "orb_low": 11420.0,
+      "price_at_check": 11420.0,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "UNIONBANK",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 187.37,
+      "orb_low": 183.77,
+      "price_at_check": 185.08,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "UPL",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 647.6,
+      "orb_low": 640.15,
+      "price_at_check": 640.25,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "VEDL",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 737.0,
+      "orb_low": 722.35,
+      "price_at_check": 733.55,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "WAAREEENER",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 3191.6,
+      "orb_low": 3115.0,
+      "price_at_check": 3150.0,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "WIPRO",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 203.75,
+      "orb_low": 201.75,
+      "price_at_check": 202.24,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "YESBANK",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 19.2,
+      "orb_low": 18.9,
+      "price_at_check": 18.97,
+      "status": "SUCCESS"
+    },
+    {
+      "symbol": "ZYDUSLIFE",
+      "direction": "NONE",
+      "distance_percent": 0,
+      "orb_high": 899.9,
+      "orb_low": 888.55,
+      "price_at_check": 894.45,
+      "status": "SUCCESS"
+    }
+  ]
+}

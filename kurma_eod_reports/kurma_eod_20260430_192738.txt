@@ -1,0 +1,34 @@
+======================================================================
+🐢 KURMA EOD ANALYSIS REPORT
+Date: 2026-04-30 19:27:38
+======================================================================
+
+TRADE SUMMARY
+----------------------------------------------------------------------
+Total Trades: 2
+Wins: 2
+Losses: 0
+Win Rate: 100.0%
+Total P&L: ₹11500
+
+MARKET ANALYSIS
+----------------------------------------------------------------------
+Selected Instrument: NATGASM
+Trend Score: 10/10
+Liquidity Score: 4/10
+Final Score: 7.2/10
+
+RECOMMENDATIONS
+----------------------------------------------------------------------
+• ✅ Win rate excellent - keep current parameters
+
+NEXT SESSION PREDICTION
+----------------------------------------------------------------------
+Predicted Best Instrument: NATGASM
+Confidence: 72%
+• Today's selected instrument (NATGASM) was strong
+• Momentum tends to persist 1-2 sessions
+• Monitor for external catalysts (news, economic data)
+
+======================================================================
+Report saved: /home/trading_ceo/python-trader/kurma_eod_reports/kurma_eod_20260430_192738.txt

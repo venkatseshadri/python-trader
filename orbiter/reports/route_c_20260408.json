@@ -1,0 +1,252 @@
+{
+  "us_markets": {
+    "S&P500": {
+      "close": 6616.85,
+      "change": 0.08
+    }
+  },
+  "us_futures": {
+    "S&P500": {
+      "close": 5280
+    },
+    "Dow": {
+      "close": 39200
+    },
+    "Nasdaq": {
+      "close": 18850
+    }
+  },
+  "dxy": {
+    "DXY": {
+      "close": 99.65,
+      "change": 0.12
+    }
+  },
+  "us_10y": {
+    "US_10Y": {
+      "close": 4.34,
+      "change": 0.18
+    }
+  },
+  "asia": {
+    "Nikkei 225": {
+      "close": 36280,
+      "change": -0.45
+    },
+    "Hang Seng": {
+      "close": 16720,
+      "change": 0.82
+    },
+    "Shanghai": {
+      "close": 3120,
+      "change": 0.12
+    },
+    "Kospi": {
+      "close": 2750,
+      "change": -0.22
+    }
+  },
+  "europe": {
+    "DAX": {
+      "close": 18950,
+      "change": 0.35
+    },
+    "FTSE100": {
+      "close": 7950,
+      "change": -0.15
+    },
+    "CAC40": {
+      "close": 8220,
+      "change": 0.28
+    }
+  },
+  "nifty": {
+    "Nifty50": {
+      "close": 22950,
+      "change": 0.85
+    }
+  },
+  "gift_nifty": {
+    "GIFTNifty": {
+      "level": 22885,
+      "gap": -65
+    }
+  },
+  "india_vix": {
+    "IndiaVIX": {
+      "close": 16.5
+    }
+  },
+  "fii_dii": {
+    "FII": {
+      "net": -8167,
+      "trend": "Selling"
+    },
+    "DII": {
+      "net": 8089,
+      "trend": "Buying"
+    },
+    "Date": "2026-04-08"
+  },
+  "usd_inr": {
+    "USDINR": {
+      "close": 92.839
+    }
+  },
+  "commodities": {
+    "Gold_MCX": {
+      "close": 148785,
+      "change": -0.06,
+      "unit": "\u20b9/10g"
+    },
+    "Silver_MCX": {
+      "close": 87500,
+      "change": -0.15,
+      "unit": "\u20b9/kg"
+    },
+    "Brent_Crude": {
+      "close": 78.5,
+      "change": 0.82,
+      "unit": "$/bbl"
+    },
+    "Natural_Gas": {
+      "close": 320,
+      "change": -1.2,
+      "unit": "$/mmBtu"
+    }
+  },
+  "sectors": {
+    "Nifty IT": {
+      "change": 1.85
+    },
+    "Nifty Pharma": {
+      "change": 1.45
+    },
+    "Nifty Bank": {
+      "change": 1.12
+    },
+    "Nifty Auto": {
+      "change": 0.85
+    },
+    "Nifty FMCG": {
+      "change": 0.45
+    },
+    "Nifty Metal": {
+      "change": -0.65
+    },
+    "Nifty Energy": {
+      "change": -0.88
+    },
+    "Nifty Realty": {
+      "change": -1.25
+    }
+  },
+  "top_movers": {
+    "gainers": [
+      {
+        "symbol": "TRENT",
+        "change": 7.25
+      },
+      {
+        "symbol": "ZYDUSLIFE",
+        "change": 5.2
+      },
+      {
+        "symbol": "TITAN",
+        "change": 3.0
+      },
+      {
+        "symbol": "ADANIENSOL",
+        "change": 2.85
+      },
+      {
+        "symbol": "HCLTECH",
+        "change": 2.45
+      }
+    ],
+    "losers": [
+      {
+        "symbol": "ADANIPORTS",
+        "change": -3.2
+      },
+      {
+        "symbol": "TATASTEEL",
+        "change": -2.45
+      },
+      {
+        "symbol": "HINDALCO",
+        "change": -1.85
+      },
+      {
+        "symbol": "JSWSTEEL",
+        "change": -1.62
+      },
+      {
+        "symbol": "COALINDIA",
+        "change": -1.3
+      }
+    ]
+  },
+  "ipos": {
+    "upcoming": [
+      {
+        "name": "Niva Bupa Health",
+        "size": "\u20b92,200 Cr",
+        "date": "Apr 2026"
+      },
+      {
+        "name": "Kalgem",
+        "size": "\u20b91,500 Cr",
+        "date": "Apr 2026"
+      }
+    ],
+    "recent": [
+      {
+        "name": "Airtel Idea",
+        "size": "\u20b918,000 Cr",
+        "status": "Listed"
+      }
+    ]
+  },
+  "corporate": {
+    "dividends": [
+      {
+        "symbol": "TCS",
+        "amount": 1.5,
+        "ex_date": "Apr 10"
+      },
+      {
+        "symbol": "HDFCBANK",
+        "amount": 2.0,
+        "ex_date": "Apr 12"
+      }
+    ],
+    "bonuses": [],
+    "splits": []
+  },
+  "earnings": {
+    "this_week": [
+      "HDFCBANK",
+      "INFY",
+      "RIL",
+      "TCS"
+    ],
+    "next_week": [
+      "ICICIBANK",
+      "SBIN",
+      "KOTAKBANK",
+      "AXISBANK"
+    ]
+  },
+  "levels": {
+    "pivot": 22835.0,
+    "r1": 23065.0,
+    "r2": 23180.0,
+    "s1": 22720.0,
+    "s2": 22606.0
+  },
+  "verdict": [
+    "NEUTRAL",
+    "MEDIUM"
+  ]
+}

@@ -1,0 +1,55 @@
+🌅 *Morning Research Report - Indian Markets*
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🌐 *MACRO & GLOBAL*
+  🇺🇸 US Markets: S&P slightly up, tech under pressure
+  🏭 Crude: Brent $85/bbl (+2%), OMC margins compressed
+  💵 USD/INR: USD/INR at 83.2, RBI intervention likely
+  📉 US Yields: 10Y at 4.3%, FII flows under pressure
+
+💰 *FII/DII Flows*
+  FII (5d): +₹8,500 Cr
+  DII (5d): +₹3,200 Cr
+  Trend: FII and DII supporting markets
+
+📊 *OPTIONS DATA*
+  PCR: 0.95 → PCR below 1, market slightly bullish
+  Max Pain: 22500
+  Nifty Range: 22300-22600
+  Support: 22300 | Resistance: 22600
+
+🎯 *SECTOR ROTATION*
+  Leading: IT, Pharma
+  Lagging: Realty, PSU Banks
+  View: Defensive rotation - investors moving to IT/Pharma
+
+📈 *MARKET BREADTH*
+  A/D: 185/155 = 1.19
+  Interpretation: Market breadth positive - broad based rally
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎯 *OVERALL MARKET:* 📈 *BULLISH*
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 *STOCK BIAS:* 📈 *BULLISH*
+📋 79 positive vs 17 negative
+
+📈 *Top Score Boosts:*
+  📈 TIINDIA: +0.41 (POSITIVE) - Strong earnings
+  📈 INOXWIND: +0.34 (POSITIVE) - Weak earnings
+  📈 ADANIENSOL: +0.30 (POSITIVE) - Strong earnings
+  📈 ADANIPORTS: +0.26 (POSITIVE) - Strong sales
+  📈 SAIL: +0.26 (POSITIVE) - Strong sales; Strong earnings
+
+📉 *Top Score Cuts:*
+  📉 DABUR: -0.04 (NEUTRAL) - Weak earnings
+  📉 GODREJPROP: -0.04 (NEUTRAL) - Strong earnings
+  📉 INDIGO: -0.07 (MILD_NEGATIVE) - Weak sales
+  📉 ANGELONE: -0.11 (MILD_NEGATIVE) - Mixed news
+  📉 BAJAJ-AUTO: -0.11 (MILD_NEGATIVE) - Weak earnings
+
+⚖️ *Recommended Weights:*
+• ADX: 0.5 | EMA: 0.3 | ST: 0.2
+
+📊 *Stocks Analyzed:* 213
+⏰ *Status:* PENDING APPROVAL

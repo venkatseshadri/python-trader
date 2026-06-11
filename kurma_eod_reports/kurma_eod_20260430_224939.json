@@ -1,0 +1,48 @@
+{
+  "timestamp": "2026-04-30T22:49:39.861443",
+  "trade_analysis": {
+    "total_trades": 0,
+    "total_pnl": 0,
+    "winners": 0,
+    "losers": 0,
+    "win_rate": 0,
+    "trades": []
+  },
+  "market_analysis": {
+    "selected_instrument": "CRUDEOILM",
+    "trend_score": 1,
+    "liquidity_score": 4,
+    "bias_score": 8,
+    "final_score": 3.3,
+    "timestamp": "2026-04-30T22:49:39.861078"
+  },
+  "research": {
+    "instruments_scored": 4,
+    "best_signal": null,
+    "correlation_insights": [],
+    "next_day_prediction": {
+      "predicted_instrument": "CRUDEOILM",
+      "confidence": 33.0,
+      "reasoning": [
+        "Today's selected instrument (CRUDEOILM) was strong",
+        "Momentum tends to persist 1-2 sessions",
+        "Monitor for external catalysts (news, economic data)"
+      ]
+    }
+  },
+  "recommendations": {
+    "parameter_tweaks": [
+      "\u26a0\ufe0f Win rate low - consider tightening TSL or reducing position size"
+    ],
+    "strategy_changes": [],
+    "next_session": {
+      "predicted_instrument": "CRUDEOILM",
+      "confidence": 33.0,
+      "reasoning": [
+        "Today's selected instrument (CRUDEOILM) was strong",
+        "Momentum tends to persist 1-2 sessions",
+        "Monitor for external catalysts (news, economic data)"
+      ]
+    }
+  }
+}

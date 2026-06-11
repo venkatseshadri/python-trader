@@ -1,0 +1,82 @@
+{
+  "timestamp": "2026-04-30T19:27:39.376792",
+  "trade_analysis": {
+    "total_trades": 2,
+    "total_pnl": 11500,
+    "winners": 2,
+    "losers": 0,
+    "win_rate": 100.0,
+    "trades": [
+      {
+        "trade_id": "KURMA_20260430_001",
+        "instrument": "NATGASM",
+        "entry_price": 9110,
+        "entry_signal": "support_bounce",
+        "entry_quality": 8.0,
+        "total_pnl": 5750,
+        "win_loss": "WIN",
+        "tranche_1_pnl": 1250,
+        "tranche_2_pnl": 2500,
+        "tranche_3_pnl": 2000
+      },
+      {
+        "trade_id": "KURMA_20260430_002",
+        "instrument": "NATGASM",
+        "entry_price": 9180,
+        "entry_signal": "momentum_breakout",
+        "entry_quality": 7.0,
+        "total_pnl": 5750,
+        "win_loss": "WIN",
+        "tranche_1_pnl": 1250,
+        "tranche_2_pnl": 2500,
+        "tranche_3_pnl": 2000
+      }
+    ]
+  },
+  "market_analysis": {
+    "selected_instrument": "NATGASM",
+    "trend_score": 10,
+    "liquidity_score": 4,
+    "bias_score": 5,
+    "final_score": 7.2,
+    "timestamp": "2026-04-30T19:27:39.376555"
+  },
+  "research": {
+    "instruments_scored": 4,
+    "best_signal": [
+      "support_bounce",
+      {
+        "wins": 1,
+        "losses": 0,
+        "total_pnl": 5750
+      }
+    ],
+    "correlation_insights": [
+      "Winning trades averaged 7.5/10 entry quality"
+    ],
+    "next_day_prediction": {
+      "predicted_instrument": "NATGASM",
+      "confidence": 72.0,
+      "reasoning": [
+        "Today's selected instrument (NATGASM) was strong",
+        "Momentum tends to persist 1-2 sessions",
+        "Monitor for external catalysts (news, economic data)"
+      ]
+    }
+  },
+  "recommendations": {
+    "parameter_tweaks": [
+      "\u2705 Win rate excellent - keep current parameters"
+    ],
+    "strategy_changes": [],
+    "next_session": {
+      "predicted_instrument": "NATGASM",
+      "confidence": 72.0,
+      "reasoning": [
+        "Today's selected instrument (NATGASM) was strong",
+        "Momentum tends to persist 1-2 sessions",
+        "Monitor for external catalysts (news, economic data)"
+      ]
+    }
+  }
+}

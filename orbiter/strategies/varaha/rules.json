@@ -1,0 +1,60 @@
+{
+  "mission": "₹1,200/day (₹1,000 net + ₹200 slippage/brokerage) via defensive short straddle with capital protection",
+  
+  "entry": {
+    "time": "09:20:00",
+    "condition": "Wait for initial volatility to settle after market open",
+    "action": "Sell ATM Call + ATM Put straddle",
+    "notes": "Fetch Nifty spot, sell ATM strike"
+  },
+
+  "position_sizing": {
+    "capital": 400000,
+    "lots": 4,
+    "buffer": 200000,
+    "max_lots": 5
+  },
+
+  "target": {
+    "daily": 1200,
+    "net": 1000,
+    "slippage_buffer": 200
+  },
+
+  "stop_loss": {
+    "global": -2500,
+    "per_leg": 0.30,
+    "description": "MTM loss threshold - exit all positions"
+  },
+
+  "adjustment": {
+    "max_per_day": 1,
+    "trigger": "One leg premium < 15% of other leg",
+    "action": {
+      "close_winning_leg": true,
+      "move_sl_to_break_even": true,
+      "sell_new_strike": "50% of current PE premium"
+    },
+    "notes": "Matching 50% reduces directional risk vs 100%"
+  },
+
+  "monitoring": {
+    "interval_seconds": 1,
+    "check_target": true,
+    "check_max_loss": true,
+    "check_trailing": true
+  },
+
+  "risk_mitigation": {
+    "max_adjustments_per_day": 1,
+    "use_limit_orders": true,
+    "deep_otm_buy_optional": {
+      "strike": "Deep OTM ₹2 option",
+      "purpose": "Protect against 5% gap moves"
+    }
+  },
+
+  "days_to_trade": ["Monday", "Tuesday", "Wednesday", "Thursday"],
+  "days_to_avoid": ["Friday"],
+  "notes": "Friday has low decay - avoid"
+}

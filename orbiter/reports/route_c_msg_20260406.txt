@@ -1,0 +1,41 @@
+📊 *Route C - Daily Market Report*
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📅 *April 06, 2026*
+
+📊 *INDIA*
+• Nifty 50: *22,968.25* (+1.12%)
+• GIFT Nifty: 22,903.25 (gap -65)
+• India VIX: 16.5
+• USD/INR: ₹93.04
+
+📐 *Levels* (Nifty 22,968.25)
+• Pivot: 22853.0 | R1: 23083.0 | R2: 23198.0
+• S1: 22739.0 | S2: 22624.0
+
+🌐 *GLOBAL*
+• US S&P: 6,600.49 (+0.27%)
+• DXY: 99.65 (+0.12%)
+• US 10Y: 4.32% (-0.05%)
+
+💰 *FII/DII* (Today)
+• FII: ₹-8,167 Cr (Selling)
+• DII: +₹8,089 Cr (Buying)
+
+🛢️ *COMMODITIES*
+• Gold: ₹148,785 (-0.06%)
+• Brent: $78.5 (+0.82%)
+
+📈 *SECTOR*
+• IT: ▲ +1.85%
+• Pharma: ▲ +1.45%
+• Bank: ▲ +1.12%
+• Auto: ▲ +0.85%
+• FMCG: ▲ +0.45%
+
+🏆 *TOP MOVERS*
+Gainers: TRENT(+7.25%), ZYDUSLIFE(+5.2%), TITAN(+3.0%)
+Losers: ADANIPORTS(-3.2%), TATASTEEL(-2.45%), HINDALCO(-1.85%)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎯 *VERDICT:* ➡️ *NEUTRAL* | Conf: MEDIUM
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

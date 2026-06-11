@@ -1,0 +1,34 @@
+{
+  "filters": {
+    "entry_window": {
+      "enabled": true,
+      "start": "09:15:00",
+      "end": "09:25:00",
+      "optimal_entry": "09:20:00",
+      "description": "Wait for initial volatility to settle"
+    },
+    "market_hours": {
+      "enabled": true,
+      "start": "09:15:00",
+      "end": "15:30:00",
+      "description": "NFO trading hours"
+    },
+    "day_filter": {
+      "enabled": true,
+      "allowed": ["Monday", "Tuesday", "Wednesday", "Thursday"],
+      "avoid": ["Friday"],
+      "reason": "Friday has low theta decay"
+    },
+    "volatility_filter": {
+      "enabled": false,
+      "description": "Optional: Skip if IV is extremely low"
+    }
+  },
+  "overrides": {
+    "adx_weight": 0.0,
+    "ema_weight": 0.0,
+    "supertrend_weight": 0.0,
+    "smc_weight": 0.0,
+    "notes": "Varaha is pure theta decay - no trend filters needed"
+  }
+}

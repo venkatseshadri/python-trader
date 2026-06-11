@@ -1,0 +1,23 @@
+{
+  "name": "Varaha - Low Volatility Hunter",
+  "code": "VAR",
+  "description": "Defensive Straddle Strategy - Sell ATM straddle at 9:20 AM, target theta decay with strict risk management",
+  "exchange_id": "nfo",
+  "files": {
+    "rules_file": "orbiter/strategies/varaha/rules.json",
+    "instruments_file": "orbiter/strategies/varaha/instruments.json",
+    "filters_file": "orbiter/strategies/varaha/filters.json"
+  },
+  "strategy_parameters": {
+    "entry_time": "09:20:00",
+    "target_mtm": 550,
+    "max_loss": 2500,
+    "initial_sl_pct": 0.30,
+    "roll_trigger_pct": 0.15,
+    "roll_match_pct": 0.50,
+    "max_adjustments": 1,
+    "lots": 1,
+    "margin_allocation": 400000,
+    "buffer": 200000
+  }
+}

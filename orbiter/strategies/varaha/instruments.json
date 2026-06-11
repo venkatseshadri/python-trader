@@ -1,0 +1,34 @@
+{
+  "instruments": [
+    {
+      "token": "26010",
+      "symbol": "NIFTY",
+      "exchange": "NSE",
+      "type": "spot",
+      "description": "Nifty 50 Spot"
+    },
+    {
+      "token": "51110",
+      "symbol": "NIFTY",
+      "exchange": "NFO",
+      "type": "options",
+      "description": "Nifty Weekly Options (Current Expiry)",
+      "option_type": "CE",
+      "Expiry": "current_weekly"
+    },
+    {
+      "token": "51110",
+      "symbol": "NIFTY",
+      "exchange": "NFO",
+      "type": "options",
+      "description": "Nifty Weekly Options (Current Expiry)",
+      "option_type": "PE",
+      "Expiry": "current_weekly"
+    }
+  ],
+  "strike_selection": {
+    "method": "ATM",
+    "description": "At-The-Money strike based on spot price"
+  },
+  "lot_size": 75
+}

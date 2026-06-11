@@ -1,0 +1,53 @@
+🌅 *Morning Research Report - Indian Markets*
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🌐 *MACRO & GLOBAL*
+  🇺🇸 US Markets: S&P slightly up, tech under pressure
+  🏭 Crude: Brent $85/bbl (+2%), OMC margins compressed
+  💵 USD/INR: USD/INR at 83.2, RBI intervention likely
+  📉 US Yields: 10Y at 4.3%, FII flows under pressure
+
+💰 *FII/DII Flows*
+  FII (5d): +₹8,500 Cr
+  DII (5d): +₹3,200 Cr
+  Trend: FII and DII supporting markets
+
+📊 *OPTIONS DATA*
+  PCR: 0.95 → PCR below 1, market slightly bullish
+  Max Pain: 22500
+  Nifty Range: 22300-22600
+  Support: 22300 | Resistance: 22600
+
+🎯 *SECTOR ROTATION*
+  Leading: IT, Pharma
+  Lagging: Realty, PSU Banks
+  View: Defensive rotation - investors moving to IT/Pharma
+
+📈 *MARKET BREADTH*
+  A/D: 185/155 = 1.19
+  Interpretation: Market breadth positive - broad based rally
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎯 *OVERALL MARKET:* 📈 *BULLISH*
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 *STOCK BIAS:* 📈 *BULLISH*
+📋 14 positive vs 3 negative
+
+📈 *Top Score Boosts:*
+  📈 ADANIPORTS: +0.26 (POSITIVE) - Strong sales
+  📈 SBIN: +0.23 (POSITIVE) - Strong earnings; Strong earnings
+  📈 BHARTIARTL: +0.15 (MILD_POSITIVE) - Mixed news
+  📈 ASIANPAINT: +0.15 (MILD_POSITIVE) - Strong earnings
+  📈 LT: +0.15 (MILD_POSITIVE) - Mixed news
+
+📉 *Top Score Cuts:*
+  📉 MARUTI: -0.11 (MILD_NEGATIVE) - Weak earnings
+  📉 BAJAJ-AUTO: -0.11 (MILD_NEGATIVE) - Weak earnings
+  📉 UPL: -0.23 (NEGATIVE) - Mixed news
+
+⚖️ *Recommended Weights:*
+• ADX: 0.5 | EMA: 0.3 | ST: 0.2
+
+📊 *Stocks Analyzed:* 38
+⏰ *Status:* PENDING APPROVAL
