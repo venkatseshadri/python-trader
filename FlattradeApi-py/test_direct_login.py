@@ -3,13 +3,13 @@
 Flattrade - Direct login test
 """
 import sys
-sys.path.insert(0, '/home/trading_ceo/python-trader/FlattradeApi-py')
+sys.path.insert(0, '/home/trading_ceo/projects/python-trader/FlattradeApi-py')
 
 import pyotp
 from api_helper import NorenApiPy
 
 USER_ID = "FT055702"
-PASSWORD = "Taknev80*$$$"
+PASSWORD = "Taknev80$$$$"
 API_KEY = "37d30474def84eb1a0666f1dc2bc0e4f"
 API_SECRET = "2026.bdee1cd79f924959a5c67b4151a16169298d518fc2767dc2"
 TOTP_SECRET = "HQ5233H3XG5YEWZ3F47CJ43XON6755AR"

@@ -6,12 +6,12 @@ Purpose: Verify token and place AMO order for NIFTYBEES
 import json
 import sys
 import os
-sys.path.insert(0, '/home/trading_ceo/python-trader/FlattradeApi-py')
+sys.path.insert(0, '/home/trading_ceo/projects/python-trader/FlattradeApi-py')
 
 from flattrade_v2_login import FlattradeAPI_v2
 
 # Load token
-with open('/home/trading_ceo/python-trader/FlattradeApi-py/tokens.json', 'r') as f:
+with open('/home/trading_ceo/projects/python-trader/FlattradeApi-py/tokens.json', 'r') as f:
     t = json.load(f)
 
 print(f"Loaded token for client: {t['client']}")

@@ -77,3 +77,10 @@ adx_cache.json
 !CREDENTIALS_README.md
 !BROKER_AUTHENTICATION_GUIDE.md
 !DATASETS_REFERENCE.md         # Dataset documentation (KEEP in repo)
+*.log
+*.csv
+*.sqlite
+*.tar.gz
+*.db
+__pycache__/
+*.parquet

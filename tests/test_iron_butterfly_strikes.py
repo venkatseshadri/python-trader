@@ -27,7 +27,7 @@ class MockAPI:
         return []
 
 # Import the executor
-sys.path.insert(0, '/home/trading_ceo/python-trader')
+sys.path.insert(0, '/home/trading_ceo/projects/python-trader')
 try:
     from varaha_executor import VarahaExecutor
 except ImportError as e:

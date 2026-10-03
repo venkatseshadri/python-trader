@@ -31,4 +31,4 @@ Confidence: 72%
 • Monitor for external catalysts (news, economic data)
 
 ======================================================================
-Report saved: /home/trading_ceo/python-trader/kurma_eod_reports/kurma_eod_20260430_194649.txt
+Report saved: /home/trading_ceo/projects/python-trader/kurma_eod_reports/kurma_eod_20260430_194649.txt

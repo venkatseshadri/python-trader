@@ -3,7 +3,7 @@ Varaha TSL Test - Step-based Trailing Stop Loss
 Tests the TSL logic with mock P&L scenarios
 """
 import sys
-sys.path.insert(0, '/home/trading_ceo/python-trader/Varaha')
+sys.path.insert(0, '/home/trading_ceo/projects/python-trader/Varaha')
 
 # Mock classes for testing
 class MockExecutor:

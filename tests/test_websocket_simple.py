@@ -34,7 +34,7 @@ try:
     from api_helper import ShoonyaApiPy
 except ImportError as e:
     print(f"❌ Failed to import ShoonyaApi: {e}")
-    print("   Ensure you're in /home/trading_ceo/python-trader/")
+    print("   Ensure you're in /home/trading_ceo/projects/python-trader/")
     sys.exit(1)
 
 # Global state

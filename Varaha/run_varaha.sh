@@ -9,7 +9,7 @@
 # =============================================================================
 
 # Config
-VARAHA_DIR="/home/trading_ceo/python-trader/Varaha"
+VARAHA_DIR="/home/trading_ceo/projects/python-trader/Varaha"
 LOG_DIR="$VARAHA_DIR/data/logs"
 HOLIDAYS_FILE="$VARAHA_DIR/data/nfo_holidays.json"
 

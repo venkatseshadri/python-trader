@@ -2,7 +2,7 @@ import requests
 import json
 
 # Load credentials
-creds = json.load(open('/home/trading_ceo/python-trader/config/creds.json'))
+creds = json.load(open('/home/trading_ceo/projects/python-trader/config/creds.json'))
 api_key = creds.get('upstox', {}).get('api_key')
 access_token = creds.get('upstox', {}).get('access_token')
 

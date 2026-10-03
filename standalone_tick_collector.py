@@ -24,7 +24,7 @@ class RawTickCollector:
     def login(self):
         """Login to Shoonya"""
         # Load credentials
-        creds_path = Path('/home/trading_ceo/python-trader/orbiter/config/creds.json')
+        creds_path = Path('/home/trading_ceo/projects/python-trader/orbiter/config/creds.json')
         if not creds_path.exists():
             print("No credentials file")
             return False

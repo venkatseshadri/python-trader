@@ -3,7 +3,7 @@
 Flattrade - Test OAuth flow via API methods
 """
 import sys
-sys.path.insert(0, '/home/trading_ceo/python-trader/FlattradeApi-py')
+sys.path.insert(0, '/home/trading_ceo/projects/python-trader/FlattradeApi-py')
 
 import pyotp
 import time
@@ -14,7 +14,7 @@ from selenium.webdriver.chrome.service import Service
 from api_helper import NorenApiPy
 
 USER_ID = "FT055702"
-PASSWORD = "Taknev80*$$$"
+PASSWORD = "Taknev80$$$$"
 API_KEY = "37d30474def84eb1a0666f1dc2bc0e4f"
 TOTP_SECRET = "HQ5233H3XG5YEWZ3F47CJ43XON6755AR"
 

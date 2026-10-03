@@ -7,9 +7,9 @@ import os
 import sys
 
 # === LOGGING SETUP ===
-sys.path.insert(0, "/home/trading_ceo/python-trader")
+sys.path.insert(0, "/home/trading_ceo/projects/python-trader")
 from orbiter.utils.logger import setup_logging
-logger = setup_logging("/home/trading_ceo/python-trader", log_level="INFO", logger_name="PnLCalculator")
+logger = setup_logging("/home/trading_ceo/projects/python-trader", log_level="INFO", logger_name="PnLCalculator")
 
 logs_dir = 'logs/system'
 log_files = sorted([os.path.join(logs_dir, f) for f in os.listdir(logs_dir) if '20260223' in f])

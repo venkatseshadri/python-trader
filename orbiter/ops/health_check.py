@@ -11,8 +11,8 @@ from datetime import datetime
 
 CONFIG = {
     "tmp_dir": "/tmp",
-    "data_dir": "/home/trading_ceo/python-trader/orbiter/data",
-    "binary_path": "/home/trading_ceo/python-trader/dist/orbiter-4.6.1",
+    "data_dir": "/home/trading_ceo/projects/python-trader/orbiter/data",
+    "binary_path": "/home/trading_ceo/projects/python-trader/dist/orbiter-4.6.1",
 }
 
 def quick_check():

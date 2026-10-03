@@ -31,7 +31,7 @@ logger = logging.getLogger(__name__)
 
 # Config
 USER = "FT055702"
-PWD = "Taknev80*$$$"
+PWD = "Taknev80$$$$"
 TOTP_KEY = "HQ5233H3XG5YEWZ3F47CJ43XON6755AR"
 API_KEY = "37d30474def84eb1a0666f1dc2bc0e4f"
 API_SECRET = "2026.bdee1cd79f924959a5c67b4151a16169298d518fc2767dc2"
@@ -151,7 +151,7 @@ def get_apitoken(code):
 
 def save_tokens(token_data):
     """Save tokens to file"""
-    tokens_file = "/home/trading_ceo/python-trader/FlattradeApi-py/tokens.json"
+    tokens_file = "/home/trading_ceo/projects/python-trader/FlattradeApi-py/tokens.json"
     with open(tokens_file, 'w') as f:
         json.dump(token_data, f, indent=2)
     logger.info(f"Tokens saved to {tokens_file}")

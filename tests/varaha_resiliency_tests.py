@@ -17,7 +17,7 @@ import sys
 import os
 
 # Add project root to path
-PROJECT_ROOT = '/home/trading_ceo/python-trader'
+PROJECT_ROOT = '/home/trading_ceo/projects/python-trader'
 sys.path.insert(0, PROJECT_ROOT)
 
 # Import VarahaSentinel

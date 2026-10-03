@@ -4,8 +4,8 @@
 
 set -e
 
-KURMA_DIR="/home/trading_ceo/python-trader/kurma"
-LOG_DIR="/home/trading_ceo/python-trader"
+KURMA_DIR="/home/trading_ceo/projects/python-trader/kurma"
+LOG_DIR="/home/trading_ceo/projects/python-trader"
 TIMESTAMP=$(date '+%Y-%m-%d %H:%M:%S')
 PYTHON3=$(which python3)
 

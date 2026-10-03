@@ -16,16 +16,16 @@ from datetime import datetime
 from collections import defaultdict
 
 # === LOGGING SETUP ===
-sys.path.insert(0, "/home/trading_ceo/python-trader")
+sys.path.insert(0, "/home/trading_ceo/projects/python-trader")
 from orbiter.utils.logger import setup_logging
-logger = setup_logging("/home/trading_ceo/python-trader", log_level="INFO", logger_name="MorningResearch")
+logger = setup_logging("/home/trading_ceo/projects/python-trader", log_level="INFO", logger_name="MorningResearch")
 
 # === CONFIG ===
-REPORT_DIR = "/home/trading_ceo/python-trader/orbiter/reports"
-OVERRIDES_FILE = "/home/trading_ceo/python-trader/orbiter/config/overrides.json"
-SCORE_OVERRIDES_FILE = "/home/trading_ceo/python-trader/orbiter/config/score_overrides.json"
+REPORT_DIR = "/home/trading_ceo/projects/python-trader/orbiter/reports"
+OVERRIDES_FILE = "/home/trading_ceo/projects/python-trader/orbiter/config/overrides.json"
+SCORE_OVERRIDES_FILE = "/home/trading_ceo/projects/python-trader/orbiter/config/score_overrides.json"
 LOG_FILE = "/tmp/morning_research.log"
-INSTRUMENTS_FILE = "/home/trading_ceo/python-trader/orbiter/strategies/nifty_fno_topn_trend/instruments.json"
+INSTRUMENTS_FILE = "/home/trading_ceo/projects/python-trader/orbiter/strategies/nifty_fno_topn_trend/instruments.json"
 
 # Sentiment multiplier - how much the news sentiment affects the score
 # sentiment_score is -2 to +2, multiplied by this gives score_adjustment

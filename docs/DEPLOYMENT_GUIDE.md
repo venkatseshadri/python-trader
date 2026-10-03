@@ -36,8 +36,8 @@ This document provides step-by-step instructions for developers, CI/CD bots, and
 
 | Component | Location | Purpose |
 |-----------|----------|---------|
-| Source Code | `/home/trading_ceo/python-trader/` | Python trading bot |
-| Built Binary | `/home/trading_ceo/python-trader/dist/orbiter-X.X.X` | Standalone executable |
+| Source Code | `/home/trading_ceo/projects/python-trader/` | Python trading bot |
+| Built Binary | `/home/trading_ceo/projects/python-trader/dist/orbiter-X.X.X` | Standalone executable |
 | Git Remote | `git@github.com:venkatseshadri/python-trader.git` | Code repository |
 | Production Scripts | `/home/trading_ceo/*.sh` | Deployment & cleanup scripts |
 | Health Check | `/home/trading_ceo/health_check.sh` | Auto-restart mechanism |
@@ -138,20 +138,20 @@ To trigger workflows manually:
 
 ### Step 1: Make Code Changes
 
-Edit files in `/home/trading_ceo/python-trader/`:
+Edit files in `/home/trading_ceo/projects/python-trader/`:
 
 ```bash
 # Example: Edit a strategy file
-vim /home/trading_ceo/python-trader/orbiter/strategies/nfo.py
+vim /home/trading_ceo/projects/python-trader/orbiter/strategies/nfo.py
 
 # Or use your preferred editor
-code /home/trading_ceo/python-trader/
+code /home/trading_ceo/projects/python-trader/
 ```
 
 ### Step 2: Test Locally (Optional but Recommended)
 
 ```bash
-cd /home/trading_ceo/python-trader
+cd /home/trading_ceo/projects/python-trader
 
 # Run with a test strategy
 python orbiter/main.py --strategyCode=test
@@ -176,7 +176,7 @@ python -m pytest orbiter/tests/ -v
 ### Step 3: Build the Binary
 
 ```bash
-cd /home/trading_ceo/python-trader
+cd /home/trading_ceo/projects/python-trader
 
 # Run the build script
 ./build.sh
@@ -197,7 +197,7 @@ cd /home/trading_ceo/python-trader
 ### Step 4: Push to GitHub
 
 ```bash
-cd /home/trading_ceo/python-trader
+cd /home/trading_ceo/projects/python-trader
 
 # Check status
 git status
@@ -229,7 +229,7 @@ ssh trading_ceo@your-server-hostname
 ### Step 6: Pull Latest Code
 
 ```bash
-cd /home/trading_ceo/python-trader
+cd /home/trading_ceo/projects/python-trader
 
 # Pull latest changes
 git pull origin main
@@ -256,7 +256,7 @@ sed -i 's/orbiter-4.6.1/orbiter-4.6.2/' /home/trading_ceo/health_check.sh
 ```bash
 # The dist folder is in python-trader, which is pulled from git
 # Just ensure the new binary is there
-ls -la /home/trading_ceo/python-trader/dist/
+ls -la /home/trading_ceo/projects/python-trader/dist/
 ```
 
 ---
@@ -285,7 +285,7 @@ crontab -l
 | `/home/trading_ceo/health_check.sh` | Restarts orbiter if not running |
 | `/home/trading_ceo/cleanup_*.sh` | Kill running processes |
 | `/tmp/orbiter_*.log` | Log files for each strategy |
-| `/home/trading_ceo/python-trader/dist/orbiter-X.X.X` | The actual binary |
+| `/home/trading_ceo/projects/python-trader/dist/orbiter-X.X.X` | The actual binary |
 
 ### Manual Health Check
 
@@ -316,10 +316,10 @@ tail -f /tmp/orbiter_n1.log
 ### Binary Not Found
 
 ```bash
-# Error: nohup: can't execute '/home/trading_ceo/python-trader/dist/orbiter-X.X.X': No such file or directory
+# Error: nohup: can't execute '/home/trading_ceo/projects/python-trader/dist/orbiter-X.X.X': No such file or directory
 
 # Fix: Check if binary exists
-ls -la /home/trading_ceo/python-trader/dist/
+ls -la /home/trading_ceo/projects/python-trader/dist/
 
 # If not, pull latest and rebuild
 git pull origin main
@@ -343,10 +343,10 @@ vim /home/trading_ceo/health_check.sh
 tail -50 /tmp/orbiter_n1.log
 
 # Check permissions
-ls -la /home/trading_ceo/python-trader/dist/orbiter-*
+ls -la /home/trading_ceo/projects/python-trader/dist/orbiter-*
 
 # Make executable if needed
-chmod +x /home/trading_ceo/python-trader/dist/orbiter-*
+chmod +x /home/trading_ceo/projects/python-trader/dist/orbiter-*
 ```
 
 ### Git Push Failed
@@ -367,7 +367,7 @@ ssh -T git@github.com
 
 ```bash
 # Development machine:
-cd /home/trading_ceo/python-trader && git add -A && git commit -m "Your changes" && git push origin main
+cd /home/trading_ceo/projects/python-trader && git add -A && git commit -m "Your changes" && git push origin main
 
 # CI automatically:
 #   1. Runs tests (140 passed)
@@ -375,10 +375,10 @@ cd /home/trading_ceo/python-trader && git add -A && git commit -m "Your changes"
 #   3. Uploads artifact
 
 # Server (after push):
-cd /home/trading_ceo/python-trader && git pull origin main
+cd /home/trading_ceo/projects/python-trader && git pull origin main
 
 # Verify binary version matches
-ls /home/trading_ceo/python-trader/dist/orbiter-*
+ls /home/trading_ceo/projects/python-trader/dist/orbiter-*
 ```
 
 ### Common Commands
@@ -409,7 +409,7 @@ If you're automating this process:
 ## 📞 Support
 
 - **GitHub Issues**: https://github.com/venkatseshadri/python-trader/issues
-- **Documentation**: See `/home/trading_ceo/python-trader/docs/`
+- **Documentation**: See `/home/trading_ceo/projects/python-trader/docs/`
 
 ---
 

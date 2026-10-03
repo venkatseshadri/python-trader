@@ -33,7 +33,7 @@ urllib3_logger.addHandler(logging.StreamHandler())
 
 # Import the API
 import sys
-sys.path.insert(0, '/home/trading_ceo/python-trader/ShoonyaApi-py')
+sys.path.insert(0, '/home/trading_ceo/projects/python-trader/ShoonyaApi-py')
 from api_helper import ShoonyaApiPy
 
 def main():
@@ -47,7 +47,7 @@ def main():
     print("📄 STEP 1: Loading credentials from cred.yml")
     print("-" * 60)
     
-    cred_path = '/home/trading_ceo/python-trader/ShoonyaApi-py/cred.yml'
+    cred_path = '/home/trading_ceo/projects/python-trader/ShoonyaApi-py/cred.yml'
     with open(cred_path, 'r') as f:
         cred = yaml.safe_load(f)
     

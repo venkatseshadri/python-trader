@@ -19,7 +19,7 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.chrome.options import Options
 
 # NorenApi import
-sys.path.insert(0, '/home/trading_ceo/python-trader')
+sys.path.insert(0, '/home/trading_ceo/projects/python-trader')
 from FlattradeApi.NorenRestApiPy.NorenApi import NorenApi
 
 
@@ -27,7 +27,7 @@ class FlattradeOAuth:
     def __init__(self):
         # Credentials
         self.user_id = "FT055702"
-        self.password = "Taknev80*$$$"
+        self.password = "Taknev80$$$$"
         self.api_key = "37d30474def84eb1a0666f1dc2bc0e4f"
         self.api_secret = "2026.bdee1cd79f924959a5c67b4151a16169298d518fc2767dc2"
         self.totp_secret = "HQ5233H3XG5YEWZ3F47CJ43XON6755AR"
@@ -239,7 +239,7 @@ class FlattradeOAuth:
                 'name': response.get('name'),
             })
         
-        with open('/home/trading_ceo/python-trader/FlattradeApi/tokens.json', 'w') as f:
+        with open('/home/trading_ceo/projects/python-trader/FlattradeApi/tokens.json', 'w') as f:
             import json
             json.dump(tokens, f, indent=2)
         print("💾 Tokens saved")

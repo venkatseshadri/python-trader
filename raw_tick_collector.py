@@ -9,7 +9,7 @@ import sys
 from datetime import datetime
 
 # Add orbiter to path
-sys.path.insert(0, '/home/trading_ceo/python-trader')
+sys.path.insert(0, '/home/trading_ceo/projects/python-trader')
 
 class RawTickCollector:
     def __init__(self, output_file='raw_ticks.json'):

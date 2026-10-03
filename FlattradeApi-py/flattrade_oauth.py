@@ -7,7 +7,7 @@ import pyotp
 from playwright.async_api import async_playwright
 
 USER_ID = "FT055702"
-PASSWORD = "Taknev80*$$$"
+PASSWORD = "Taknev80$$$$"
 API_KEY = "37d30474def84eb1a0666f1dc2bc0e4f"
 TOTP_SECRET = "HQ5233H3XG5YEWZ3F47CJ43XON6755AR"
 

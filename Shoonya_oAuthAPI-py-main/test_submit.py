@@ -7,7 +7,7 @@ import pyotp
 
 CLIENT_ID   = "FA333160_U"
 USER_ID     = "FA333160"
-PASSWORD    = "Taknev80*$$$"
+PASSWORD    = "Taknev80$$$$"
 TOTP_SECRET = "74GC2ZH5Q54SY2RFF2GLLSKTFZ754Z6D"
 LOGIN_URL   = f"https://trade.shoonya.com/OAuthlogin/investor-entry-level/login?api_key={CLIENT_ID}&route_to={USER_ID}"
 

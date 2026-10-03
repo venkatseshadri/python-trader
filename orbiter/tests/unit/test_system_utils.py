@@ -183,7 +183,7 @@ class TestSystemUtils(unittest.TestCase):
             with patch('sys.path', []):
                 result = system_module.get_project_root()
         
-        # Expected: /home/trading_ceo/python-trader (3 levels up from utils/system.py)
+        # Expected: /home/trading_ceo/projects/python-trader (3 levels up from utils/system.py)
         self.assertIn("trading_ceo", result)
 
     def test_get_project_root_frozen_mode(self):

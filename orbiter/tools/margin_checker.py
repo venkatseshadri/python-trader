@@ -19,9 +19,9 @@ import argparse
 import json
 
 # === LOGGING SETUP ===
-sys.path.insert(0, "/home/trading_ceo/python-trader")
+sys.path.insert(0, "/home/trading_ceo/projects/python-trader")
 from orbiter.utils.logger import setup_logging
-logger = setup_logging("/home/trading_ceo/python-trader", log_level="INFO", logger_name="MarginChecker")
+logger = setup_logging("/home/trading_ceo/projects/python-trader", log_level="INFO", logger_name="MarginChecker")
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 

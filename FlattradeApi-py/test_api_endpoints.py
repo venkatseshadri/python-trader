@@ -3,7 +3,7 @@
 Flattrade - Try to configure callback URL in API key
 """
 import sys
-sys.path.insert(0, '/home/trading_ceo/python-trader/FlattradeApi-py')
+sys.path.insert(0, '/home/trading_ceo/projects/python-trader/FlattradeApi-py')
 
 from api_helper import NorenApiPy
 import requests

@@ -20,12 +20,12 @@ import sys
 import os
 
 # Add NorenApi to path
-sys.path.insert(0, '/home/trading_ceo/python-trader/FlattradeApi-py')
+sys.path.insert(0, '/home/trading_ceo/projects/python-trader/FlattradeApi-py')
 
 # Try importing NorenApi from local wheel
 try:
     import sys
-    sys.path.insert(0, '/home/trading_ceo/python-trader/FlattradeApi-py/dist')
+    sys.path.insert(0, '/home/trading_ceo/projects/python-trader/FlattradeApi-py/dist')
     from NorenRestApiPy.NorenApi import NorenApi
     print("✅ NorenRestApiPy loaded from local wheel")
 except ImportError as e:

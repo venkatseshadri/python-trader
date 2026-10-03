@@ -15,7 +15,7 @@
 ### Step 1: First Time (Requires Broker Login)
 
 ```bash
-cd /home/trading_ceo/python-trader
+cd /home/trading_ceo/projects/python-trader
 
 # Run the capture script - requires broker login
 python3 orbiter/tests/capture_test_data.py

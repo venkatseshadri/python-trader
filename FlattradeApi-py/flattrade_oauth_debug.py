@@ -13,7 +13,7 @@ from playwright.async_api import async_playwright
 API_KEY = "37d30474def84eb1a0666f1dc2bc0e4f"
 API_SECRET = "2026.bdee1cd79f924959a5c67b4151a16169298d518fc2767dc2"
 USER_ID = "FT055702"
-PASSWORD = "Taknev80*$$$"
+PASSWORD = "Taknev80$$$$"
 
 def generate_hash(api_key, request_token, api_secret):
     return hashlib.sha256(f"{api_key}{request_token}{api_secret}".encode()).hexdigest()

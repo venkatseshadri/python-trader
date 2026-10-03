@@ -16,7 +16,7 @@ import logging
 from pathlib import Path
 from datetime import datetime
 
-PROJECT_ROOT = Path("/home/trading_ceo/python-trader/Varaha")
+PROJECT_ROOT = Path("/home/trading_ceo/projects/python-trader/Varaha")
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from modules.auth import broker_factory

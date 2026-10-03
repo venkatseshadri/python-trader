@@ -11,7 +11,7 @@ import unittest
 from unittest.mock import patch, MagicMock
 
 # Add parent to path
-sys.path.insert(0, '/home/trading_ceo/python-trader')
+sys.path.insert(0, '/home/trading_ceo/projects/python-trader')
 
 from varaha_master import VarahaMaster
 
@@ -20,7 +20,7 @@ class TestATMRoundingPrecision(unittest.TestCase):
     """Test 2.1: ATM Rounding Precision"""
     
     def setUp(self):
-        self.master = VarahaMaster(data_dir='/home/trading_ceo/python-trader')
+        self.master = VarahaMaster(data_dir='/home/trading_ceo/projects/python-trader')
         self.master.load_data()
     
     def test_nifty_rounding_24032(self):
@@ -58,7 +58,7 @@ class TestMasterFileTokenValidation(unittest.TestCase):
     """Test 2.2: Master File Token Validation"""
     
     def setUp(self):
-        self.master = VarahaMaster(data_dir='/home/trading_ceo/python-trader')
+        self.master = VarahaMaster(data_dir='/home/trading_ceo/projects/python-trader')
         self.master.load_data()
     
     def test_nifty_token_lookup(self):
@@ -105,7 +105,7 @@ class TestExpiryDateFormatting(unittest.TestCase):
     """Test 2.3: Expiry Date Formatting"""
     
     def setUp(self):
-        self.master = VarahaMaster(data_dir='/home/trading_ceo/python-trader')
+        self.master = VarahaMaster(data_dir='/home/trading_ceo/projects/python-trader')
         self.master.load_data()
     
     def test_expiry_format_nifty(self):
@@ -136,7 +136,7 @@ class TestVarahaSafetyScript(unittest.TestCase):
     """Complete safety validation script"""
     
     def setUp(self):
-        self.master = VarahaMaster(data_dir='/home/trading_ceo/python-trader')
+        self.master = VarahaMaster(data_dir='/home/trading_ceo/projects/python-trader')
         self.master.load_data()
     
     def test_live_validation(self):

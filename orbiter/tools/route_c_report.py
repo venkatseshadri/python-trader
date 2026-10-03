@@ -14,12 +14,12 @@ import time
 from datetime import datetime
 
 # === LOGGING SETUP ===
-sys.path.insert(0, "/home/trading_ceo/python-trader")
+sys.path.insert(0, "/home/trading_ceo/projects/python-trader")
 from orbiter.utils.logger import setup_logging
-logger = setup_logging("/home/trading_ceo/python-trader", log_level="INFO", logger_name="RouteC")
+logger = setup_logging("/home/trading_ceo/projects/python-trader", log_level="INFO", logger_name="RouteC")
 
 # === CONFIG ===
-REPORT_DIR = "/home/trading_ceo/python-trader/orbiter/reports"
+REPORT_DIR = "/home/trading_ceo/projects/python-trader/orbiter/reports"
 LOG_FILE = "/tmp/route_c_report.log"
 
 def log(msg):

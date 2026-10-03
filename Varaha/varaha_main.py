@@ -17,7 +17,7 @@ from pathlib import Path
 from datetime import datetime, time as dt_time
 
 # Add project to path
-PROJECT_ROOT = Path("/home/trading_ceo/python-trader/Varaha")
+PROJECT_ROOT = Path("/home/trading_ceo/projects/python-trader/Varaha")
 sys.path.insert(0, str(PROJECT_ROOT))
 
 # Import modules
@@ -32,7 +32,7 @@ logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s | %(levelname)s | %(message)s',
     handlers=[
-        logging.FileHandler('/home/trading_ceo/python-trader/Varaha/data/logs/varaha.log'),
+        logging.FileHandler('/home/trading_ceo/projects/python-trader/Varaha/data/logs/varaha.log'),
         logging.StreamHandler()
     ]
 )

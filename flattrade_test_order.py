@@ -2,13 +2,13 @@
 """Test AMO order on Flattrade"""
 
 import sys
-sys.path.insert(0, '/home/trading_ceo/python-trader/FlattradeApi-py')
+sys.path.insert(0, '/home/trading_ceo/projects/python-trader/FlattradeApi-py')
 
 from api_helper import NorenApiPy
 import json
 
 # Load token
-with open('/home/trading_ceo/python-trader/FlattradeApi-py/tokens.json') as f:
+with open('/home/trading_ceo/projects/python-trader/FlattradeApi-py/tokens.json') as f:
     tok = json.load(f)
 
 token = tok.get('token')

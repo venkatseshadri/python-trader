@@ -12,9 +12,9 @@ logger = logging.getLogger(__name__)
 
 # Master file paths
 MASTER_FILES = {
-    "NFO": "/home/trading_ceo/python-trader/Varaha/data/masters/nfo contracts.txt",
-    "MCX": "/home/trading_ceo/python-trader/Varaha/data/masters/mcx contracts.txt",
-    "BFO": "/home/trading_ceo/python-trader/Varaha/data/masters/bse contracts.txt"
+    "NFO": "/home/trading_ceo/projects/python-trader/Varaha/data/masters/nfo contracts.txt",
+    "MCX": "/home/trading_ceo/projects/python-trader/Varaha/data/masters/mcx contracts.txt",
+    "BFO": "/home/trading_ceo/projects/python-trader/Varaha/data/masters/bse contracts.txt"
 }
 
 
@@ -32,7 +32,7 @@ class VarahaMaster:
         
         if master_path is None or not Path(master_path).exists():
             # Try loading from project master files
-            project_masters = "/home/trading_ceo/python-trader/orbiter/config/instruments.json"
+            project_masters = "/home/trading_ceo/projects/python-trader/orbiter/config/instruments.json"
             if Path(project_masters).exists():
                 with open(project_masters, 'r') as f:
                     data = json.load(f)

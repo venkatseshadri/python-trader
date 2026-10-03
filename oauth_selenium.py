@@ -15,7 +15,7 @@ from selenium.webdriver.support import expected_conditions as EC
 
 # Configuration
 CLIENT_ID = "FA333160_U"  # Your user ID
-CLIENT_PASSWORD = "Taknev80*$$$"  # Your Shoonya password
+CLIENT_PASSWORD = "Taknev80$$$$"  # Your Shoonya password
 SECRET = "iXR933DiPNljaFPegn5l3p9OcinEg6Ho0OOnFolxnn1niZkGggGc1i5q7dFqLopo"
 OAUTH_URL = f"https://trade.shoonya.com/OAuthlogin/authorize/oauth?client_id={CLIENT_ID}"
 

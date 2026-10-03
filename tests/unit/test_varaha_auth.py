@@ -8,7 +8,7 @@ import os
 import sys
 
 # Add to path
-sys.path.insert(0, '/home/trading_ceo/python-trader')
+sys.path.insert(0, '/home/trading_ceo/projects/python-trader')
 
 from varaha_auth import VarahaConnect
 

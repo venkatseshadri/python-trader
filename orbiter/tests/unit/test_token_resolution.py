@@ -9,7 +9,7 @@ import logging
 import json
 import datetime
 
-project_root = '/home/trading_ceo/python-trader'
+project_root = '/home/trading_ceo/projects/python-trader'
 sys.path.insert(0, project_root)
 
 # Setup logger

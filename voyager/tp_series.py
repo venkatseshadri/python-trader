@@ -129,7 +129,7 @@ def main():
         args.output = f'{DATA_DIR}/{exchange}/tp_series.json'
     
     # Import broker API only here
-    sys.path.insert(0, '/home/trading_ceo/python-trader/ShoonyaApi-py')
+    sys.path.insert(0, '/home/trading_ceo/projects/python-trader/ShoonyaApi-py')
     from api_helper import ShoonyaApiPy
     
     api = ShoonyaApiPy()

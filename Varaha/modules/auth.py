@@ -40,7 +40,7 @@ class VarahaAuth:
     def _load_config(self, config_path: str) -> dict:
         """Load configuration from YAML"""
         if config_path is None:
-            config_path = "/home/trading_ceo/python-trader/Varaha/config/varaha_config.yaml"
+            config_path = "/home/trading_ceo/projects/python-trader/Varaha/config/varaha_config.yaml"
         
         import yaml
         with open(config_path, 'r') as f:
@@ -67,7 +67,7 @@ class VarahaAuth:
         user_id = creds.get('user_id', os.environ.get('FLATTRADE_USER', 'FT055702'))
         
         # Try loading from tokens file first
-        token_file = Path("/home/trading_ceo/python-trader/FlattradeApi-py/tokens.json")
+        token_file = Path("/home/trading_ceo/projects/python-trader/FlattradeApi-py/tokens.json")
         if token_file.exists():
             with open(token_file, 'r') as f:
                 tokens = json.load(f)
@@ -82,7 +82,7 @@ class VarahaAuth:
     def _login_shoonya(self) -> bool:
         """Login to Shoonya using OAuth"""
         # Check if OAuth tokens exist
-        cred_file = Path("/home/trading_ceo/python-trader/Shoonya_oAuthAPI-py/cred.yml")
+        cred_file = Path("/home/trading_ceo/projects/python-trader/Shoonya_oAuthAPI-py/cred.yml")
         if cred_file.exists():
             with open(cred_file, 'r') as f:
                 content = f.read()

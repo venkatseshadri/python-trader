@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fix broker/__init__.py indentation issue"""
 
-file_path = '/home/trading_ceo/python-trader/orbiter/core/broker/__init__.py'
+file_path = '/home/trading_ceo/projects/python-trader/orbiter/core/broker/__init__.py'
 
 with open(file_path, 'r') as f:
     content = f.read()

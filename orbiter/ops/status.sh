@@ -7,7 +7,7 @@ echo "======================="
 echo ""
 
 # Check binary
-if [ -f "/home/trading_ceo/python-trader/dist/orbiter-4.6.1" ]; then
+if [ -f "/home/trading_ceo/projects/python-trader/dist/orbiter-4.6.1" ]; then
     echo "✅ Binary: Found"
 else
     echo "❌ Binary: Missing"
@@ -36,7 +36,7 @@ done
 echo ""
 
 # Check paper positions
-if [ -s "/home/trading_ceo/python-trader/orbiter/data/paper_positions.json" ]; then
+if [ -s "/home/trading_ceo/projects/python-trader/orbiter/data/paper_positions.json" ]; then
     echo "✅ Paper Positions: OK"
 else
     echo "❌ Paper Positions: Empty or corrupted"

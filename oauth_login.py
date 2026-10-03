@@ -9,7 +9,7 @@ from selenium.webdriver.chrome.service import Service
 
 # Config
 USER_ID = "FA333160"
-PASSWORD = "Taknev80*$$$"
+PASSWORD = "Taknev80$$$$"
 TOTP_SECRET = "74GC2ZH5Q54SY2RFF2GLLSKTFZ754Z6D"
 LOGIN_URL = "https://trade.shoonya.com/OAuthlogin/authorize/oauth?client_id=FA333160_U"
 

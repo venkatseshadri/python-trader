@@ -15,16 +15,16 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 # Add orbiter to path for telegram notifier
-sys.path.insert(0, '/home/trading_ceo/python-trader')
+sys.path.insert(0, '/home/trading_ceo/projects/python-trader')
 from orbiter.utils.telegram_notifier import send_telegram_msg
 
 # Configuration
 CONFIG = {
-    "orbiter_home": "/home/trading_ceo/python-trader/orbiter",
-    "data_dir": "/home/trading_ceo/python-trader/orbiter/data",
-    "logs_dir": "/home/trading_ceo/python-trader/logs",
+    "orbiter_home": "/home/trading_ceo/projects/python-trader/orbiter",
+    "data_dir": "/home/trading_ceo/projects/python-trader/orbiter/data",
+    "logs_dir": "/home/trading_ceo/projects/python-trader/logs",
     "tmp_dir": "/tmp",
-    "binary_path": "/home/trading_ceo/python-trader/dist/orbiter-4.6.1",
+    "binary_path": "/home/trading_ceo/projects/python-trader/dist/orbiter-4.6.1",
     "check_interval": 300,  # 5 minutes
     "max_log_age_hours": 6,  # Alert if no log updates in this time
 }

@@ -100,7 +100,7 @@ def bridge_to_narasimha(task_description, model=None):
             capture_output=True,
             text=True,
             timeout=120,
-            cwd="/home/trading_ceo/python-trader"
+            cwd="/home/trading_ceo/projects/python-trader"
         )
         
         if result.returncode == 0:

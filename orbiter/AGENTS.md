@@ -237,7 +237,7 @@ If ADX shows 0 despite having data:
 ### Lock File Error
 
 ```bash
-rm -f /home/trading_ceo/python-trader/orbiter.lock
+rm -f /home/trading_ceo/projects/python-trader/orbiter.lock
 ```
 
 ### Session Expired

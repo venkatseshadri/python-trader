@@ -89,7 +89,7 @@ class VarahaAuditor:
     
     def __init__(self, audit_dir: str = None):
         if audit_dir is None:
-            audit_dir = "/home/trading_ceo/python-trader/Varaha/data/logs/audits"
+            audit_dir = "/home/trading_ceo/projects/python-trader/Varaha/data/logs/audits"
         
         self.audit_dir = Path(audit_dir)
         self.audit_dir.mkdir(parents=True, exist_ok=True)

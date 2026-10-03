@@ -136,7 +136,7 @@ orbiter/tests/
 
 ### Script Location
 ```
-/home/trading_ceo/python-trader/orbiter/tests/capture_test_data.py
+/home/trading_ceo/projects/python-trader/orbiter/tests/capture_test_data.py
 ```
 
 ### Purpose
@@ -221,7 +221,7 @@ save_capture_summary(output_dir, summary)
 
 ### File Location
 ```
-/home/trading_ceo/python-trader/orbiter/tests/conftest.py
+/home/trading_ceo/projects/python-trader/orbiter/tests/conftest.py
 ```
 
 ### Purpose
@@ -591,7 +591,7 @@ def test_with_strict_mock(mock_scrip_data):
 **Solution:**
 ```bash
 # Run capture script (requires broker login)
-cd /home/trading_ceo/python-trader
+cd /home/trading_ceo/projects/python-trader
 python3 orbiter/tests/capture_test_data.py
 ```
 
@@ -643,7 +643,7 @@ def scrip_nse(test_data):
 **Solution:**
 ```bash
 # Check credentials file
-cat /home/trading_ceo/python-trader/ShoonyaApi-py/cred.yml
+cat /home/trading_ceo/projects/python-trader/ShoonyaApi-py/cred.yml
 
 # Verify TOTP is working
 # Manual TOTP: https://totp.dheysonalves.com/
@@ -718,12 +718,12 @@ pytest orbiter/tests/ -v -ra
 
 1. **Find the capture script:**
    ```bash
-   find /home/trading_ceo/python-trader -name "capture_test_data.py"
+   find /home/trading_ceo/projects/python-trader -name "capture_test_data.py"
    ```
 
 2. **Run it with broker credentials:**
    ```bash
-   cd /home/trading_ceo/python-trader
+   cd /home/trading_ceo/projects/python-trader
    python3 orbiter/tests/capture_test_data.py
    ```
 
@@ -805,11 +805,11 @@ import os, sys, json, logging, pytest
 ### Key Paths
 | Purpose | Path |
 |---------|------|
-| Project Root | `/home/trading_ceo/python-trader` |
-| Capture Script | `/home/trading_ceo/python-trader/orbiter/tests/capture_test_data.py` |
-| Fixtures | `/home/trading_ceo/python-trader/orbiter/tests/conftest.py` |
-| Data Directory | `/home/trading_ceo/python-trader/orbiter/tests/data/` |
-| Credentials | `/home/trading_ceo/python-trader/ShoonyaApi-py/cred.yml` |
+| Project Root | `/home/trading_ceo/projects/python-trader` |
+| Capture Script | `/home/trading_ceo/projects/python-trader/orbiter/tests/capture_test_data.py` |
+| Fixtures | `/home/trading_ceo/projects/python-trader/orbiter/tests/conftest.py` |
+| Data Directory | `/home/trading_ceo/projects/python-trader/orbiter/tests/data/` |
+| Credentials | `/home/trading_ceo/projects/python-trader/ShoonyaApi-py/cred.yml` |
 
 ---
 
@@ -819,7 +819,7 @@ import os, sys, json, logging, pytest
 # ===== ONE-TIME SETUP =====
 
 # 1. Capture live data (requires broker)
-cd /home/trading_ceo/python-trader
+cd /home/trading_ceo/projects/python-trader
 python3 orbiter/tests/capture_test_data.py
 
 # ===== RUN TESTS =====

@@ -10,9 +10,9 @@ import pandas as pd
 from datetime import datetime
 
 # === LOGGING SETUP ===
-sys.path.insert(0, "/home/trading_ceo/python-trader")
+sys.path.insert(0, "/home/trading_ceo/projects/python-trader")
 from orbiter.utils.logger import setup_logging
-logger = setup_logging("/home/trading_ceo/python-trader", log_level="INFO", logger_name="CheckRegime")
+logger = setup_logging("/home/trading_ceo/projects/python-trader", log_level="INFO", logger_name="CheckRegime")
 
 # Path setup
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '../../')))
