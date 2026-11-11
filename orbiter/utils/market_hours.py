@@ -14,27 +14,24 @@ from pathlib import Path
 
 
 def is_weekend():
-    """Check if today is Saturday (5) or Sunday (6)"""
-    return datetime.now().weekday() >= 5
+    """True if the market does not trade today (weekend OR exchange holiday)."""
+    from datetime import datetime as _dt
+    try:
+        from market_calendar import is_trading_day
+        return not is_trading_day(_dt.now().date(), "NSE")
+    except Exception:
+        return _dt.now().weekday() >= 5
 
 
 def is_market_holiday():
-    """Check if today is an Indian market holiday"""
-    today = datetime.now().strftime("%Y-%m-%d")
-
-    # Try to load holidays from research config
-    holidays_file = Path("/root/.picoclaw/workspace/config/market_holidays.json")
-
-    if holidays_file.exists():
-        try:
-            with open(holidays_file) as f:
-                config = json.load(f)
-            holiday_dates = [h["date"] for h in config.get("holidays", [])]
-            return today in holiday_dates
-        except (json.JSONDecodeError, KeyError):
-            pass
-
-    return False
+    """Check if today is an Indian market holiday (shared calendar, NSE)."""
+    from datetime import datetime as _dt
+    try:
+        from market_calendar import is_trading_day
+        d = _dt.now().date()
+        return d.weekday() < 5 and not is_trading_day(d, "NSE")
+    except Exception:
+        return False
 
 
 def is_market_open():

@@ -52,7 +52,14 @@ def get_today_orb_times(simulation: bool = False):
     if simulation:
         trading_day = trading_day - datetime.timedelta(days=1)
 
-    while trading_day.weekday() >= 5:
+    def _is_td(d):
+        try:
+            from market_calendar import is_trading_day
+            return is_trading_day(d.date() if hasattr(d, "date") else d, "NSE")
+        except Exception:
+            return d.weekday() < 5
+
+    while not _is_td(trading_day):
         trading_day = trading_day - datetime.timedelta(days=1)
 
     start_time = trading_day.replace(hour=9, minute=15, second=0, microsecond=0)

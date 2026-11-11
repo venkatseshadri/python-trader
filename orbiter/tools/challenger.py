@@ -66,10 +66,16 @@ def is_trading_day(holidays: list) -> bool:
     """Check if today is a trading day ( skip weekends + NFO holidays )."""
     today = date.today()
     
-    # Skip weekends
-    if today.weekday() >= 5:  # Saturday=5, Sunday=6
-        logger.info(f"⚠️ Weekend - No trading: {today.strftime('%A')}")
-        return False
+    # Skip weekends and exchange holidays
+    try:
+        from market_calendar import is_trading_day
+        if not is_trading_day(today, "NSE"):
+            logger.info(f"\u26a0\ufe0f Market closed - No trading: {today.strftime('%A')}")
+            return False
+    except Exception:
+        if today.weekday() >= 5:  # Saturday=5, Sunday=6
+            logger.info(f"\u26a0\ufe0f Weekend - No trading: {today.strftime('%A')}")
+            return False
     
     # Skip NFO holidays
     today_str = today.isoformat()
