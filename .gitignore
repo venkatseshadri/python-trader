@@ -91,3 +91,11 @@ nifty_data/
 varaha/data/
 *.csv
 !*.pyc
+
+# Build artifacts and large data files
+build/
+nifty_data/
+varaha/data/
+*.csv
+*.pyc
+__pycache__/
